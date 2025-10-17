@@ -1,0 +1,272 @@
+<div class="form-container">
+  <!-- Stepper/Progress Bar -->
+  <app-steps [config]="{
+            currentStep: currentStep,
+            data: [
+                { label: 'Maklumat Bayaran' },
+                { label: 'Pembayaran' },
+                { label: 'Pengesahan dan Hantar' }
+            ],
+            type: 'numbers'
+        }" [currentStep]="currentStep" (stepChange)="stepChange.emit($event + 1)">
+  </app-steps>
+
+
+
+  <!-- Step 2: payment -->
+  <form *ngIf="currentStep === 2" [formGroup]="verificationForm" style="margin-top: 24px;">
+    <fieldset>
+
+      <h5 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Buat Bayaran</h5>
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <br />
+          <nz-form-item>
+            <nz-form-control>
+              <nz-radio-group formControlName="adsCategoryDesc">
+                <label style="font-size: 16px; color: #326EB3;" nz-radio nzValue="online">
+                  Bayar Secara Online
+                </label>
+                <label style="font-size: 16px; color: #326EB3;" nz-radio nzValue="manual">
+                  Bayaran Manual
+                </label>
+              </nz-radio-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <br />
+        <div nz-form-item nz-col nzSpan="24" style="margin-top: 34px;">
+          <div nz-form-label>Muat Naik Resit Pembayaran</div>
+          <div nz-form-control>
+            <div style="position: relative; display: inline-block; width: 50%;">
+              <input type="file" #fileInputResitPembayaranStep2 (change)="onFileSelectedResitPembayaran($event)"
+                accept=".pdf,.doc,.docx,.png" style="display: none;" />
+              <input nz-input [value]="selectedFileNameResitPembayaran"
+                placeholder="Sila muat naik fail anda (pdf / png)" readonly />
+              <button nz-button nzType="primary" type="button" (click)="fileInputResitPembayaranStep2.click()"
+                style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">Pilih
+                Fail</button>
+            </div>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="24" style="margin-top: 34px;">
+          <div nz-form-label>Muat Naik Resit Dokumen Sokongan</div>
+          <div nz-form-control>
+            <div style="position: relative; display: inline-block; width: 50%;">
+              <input type="file" #fileInputDokumenSokonganStep2 (change)="onFileSelectedDokumenSokongan($event)"
+                accept=".pdf,.doc,.docx,.png" style="display: none;" />
+              <input nz-input [value]="selectedFileNameDokumenSokongan"
+                placeholder="Sila muat naik fail anda (pdf / png)" readonly />
+              <button nz-button nzType="primary" type="button" (click)="fileInputDokumenSokonganStep2.click()"
+                style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">Pilih
+                Fail</button>
+            </div>
+          </div>
+        </div>
+        <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+          <label>No.Rujukan Slip Bank</label>
+          <input nz-input placeholder="Sila masukkan  no.rujukan" />
+        </div>
+        <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+          <label>Jumlah</label>
+          <input nz-input formControlName="duration" placeholder="Masukkan durasi" />
+        </div>
+      </div>
+
+      <div>
+        <div class="nota-debit-footer">
+          <div class="catatan-box">
+            <label>Catatan</label>
+            <textarea placeholder="Catatan"></textarea>
+          </div>
+        </div>
+      </div>
+
+
+      <nz-divider></nz-divider>
+      <div style="margin-top: 50px;">
+        <h4>Pembayaran menerusi Cek / Bank Draf/Wang Pos/Kiriman Wang kepada : </h4>
+        <div style="border-bottom: 1px solid #000;margin-top: 20px;">
+          <span>Nama Penerima</span>
+          <span style="margin-left: 800px;">Akautan Negara Malaysia-KK-T</span>
+        </div>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="Kod Kumpulan PTJ">
+            {{ receiptInfo.Ptj_group_code || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="No.Akaun">
+            {{ receiptInfo.account_number || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Nama Bank">
+            {{ receiptInfo.bank_name || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Alamat Bank">
+            {{ receiptInfo.Bank_address || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Bank ID">
+            {{ receiptInfo.Bank_Id || "-" }}
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+    </fieldset>
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+      <button nz-button nzType="default" (click)="goPreviousStep()">Kembali</button>
+      <button nz-button nzType="primary" (click)="goNextStep()">Seterusnya</button>
+    </div>
+  </form>
+
+  <!-- Step 1: info -->
+  <form *ngIf="currentStep === 1" [formGroup]="verificationForm" style="margin-top: 24px;">
+    <fieldset>
+      <div>
+        <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Dokumen</h4>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="No.Klien / Agensi">
+            {{ formData?.applicantName || "Zahirah" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Nama Klien / Agensi">
+            {{ formData?.applicantPhone || "0123234532" }}
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+      <div>
+        <h4 style="margin-top: 14px; font-size: 16px; color: #326eb3">
+          Maklumat Invois
+        </h4>
+        <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData"
+          [tableProperties]="tableProperties"></app-list-table>
+      </div>
+    </fieldset>
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+      <button nz-button nzType="primary" (click)="goNextStep()">Seterusnya</button>
+    </div>
+  </form>
+
+  <!-- Step 3: Confirmation/Submit -->
+  <form *ngIf="currentStep === 3" [formGroup]="verificationForm" style="margin-top: 24px;">
+
+    <fieldset>
+
+      <h5 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Buat Bayaran</h5>
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <br />
+          <nz-form-item>
+            <nz-form-control>
+              <nz-radio-group formControlName="adsCategoryDesc">
+                <label style="font-size: 16px; color: #326EB3;" nz-radio nzValue="online">
+                  Bayar Secara Online
+                </label>
+                <label style="font-size: 16px; color: #326EB3;" nz-radio nzValue="manual">
+                  Bayaran Manual
+                </label>
+              </nz-radio-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <br />
+        <div nz-form-item nz-col nzSpan="24" style="margin-top: 34px;">
+          <div nz-form-label>Muat Naik Resit Pembayaran</div>
+          <div nz-form-control>
+            <div style="position: relative; display: inline-block; width: 50%;">
+              <input type="file" #fileInput (change)="onFileSelectedResitPembayaran($event)"
+                accept=".pdf,.doc,.docx,.png" style="display: none;" />
+              <input nz-input [value]="selectedFileNameResitPembayaran"
+                placeholder="Sila muat naik fail anda (pdf / png)" readonly />
+              <button nz-button nzType="primary" type="button" (click)="fileInput.click()"
+                style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">Pilih
+                Fail</button>
+            </div>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="24" style="margin-top: 34px;">
+          <div nz-form-label>Muat Naik Resit Dokumen Sokongan</div>
+          <div nz-form-control>
+            <div style="position: relative; display: inline-block; width: 50%;">
+              <input type="file" #fileInput (change)="onFileSelectedDokumenSokongan($event)"
+                accept=".pdf,.doc,.docx,.png" style="display: none;" />
+              <input nz-input [value]="selectedFileNameDokumenSokongan"
+                placeholder="Sila muat naik fail anda (pdf / png)" readonly />
+              <button nz-button nzType="primary" type="button" (click)="fileInput.click()"
+                style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">Pilih
+                Fail</button>
+            </div>
+          </div>
+        </div>
+        <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+          <label>No.Rujukan Slip Bank</label>
+          <input nz-input placeholder="Sila masukkan  no.rujukan" />
+        </div>
+        <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+          <label>Jumlah</label>
+          <input nz-input formControlName="duration" placeholder="Masukkan durasi" />
+        </div>
+      </div>
+      <div>
+        <div class="nota-debit-footer">
+          <div class="catatan-box">
+            <label>Catatan</label>
+            <textarea placeholder="Catatan"></textarea>
+          </div>
+        </div>
+      </div>
+
+
+      <nz-divider></nz-divider>
+      <div style="margin-top: 50px;">
+        <h4>Pembayaran menerusi Cek / Bank Draf/Wang Pos/Kiriman Wang kepada : </h4>
+        <div style="border-bottom: 1px solid #000;margin-top: 20px;">
+          <span>Nama Penerima</span>
+          <span style="margin-left: 800px;">Akautan Negara Malaysia-KK-T</span>
+        </div>
+             <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="Kod Kumpulan PTJ">
+            {{ receiptInfo.Ptj_group_code || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="No.Akaun">
+            {{ receiptInfo.account_number || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Nama Bank">
+            {{ receiptInfo.bank_name || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Alamat Bank">
+            {{ receiptInfo.Bank_address || "-" }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Bank ID">
+            {{ receiptInfo.Bank_Id || "-" }}
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+    </fieldset>
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+      <button nz-button nzType="default" (click)="goPreviousStep()">Kembali</button>
+      <button nz-button nzType="primary" (click)="onSubmit(5)">Hantar</button>
+
+
+
+    </div>
+  </form>
+
+  <!-- Description View for roleId = 1 or 3 -->
+  <!-- <div *ngIf="roleId === '1' || roleId === '3'">
+        < Section: Maklumat Pendaftar -->
+  <!-- <h3 class="section-title">Maklumat Pendaftar</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Nama Pendaftar">
+                {{ formData?.applicantName || "Zahirah" }}
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Nombor untuk Dihubungi">
+                {{ formData?.applicantPhone || "0123234532" }}
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+
+
+
+
+        < Action buttons for description view -->
+  <!-- <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+            <button nz-button nzType="primary" (click)="next.emit()">Seterusnya</button>
+        </div>
+    </div>  -->
+</div>

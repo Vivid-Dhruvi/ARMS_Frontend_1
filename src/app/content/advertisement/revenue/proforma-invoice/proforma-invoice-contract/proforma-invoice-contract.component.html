@@ -1,0 +1,55 @@
+<!-- <div class="card-buttons">
+  <button nz-button nzType="primary" (click)="resetperformainvoiceId()">
+    <span nz-icon nzType="left"></span>
+    Kembali
+  </button>
+</div> -->
+<ng-container>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak</h4>
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="Kod Agensi">
+      {{ formData.agencycode || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData.agencyName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.mediatype || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Saluran">
+      {{ formData.channel || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Klien">
+      {{ formData.clientName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh klien">
+      {{ formData.clientDate || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tempoh Kontrak">
+      {{ formData.contractPeriod || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Kontrak">
+      {{ formData.contractAmount || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Telah Bil">
+      {{ formData.billedAmount || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Belum Bil">
+      {{ formData.unbilledAmount || '-' }}
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span>{{ formData?.documents?.form11 || "DBP.pdf" }}</span>
+        <button nz-button nzType="primary" 
+          style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+          Lihat
+        </button>
+      </div>
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <app-list-table [tableHeaders]="ContractTabel" [tableData]="contractListData"
+    [tableProperties]="proformatabelProperties" [loadingState]="loadingState"
+    (queryParamsChange)="onTableQueryParamsChange($event)">
+  </app-list-table>
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+    <button nz-button nzType="primary"(click)="goBack()">Tutup</button>
+  </div>
+</ng-container>

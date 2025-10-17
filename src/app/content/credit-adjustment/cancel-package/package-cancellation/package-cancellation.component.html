@@ -1,0 +1,1082 @@
+<nz-breadcrumb>
+  <nz-breadcrumb-item>
+    <a (click)="goBack()">Kembali</a>
+  </nz-breadcrumb-item>
+</nz-breadcrumb>
+
+<h2>Pembatalan Pakej Iklan</h2>
+
+<div style="margin-top: 24px">
+  <!-- Client (role 2 or 3) -->
+  <div *ngIf="(role === 2 || role === 3) && !packageData?.cancellation">
+    <p class="title-font">
+      <strong
+        >Sila masukkan nombor kontrak pakej iklan yang ingin dibatalkan</strong
+      >
+    </p>
+    <form nz-form [formGroup]="cancellationForm" nzLayout="vertical">
+      <nz-form-item>
+        <nz-form-label nzFor="contractNumber" nzRequired>
+          <strong>No. Kontrak</strong>
+        </nz-form-label>
+        <nz-form-control>
+          <div style="display: flex; gap: 8px">
+            <input
+              nz-input
+              formControlName="contractNumber"
+              placeholder="Contoh : IKI./PKJ/2025/001"
+              id="contractNumber"
+            />
+            <button
+              nz-button
+              nzType="primary"
+              (click)="searchContract()"
+              [disabled]="!cancellationForm.get('contractNumber')?.valid"
+            >
+              Cari
+            </button>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </div>
+
+  <div *ngIf="packageData" style="margin-top: 16px">
+    <!-- Success alert for client -->
+    <div *ngIf="(role === 2 || role === 3) && !packageData?.cancellation">
+      <nz-alert
+        nzType="success"
+        nzMessage="Maklumat Pakej Iklan ditemui"
+        nzShowIcon
+      ></nz-alert>
+    </div>
+
+    <!-- Package details -->
+    <div>
+      <nz-table #basicTable class="custom-table">
+        <tbody>
+          <tr>
+            <td><strong>No. Kontrak</strong></td>
+            <td>{{ packageData.contract_no }}</td>
+          </tr>
+          <tr>
+            <td><strong>Nama Klien / Agensi</strong></td>
+            <td>{{ packageData?.cancellation?.client?.name || packageData?.client?.name}}</td>
+          </tr>
+          <tr>
+            <td><strong>Kod Klien / Agensi</strong></td>
+            <td>{{ packageData?.cancellation?.client?.id || packageData?.client?.id }}</td>
+          </tr>
+          <tr>
+            <td><strong>Jenis Media</strong></td>
+            <td>{{ packageData?.media?.name }}</td>
+          </tr>
+          <tr>
+            <td><strong>Dokumen Pakej Iklan</strong></td>
+            <td>
+              <div class="document-link">
+                <i class="far fa-file-pdf"></i>
+                <span>{{ getFileName2('Kontrak Iklan') }}</span>
+                <span style="float: right">
+                  <button nz-button nzType="primary" (click)="handleAttachment('preview', 'Kontrak Iklan','Jaminan Bank')">Lihat</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Surat Tuntutan</strong></td>
+            <td>
+              <div class="document-link">
+                <i class="far fa-file-pdf"></i>
+                <span>{{ getFileName2('Invois Rasmi') }}</span>
+                <span style="float: right">
+                  <button nz-button nzType="primary" (click)="handleAttachment('preview', 'Invois Rasmi','Jaminan Bank')">Lihat</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Bukti Bayaran</strong></td>
+            <td>
+              <div class="document-link">
+                <i class="far fa-file-pdf"></i>
+                <span>{{ getFileName2('proof') }}</span>
+                <span style="float: right">
+                  <button nz-button nzType="primary" (click)="handleAttachment('preview', 'proof','Jaminan Bank')">Lihat</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <!-- Show client reason if NOT client -->
+          <tr *ngIf="!(role === 2 || role === 3)">
+            <td><strong>Ulasan Sebab Pembatalan Klien</strong></td>
+            <td>
+              {{ packageData?.cancellation?.client_cancellation_reason }}
+            </td>
+          </tr>
+          <tr *ngIf="(role === 2 || role === 3) && packageData?.cancellation">
+            <td><strong>Ulasan Sebab Pembatalan</strong></td>
+            <td>
+              {{ packageData?.cancellation?.client_cancellation_reason }}
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <!-- Client cancellation reason -->
+    <div *ngIf="(role === 2 || role === 3) && currentStep === 3">
+      <form nz-form [formGroup]="cancellationForm" nzLayout="vertical">
+        <nz-form-item style="margin-top: 24px">
+          <nz-form-label nzFor="cancellationReason">
+            <strong>Ulasan Sebab Pembatalan</strong>
+          </nz-form-label>
+          <nz-form-control
+            [nzErrorTip]="getCancellationError()"
+            [nzValidateStatus]="cancellationForm.get('cancellationReason')!"
+          >
+            <textarea
+              nz-input
+              formControlName="cancellationReason"
+              placeholder="Ulasan sebab pembatalan"
+              rows="4"
+              id="cancellationReason"
+            ></textarea>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </div>
+    <ng-container
+      *ngIf="
+        (role === 2 || role === 3) &&
+        packageData &&
+        packageData?.cancellation?.status === 'Kemaskini'
+      "
+    >
+      <form [formGroup]="adjustmentForm" nz-form nzLayout="vertical">
+        <div class="redisection" style="margin-top: 24px">
+          <p class="heading">
+            Sila pilih salah satu tindakan berikut untuk pelarasan baki deposit
+            anda
+          </p>
+          <div class="form-grid">
+            <nz-form-item>
+              <nz-form-control
+                [nzValidateStatus]="adjustmentForm.get('selectedAction')!"
+              >
+                <nz-radio-group formControlName="selectedAction">
+                  <label nz-radio nzValue="tuntutan">Tuntutan Deposit</label>
+                  <label nz-radio nzValue="kredit">Kredit ke Hasil</label>
+                  <label nz-radio nzValue="bawa">Bawa ke Bulan Hadapan</label>
+                </nz-radio-group>
+                <div
+                  style="color: red"
+                  *ngIf="
+                    adjustmentForm
+                      .get('selectedAction')
+                      ?.hasError('required') &&
+                    adjustmentForm.get('selectedAction')?.touched
+                  "
+                >
+                  Sila pilih satu tindakan.
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-top: 24px">
+          <div nz-row nzGap="24px" style="margin-bottom: 12px; gap: 24px 0">
+            <div nz-form-item nz-col nzSpan="12">
+              <div nz-form-label>Resit ASAL Bayaran</div>
+              <div nz-form-control>
+                <div class="upload-container">
+                  <nz-upload
+                    [nzDisabled]=""
+                    (nzChange)="uploadChangeAdjustment($event, 'receiptFile')"
+                    [nzShowUploadList]="false"
+                    [nzAccept]="['.pdf', '.doc']"
+                    class="custom-upload"
+                    [ngClass]="{
+                      'invalid-upload':
+                        adjustmentForm.get('receiptFile')?.invalid &&
+                        adjustmentForm.get('receiptFile')?.touched
+                    }"
+                  >
+                    <div
+                      class="upload-area"
+                      [class.has-file]="
+                        adjustmentForm.get('receiptFile')?.value?.length > 0
+                      "
+                    >
+                      <div class="upload-content">
+                        <div class="upload-text">
+                          <span class="upload-hint">
+                            <ng-container
+                              *ngIf="
+                                adjustmentForm.get('receiptFile')?.value
+                                  ?.length > 0;
+                                else hint
+                              "
+                            >
+                              {{ getFileNameAdjustment("receiptFile") }}
+                            </ng-container>
+                            <ng-template #hint>
+                              Sila muat naik fail anda (pdf / doc)
+                            </ng-template>
+                          </span>
+                        </div>
+                        <button
+                          nz-button
+                          type="button"
+                          nzType="primary"
+                          class="upload-button"
+                        >
+                          Pilih Fail
+                        </button>
+                      </div>
+                    </div>
+                  </nz-upload>
+                  <div
+                    class="error-message"
+                    *ngIf="
+                      adjustmentForm.get('receiptFile')?.invalid &&
+                      adjustmentForm.get('receiptFile')?.touched
+                    "
+                  >
+                    <div
+                      *ngIf="adjustmentForm.get('receiptFile')?.errors?.['fileRequired']"
+                      style="color: red"
+                    >
+                      Sila Muat Naik Fail
+                    </div>
+                    <div
+                      *ngIf="adjustmentForm.get('receiptFile')?.errors?.['fileInvalid']"
+                      style="color: red"
+                    >
+                      Sila Muat Naik fileInvalid
+                    </div>
+                    <div
+                      *ngIf="adjustmentForm.get('receiptFile')?.errors?.['fileTooLarge']"
+                      style="color: red"
+                    >
+                      Saiz fail mestilah kurang daripada 2 MB
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div nz-form-item nz-col nzSpan="12">
+              <div nz-form-label>Maklumat Akaun Bank</div>
+              <div nz-form-control>
+                <div class="upload-container">
+                  <nz-upload
+                    [nzDisabled]=""
+                    (nzChange)="
+                      uploadChangeAdjustment($event, 'bankStatementFile')
+                    "
+                    [nzShowUploadList]="false"
+                    [nzAccept]="['.pdf', '.doc']"
+                    class="custom-upload"
+                    [ngClass]="{
+                      'invalid-upload':
+                        adjustmentForm.get('bankStatementFile')?.invalid &&
+                        adjustmentForm.get('bankStatementFile')?.touched
+                    }"
+                  >
+                    <div
+                      class="upload-area"
+                      [class.has-file]="
+                        adjustmentForm.get('bankStatementFile')?.value?.length >
+                        0
+                      "
+                    >
+                      <div class="upload-content">
+                        <div class="upload-text">
+                          <span class="upload-hint">
+                            <ng-container
+                              *ngIf="
+                                adjustmentForm.get('bankStatementFile')?.value
+                                  ?.length > 0;
+                                else hint
+                              "
+                            >
+                              {{ getFileNameAdjustment("bankStatementFile") }}
+                            </ng-container>
+                            <ng-template #hint>
+                              Sila muat naik fail anda (pdf / doc)
+                            </ng-template>
+                          </span>
+                        </div>
+                        <button
+                          nz-button
+                          type="button"
+                          nzType="primary"
+                          class="upload-button"
+                        >
+                          Pilih Fail
+                        </button>
+                      </div>
+                    </div>
+                  </nz-upload>
+                  <div
+                    class="error-message"
+                    *ngIf="adjustmentForm.get('bankStatementFile')?.touched"
+                  >
+                    <div
+                      *ngIf="adjustmentForm.get('bankStatementFile')?.errors?.['fileRequired']"
+                      style="color: red"
+                    >
+                      Sila Muat Naik Fail
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div nz-form-item nz-col nzSpan="12">
+              <div nz-form-label>Maklumat Penerima</div>
+              <div nz-form-control>
+                <div class="upload-container">
+                  <nz-upload
+                    [nzDisabled]=""
+                    (nzChange)="uploadChangeAdjustment($event, 'receiverFile')"
+                    [nzShowUploadList]="false"
+                    [nzAccept]="['.pdf', '.doc']"
+                    class="custom-upload"
+                    [ngClass]="{
+                      'invalid-upload':
+                        adjustmentForm.get('receiverFile')?.invalid &&
+                        adjustmentForm.get('receiverFile')?.touched
+                    }"
+                  >
+                    <div
+                      class="upload-area"
+                      [class.has-file]="
+                        adjustmentForm.get('receiverFile')?.value?.length > 0
+                      "
+                    >
+                      <div class="upload-content">
+                        <div class="upload-text">
+                          <span class="upload-hint">
+                            <ng-container
+                              *ngIf="
+                                adjustmentForm.get('receiverFile')?.value
+                                  ?.length > 0;
+                                else hint
+                              "
+                            >
+                              {{ getFileNameAdjustment("receiverFile") }}
+                            </ng-container>
+                            <ng-template #hint>
+                              Sila muat naik fail anda (pdf / doc)
+                            </ng-template>
+                          </span>
+                        </div>
+                        <button
+                          nz-button
+                          type="button"
+                          nzType="primary"
+                          class="upload-button"
+                        >
+                          Pilih Fail
+                        </button>
+                      </div>
+                    </div>
+                  </nz-upload>
+                  <div
+                    class="error-message"
+                    *ngIf="adjustmentForm.get('receiverFile')?.touched"
+                  >
+                    <div
+                      *ngIf="adjustmentForm.get('receiverFile')?.errors?.['fileRequired']"
+                      style="color: red"
+                    >
+                      Sila Muat Naik Fail
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div nz-form-item nz-col nzSpan="12">
+              <div nz-form-label>Surat Akuan Sumpah</div>
+              <div nz-form-control>
+                <div class="upload-container">
+                  <nz-upload
+                    [nzDisabled]=""
+                    (nzChange)="
+                      uploadChangeAdjustment($event, 'swornStatementFile')
+                    "
+                    [nzShowUploadList]="false"
+                    [nzAccept]="['.pdf', '.doc']"
+                    class="custom-upload"
+                    [ngClass]="{
+                      'invalid-upload':
+                        adjustmentForm.get('swornStatementFile')?.invalid &&
+                        adjustmentForm.get('swornStatementFile')?.touched
+                    }"
+                  >
+                    <div
+                      class="upload-area"
+                      [class.has-file]="
+                        adjustmentForm.get('swornStatementFile')?.value
+                          ?.length > 0
+                      "
+                    >
+                      <div class="upload-content">
+                        <div class="upload-text">
+                          <span class="upload-hint">
+                            <ng-container
+                              *ngIf="
+                                adjustmentForm.get('swornStatementFile')?.value
+                                  ?.length > 0;
+                                else hint
+                              "
+                            >
+                              {{ getFileNameAdjustment("swornStatementFile") }}
+                            </ng-container>
+                            <ng-template #hint>
+                              Sila muat naik fail anda (pdf / doc)
+                            </ng-template>
+                          </span>
+                        </div>
+                        <button
+                          nz-button
+                          type="button"
+                          nzType="primary"
+                          class="upload-button"
+                        >
+                          Pilih Fail
+                        </button>
+                      </div>
+                    </div>
+                  </nz-upload>
+                  <div
+                    class="error-message"
+                    *ngIf="adjustmentForm.get('swornStatementFile')?.touched"
+                  >
+                    <div
+                      *ngIf="adjustmentForm.get('swornStatementFile')?.errors?.['fileRequired']"
+                      style="color: red"
+                    >
+                      Sila Muat Naik Fail
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-field">
+            <nz-form-item>
+              <label class="label">Ulasan</label>
+              <nz-form-control
+                [nzValidateStatus]="adjustmentForm.get('ulasan')!"
+              >
+                <textarea
+                  nz-input
+                  formControlName="ulasan"
+                  rows="3"
+                  placeholder="Ulasan"
+                ></textarea>
+                <div
+                  style="color: red"
+                  *ngIf="
+                    adjustmentForm.get('ulasan')?.hasError('required') &&
+                    adjustmentForm.get('ulasan')?.touched
+                  "
+                >
+                  Ulasan diperlukan untuk tindakan ini.
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div class="button-container" style="margin-top: 24px">
+          <button nz-button nzType="primary" (click)="onSubmitClientDecision()">
+            Hantar
+          </button>
+        </div>
+      </form>
+    </ng-container>
+<ng-container
+      *ngIf="
+        (role === 2 || role === 3) &&
+        packageData &&
+        packageData?.cancellation?.status === 'Tidak_Diluluskan'
+      "
+    >
+      <form [formGroup]="cancellationForm" nz-form nzLayout="vertical">
+        <div>
+          <nz-form-item>
+            <nz-form-label
+              nzFor="rejectReason"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan sebab tidak diluluskan</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzValidateStatus]="cancellationForm.get('rejectReason')!"
+            >
+              <textarea
+                nz-input
+                formControlName="rejectReason"
+                rows="4"
+                placeholder="Sila nyatakan sebab penolakan"
+                required
+                readonly
+                [value]="this.packageData?.cancellation?.approver_decision_reason"
+              >
+              </textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="button-container" style="margin-top: 24px">
+          <button nz-button nzType="primary" (click)="closeApp()">
+            Tutup
+          </button>
+        </div>
+      </form>
+    </ng-container>
+    <!-- Action buttons -->
+    <div style="margin-top: 24px; text-align: right">
+      <!-- Client (role 2 or 3) -->
+      <ng-container *ngIf="role === 2 || role === 3">
+        <button
+          nz-button
+          nzType="primary"
+          (click)="proceedToReason()"
+          *ngIf="
+            (currentStep === 2 && !packageData?.cancellation) ||
+            (currentStep === 2 && packageData?.cancellation?.status === 'Kuiri')
+          "
+        >
+          Batal Pakej Iklan
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          (click)="submitCancellation()"
+          *ngIf="currentStep === 3"
+        >
+          Hantar
+        </button>
+      </ng-container>
+
+      <!-- Provider (role 4) -->
+      <ng-container *ngIf="role === 1">
+        <button nz-button nzType="primary" (click)="submitToApprover()">
+          Hantar
+        </button>
+      </ng-container>
+
+      <!-- Approver (role 5) -->
+      <!-- <ng-container *ngIf="role === 5 && !showApproverForm">
+        <button
+          nz-button
+          nzType="default"
+          nzDanger
+          style="margin-right: 8px"
+          (click)="disapproveCancellation()"
+        >
+          <i nz-icon nzType="close-circle"></i> Tidak Setuju
+        </button>
+        <button nz-button nzType="primary" (click)="approveCancellation()">
+          <i nz-icon nzType="check-circle"></i> Setuju
+        </button>
+      </ng-container> -->
+
+      <!-- Approver form (role 5) -->
+      <div *ngIf="role === 5" style="margin-top: 24px">
+        <form nz-form [formGroup]="cancellationForm" nzLayout="vertical">
+          <!-- Approver File -->
+          <div nz-form-item *ngIf="workflowStage === 'approverFirst'">
+            <nz-form-label style="text-align: left; width: 100%"
+              >Laporan IGFMAS</nz-form-label
+            >
+            <nz-form-control style="width: 100%">
+              <div
+                class="upload-container"
+                [ngClass]="{
+                  'has-file': !!cancellationForm.get('approver_document_path')
+                    ?.value,
+                  'invalid-upload':
+                    cancellationForm.get('approver_document_path')?.invalid &&
+                    cancellationForm.get('approver_document_path')?.touched
+                }"
+              >
+                <nz-upload
+                  [nzDisabled]="role !== 5"
+                  (nzChange)="uploadChange($event, 'approver_document_path')"
+                  [nzShowUploadList]="false"
+                  [nzAccept]="'.pdf'"
+                  class="custom-upload"
+                >
+                  <div class="upload-area">
+                    <div class="upload-content">
+                      <div class="upload-text">
+                        <span class="upload-hint">
+                          <ng-container
+                            *ngIf="
+                              cancellationForm.get('approver_document_path')
+                                ?.value;
+                              else hint
+                            "
+                          >
+                            {{ getFileName("approver_document_path") }}
+                          </ng-container>
+                          <ng-template #hint> Sila muat naik fail </ng-template>
+                        </span>
+                      </div>
+                      <button
+                        nz-button
+                        type="button"
+                        nzType="primary"
+                        class="upload-button"
+                      >
+                        Pilih Fail
+                      </button>
+                    </div>
+                  </div>
+                </nz-upload>
+
+                <div
+                  class="error-message"
+                  style="text-align: left; width: 100%"
+                  *ngIf="
+                    cancellationForm.get('approver_document_path')?.touched
+                  "
+                >
+                  <div
+                    *ngIf="
+                      cancellationForm.get('approver_document_path')?.errors?.['fileRequired']
+                    "
+                    style="color: red"
+                  >
+                    Sila Muat Naik Fail
+                  </div>
+                  <div
+                    *ngIf="
+                      cancellationForm.get('approver_document_path')?.errors?.['fileInvalid']
+                    "
+                    style="color: red"
+                  >
+                    Format fail tidak sah (hanya PDF dibenarkan)
+                  </div>
+                </div>
+              </div>
+            </nz-form-control>
+          </div>
+          <div
+            nz-row
+            nzGap="small"
+            style="margin-bottom: 12px"
+            *ngIf="workflowStage !== 'approverFirst'"
+          >
+            <div nz-form-item nz-col nzSpan="24">
+              <div nz-form-label style="text-align: left">Laporan IGFMAS</div>
+              <div nz-form-control>
+                <!-- <input nz-input formControlName="company_act" [disabled]="roleId === 'admin' || roleId === 'approver' || roleId === 'provider'"
+                  style="width: 50%" /> -->
+                <div class="arms-file-wrap">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M8.26653 14.6797C8.08253 14.6797 7.95853 14.6977 7.89453 14.7157V15.8937C7.97053 15.9117 8.06553 15.9167 8.19653 15.9167C8.67553 15.9167 8.97053 15.6747 8.97053 15.2657C8.97053 14.8997 8.71653 14.6797 8.26653 14.6797ZM11.7535 14.6917C11.5535 14.6917 11.4235 14.7097 11.3465 14.7277V17.3377C11.4235 17.3557 11.5475 17.3557 11.6595 17.3557C12.4765 17.3617 13.0085 16.9117 13.0085 15.9597C13.0145 15.1297 12.5295 14.6917 11.7535 14.6917Z"
+                      fill="black"
+                    />
+                    <path
+                      d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2ZM9.498 16.19C9.189 16.48 8.733 16.61 8.202 16.61C8.09902 16.6119 7.99605 16.6059 7.894 16.592V18.018H7V14.082C7.40347 14.022 7.81112 13.9946 8.219 14C8.776 14 9.172 14.106 9.439 14.319C9.693 14.521 9.865 14.852 9.865 15.242C9.864 15.634 9.734 15.965 9.498 16.19ZM13.305 17.545C12.885 17.894 12.246 18.06 11.465 18.06C10.997 18.06 10.666 18.03 10.441 18V14.083C10.8446 14.0243 11.2521 13.9966 11.66 14C12.417 14 12.909 14.136 13.293 14.426C13.708 14.734 13.968 15.225 13.968 15.93C13.968 16.693 13.689 17.22 13.305 17.545ZM17 14.77H15.468V15.681H16.9V16.415H15.468V18.019H14.562V14.03H17V14.77ZM14 9H13V4L18 9H14Z"
+                      fill="black"
+                    />
+                  </svg>
+                  <span class="upload-file-name">{{
+                    getFileName("approver_document_path")
+                  }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Approver Comment -->
+          <nz-form-item>
+            <nz-form-label
+              nzFor="approverReason"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan Pelulus</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzValidateStatus]="cancellationForm.get('approverReason')!"
+            >
+              <textarea
+                nz-input
+                formControlName="approverReason"
+                rows="4"
+                [readonly]="workflowStage !== 'approverFirst'"
+              >
+              </textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- BPP Review -->
+          <nz-form-item *ngIf="workflowStage === 'approverFinal' || workflowStage === 'approverComplete'">
+            <nz-form-label
+              nzFor="bpp_review_comment"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan BPP</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzValidateStatus]="cancellationForm.get('bpp_review_comment')!"
+            >
+              <textarea
+                nz-input
+                formControlName="bpp_review_comment"
+                rows="4"
+                readonly
+              >
+              </textarea>
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item *ngIf="showRejectReason">
+            <nz-form-label
+              nzFor="rejectReason"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan sebab tidak diluluskan</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzValidateStatus]="cancellationForm.get('rejectReason')!"
+            >
+              <textarea
+                nz-input
+                formControlName="rejectReason"
+                rows="4"
+                placeholder="Sila nyatakan sebab penolakan"
+                required
+              >
+              </textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+        <ng-container *ngIf="workflowStage === 'approverComplete'">
+          <div>
+            <div style="text-align: left">Maklumat Klien / Agensi</div>
+            <nz-table
+              #basicTable
+              class="custom-table"
+              *ngIf="packageData?.cancellation?.refund_method === 'tuntutan'"
+            >
+              <tbody>
+                <tr>
+                  <td><strong>Pilihan Klien / Agensi</strong></td>
+                  <td>{{ "Tuntutan Deposit" }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 40%">
+                    <strong>Resit ASAL Bayaran</strong>
+                  </td>
+                  <td>
+                    <ng-container
+                      *ngIf="getClientDoc('client_doc_1'); else noDoc1"
+                    >
+                      <div class="document-link">
+                        <i class="far fa-file-pdf"></i>
+                        <span>{{
+                          getClientDoc("client_doc_1")?.original_name
+                        }}</span>
+                        <span style="float: right">
+                          <button nz-button nzType="primary">Lihat</button>
+                        </span>
+                      </div>
+                    </ng-container>
+                    <ng-template #noDoc1
+                      ><span style="color: gray"
+                        >Tiada Dokumen</span
+                      ></ng-template
+                    >
+                  </td>
+                </tr>
+
+                <!-- Client Document 2 -->
+                <tr>
+                  <td><strong>Maklumat Akaun Bank</strong></td>
+                  <td>
+                    <ng-container
+                      *ngIf="getClientDoc('client_doc_2'); else noDoc2"
+                    >
+                      <div class="document-link">
+                        <i class="far fa-file-pdf"></i>
+                        <span>{{
+                          getClientDoc("client_doc_2")?.original_name
+                        }}</span>
+                        <span style="float: right">
+                          <button nz-button nzType="primary">Lihat</button>
+                        </span>
+                      </div>
+                    </ng-container>
+                    <ng-template #noDoc2
+                      ><span style="color: gray"
+                        >Tiada Dokumen</span
+                      ></ng-template
+                    >
+                  </td>
+                </tr>
+
+                <!-- Client Document 3 -->
+                <tr>
+                  <td><strong>Maklumat Penerima</strong></td>
+                  <td>
+                    <ng-container
+                      *ngIf="getClientDoc('client_doc_3'); else noDoc3"
+                    >
+                      <div class="document-link">
+                        <i class="far fa-file-pdf"></i>
+                        <span>{{
+                          getClientDoc("client_doc_3")?.original_name
+                        }}</span>
+                        <span style="float: right">
+                          <button nz-button nzType="primary">Lihat</button>
+                        </span>
+                      </div>
+                    </ng-container>
+                    <ng-template #noDoc3
+                      ><span style="color: gray"
+                        >Tiada Dokumen</span
+                      ></ng-template
+                    >
+                  </td>
+                </tr>
+
+                <!-- Client Document 4 -->
+                <tr>
+                  <td><strong>Surat Akuan Sumpah</strong></td>
+                  <td>
+                    <ng-container
+                      *ngIf="getClientDoc('client_doc_4'); else noDoc4"
+                    >
+                      <div class="document-link">
+                        <i class="far fa-file-pdf"></i>
+                        <span>{{
+                          getClientDoc("client_doc_4")?.original_name
+                        }}</span>
+                        <span style="float: right">
+                          <button nz-button nzType="primary">Lihat</button>
+                        </span>
+                      </div>
+                    </ng-container>
+                    <ng-template #noDoc4
+                      ><span style="color: gray"
+                        >Tiada Dokumen</span
+                      ></ng-template
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </nz-table>
+            <ng-container
+              *ngIf="packageData?.cancellation?.refund_method === 'kredit' || packageData?.cancellation?.refund_method === 'bawa'"
+            >
+              <nz-table #basicTable class="custom-table">
+                <tbody>
+                  <tr>
+                    <td><strong>Pilihan Klien / Agensi</strong></td>
+                    <td>{{ packageData?.cancellation?.refund_method === 'kredit' ? "Kredit ke hasil " : "Bawa ke hadapan"  }}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+              <div>
+                <nz-form-item>
+                  <nz-form-label nzCol nzSpan="24">Ulasan Klien / Agensi</nz-form-label>
+                  <nz-form-control>
+                    <textarea
+                      nz-input
+                      rows="3"
+                      [value]="packageData?.cancellation?.client_refund_comment"
+                      readonly></textarea>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </ng-container>
+            <ng-container>
+              <button nz-button nzType="primary" (click)="approverComplete(packageData?.cancellation?.refund_method)">Sahkan</button>
+            </ng-container>
+          </div>
+        </ng-container>
+        <!-- Buttons -->
+        <div style="margin-top: 12px">
+          <!-- First submission -->
+          <button
+            nz-button
+            nzType="primary"
+            *ngIf="workflowStage === 'approverFirst'"
+            (click)="submitApproval()"
+          >
+            Hantar untuk Semakan BPP
+          </button>
+
+          <!-- After BPP review -->
+          <ng-container
+            *ngIf="workflowStage === 'approverFinal' && !showRejectReason"
+          >
+            <button
+              nz-button
+              nzType="default"
+              (click)="rejectAfterBPP()"
+              style="margin-right: 10px"
+            >
+              Tidak Diluluskan
+            </button>
+            <button nz-button nzType="primary" (click)="acceptAfterBPP()">
+              Hantar untuk Semakan
+            </button>
+          </ng-container>
+          <ng-container
+            *ngIf="workflowStage === 'approverFinal' && showRejectReason"
+          >
+            <button
+              nz-button
+              nzType="primary"
+              (click)="rejectConfirmAfterBPP()"
+            >
+              Hantar
+            </button>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- BPP RTM -->
+      <div *ngIf="role === 4" style="margin-top: 24px">
+        <form nz-form [formGroup]="cancellationForm" nzLayout="vertical">
+          <div nz-row nzGap="small" style="margin-bottom: 12px">
+            <div nz-form-item nz-col nzSpan="24">
+              <div nz-form-label style="text-align: left">Laporan IGFMAS</div>
+              <div nz-form-control>
+                <!-- <input nz-input formControlName="company_act" [disabled]="roleId === 'admin' || roleId === 'approver' || roleId === 'provider'"
+                  style="width: 50%" /> -->
+                <div class="arms-file-wrap">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M8.26653 14.6797C8.08253 14.6797 7.95853 14.6977 7.89453 14.7157V15.8937C7.97053 15.9117 8.06553 15.9167 8.19653 15.9167C8.67553 15.9167 8.97053 15.6747 8.97053 15.2657C8.97053 14.8997 8.71653 14.6797 8.26653 14.6797ZM11.7535 14.6917C11.5535 14.6917 11.4235 14.7097 11.3465 14.7277V17.3377C11.4235 17.3557 11.5475 17.3557 11.6595 17.3557C12.4765 17.3617 13.0085 16.9117 13.0085 15.9597C13.0145 15.1297 12.5295 14.6917 11.7535 14.6917Z"
+                      fill="black"
+                    />
+                    <path
+                      d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2ZM9.498 16.19C9.189 16.48 8.733 16.61 8.202 16.61C8.09902 16.6119 7.99605 16.6059 7.894 16.592V18.018H7V14.082C7.40347 14.022 7.81112 13.9946 8.219 14C8.776 14 9.172 14.106 9.439 14.319C9.693 14.521 9.865 14.852 9.865 15.242C9.864 15.634 9.734 15.965 9.498 16.19ZM13.305 17.545C12.885 17.894 12.246 18.06 11.465 18.06C10.997 18.06 10.666 18.03 10.441 18V14.083C10.8446 14.0243 11.2521 13.9966 11.66 14C12.417 14 12.909 14.136 13.293 14.426C13.708 14.734 13.968 15.225 13.968 15.93C13.968 16.693 13.689 17.22 13.305 17.545ZM17 14.77H15.468V15.681H16.9V16.415H15.468V18.019H14.562V14.03H17V14.77ZM14 9H13V4L18 9H14Z"
+                      fill="black"
+                    />
+                  </svg>
+                  <span class="upload-file-name">{{
+                    getFileName("approver_document_path")
+                  }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label
+              nzFor="approverReason"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan Pelulus</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzErrorTip]="getCancellationError()"
+              [nzValidateStatus]="cancellationForm.get('approverReason')!"
+            >
+              <textarea
+                nz-input
+                formControlName="approverReason"
+                placeholder="Ulasan Pelulus"
+                rows="4"
+                id="approverReason"
+                readonly
+              ></textarea>
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-label
+              nzFor="bpp_review_comment"
+              nzRequired
+              style="text-align: left"
+            >
+              <strong>Ulasan BPP</strong>
+            </nz-form-label>
+            <nz-form-control
+              [nzErrorTip]="getCancellationError()"
+              [nzValidateStatus]="cancellationForm.get('bpp_review_comment')!"
+            >
+              <textarea
+                nz-input
+                formControlName="bpp_review_comment"
+                placeholder="Ulasan Pelulus"
+                rows="4"
+                id="bpp_review_comment"
+              ></textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+        <button nz-button nzType="primary" (click)="submitBPPApproval()">
+          Hantar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<nz-modal [(nzVisible)]="previewVisible" nzTitle="'Sijil Pendaftaran{{currentFileTitle}}'" [nzWidth]="800"
+            [nzFooter]="modalFooter" (nzOnCancel)="closePreview()" nzCentered>
+
+            <ng-container *nzModalContent>
+              <div class="preview-container">
+                <div class="preview-header">
+                  <div class="file-info-header">
+                    <i nz-icon nzType="file-pdf" nzTheme="outline" style="color: #ff4d4f; margin-right: 8px;"></i>
+                    <span class="filename">{{ currentPreviewFile?.name }}</span>
+                  </div>
+                </div>
+
+                <div class="preview-content">                  
+                  <div *ngIf="isPreviewPDF" class="pdf-preview">
+                    <iframe [src]="sanitizedPreviewUrl" width="100%" height="600px" frameborder="0">
+                    </iframe>
+                  </div>
+
+
+
+                  <div *ngIf="isPreviewImage" class="image-preview">
+                    <img [src]="previewUrl" alt="Document preview" style="max-width: 100%; height: auto;">
+                  </div>                  
+                  <div *ngIf="isPreviewDocument" class="document-preview">
+                    <nz-result nzIcon="file-text" nzTitle="Document Preview"
+                      nzSubTitle="Preview not available for this file type. Please download to view.">
+
+                    </nz-result>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-template #modalFooter>
+              <div class="modal-footer-actions">
+                <button nz-button nzType="default" (click)="closePreview()">
+                  <i nz-icon nzType="close"></i>
+                  Tutup
+                </button>
+              </div>
+            </ng-template>
+          </nz-modal>

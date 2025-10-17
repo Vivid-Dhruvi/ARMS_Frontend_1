@@ -1,0 +1,79 @@
+<ul nz-menu nzMode="inline">
+  <ng-container *ngFor="let nav of navs">
+    <li
+      *ngIf="nav.children; else menuItem"
+      nz-submenu
+      [nzTitle]="nav.label"
+      [nzIcon]="nav.icon ? nav.icon : null"
+      [(nzOpen)]="openMap[nav.route]"
+      (nzOpenChange)="openHandler(nav.route)"
+    >
+      <ul>
+        <ng-container *ngFor="let child of nav.children">
+          <li
+            *ngIf="child.children; else childMenuItem"
+            nz-submenu
+            [nzTitle]="child.label"
+            [nzIcon]="child.icon ? child.icon : null"
+            [(nzOpen)]="openMap[nav.route + '/' + child.route]"
+            (nzOpenChange)="openHandler(nav.route + '/' + child.route)"
+          >
+            <ul>
+              <ng-container *ngFor="let subchild of child.children">
+                <li
+                  *ngIf="!subchild.children"
+                  nz-menu-item
+                  [routerLink]="['/dashboard', nav.route, child.route, subchild.route]"
+                  [routerLinkActive]="['ant-menu-item-selected']"
+                >
+                  <span *ngIf="subchild.icon" nz-icon [nzType]="subchild.icon"></span>
+                  {{ subchild.label }}
+                </li>
+                <li
+                  *ngIf="subchild.children"
+                  nz-submenu
+                  [nzTitle]="subchild.label"
+                  [nzIcon]="subchild.icon ? subchild.icon : null"
+                  [(nzOpen)]="openMap[nav.route + '/' + child.route + '/' + subchild.route]"
+                  (nzOpenChange)="openHandler(nav.route + '/' + child.route + '/' + subchild.route)"
+                >
+                  <ul>
+                    <li
+                      *ngFor="let subsubchild of subchild.children"
+                      nz-menu-item
+                      [routerLink]="['/dashboard', nav.route, child.route, subchild.route, subsubchild.route]"
+                      [routerLinkActive]="['ant-menu-item-selected']"
+                    >
+                      <span *ngIf="subsubchild.icon" nz-icon [nzType]="subsubchild.icon"></span>
+                      {{ subsubchild.label }}
+                    </li>
+                  </ul>
+                </li>
+              </ng-container>
+            </ul>
+          </li>
+          <ng-template #childMenuItem>
+            <li
+              nz-menu-item
+              [routerLink]="['/dashboard', nav.route, child.route]"
+              [routerLinkActive]="['ant-menu-item-selected']"
+            >
+              <span *ngIf="child.icon" nz-icon [nzType]="child.icon"></span>
+              {{ child.label }}
+            </li>
+          </ng-template>
+        </ng-container>
+      </ul>
+    </li>
+    <ng-template #menuItem>
+      <li
+        nz-menu-item
+        [routerLink]="['/dashboard', nav.route]"
+        [routerLinkActive]="['ant-menu-item-selected']"
+      >
+        <span *ngIf="nav.icon" nz-icon [nzType]="nav.icon"></span>
+        {{ nav.label }}
+      </li>
+    </ng-template>
+  </ng-container>
+</ul>

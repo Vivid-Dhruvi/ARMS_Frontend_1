@@ -1,0 +1,49 @@
+.booking-info-container {
+  padding: 24px;
+  min-height: 100vh;
+
+  h2 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .ant-btn {
+    border-radius: 4px;
+    font-weight: 500;
+    height: 40px;
+    padding: 0 20px;
+
+    &.ant-btn-default {
+      border-color: #d9d9d9;
+      color: #666;
+
+      &:hover {
+        border-color: #326EB3;
+        color: #326EB3;
+      }
+    }
+  }
+
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .booking-info-container {
+    padding: 16px;
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+}

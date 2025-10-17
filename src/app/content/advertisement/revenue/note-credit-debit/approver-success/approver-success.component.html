@@ -1,0 +1,16 @@
+<div class="advertisement-material-result">
+  <div class="result-container">
+    <div class="result-text">
+      <h1>{{ successData.heading }}</h1>
+      <p>{{ successData.text }}</p>
+    </div>
+    <div class="result-actions">
+      <button nz-button nzType="primary" nzSize="large" (click)="goToDashboard()">
+        {{ successData.buttonText }}
+      </button>
+      <button nz-button nzSize="large" (click)="goBackToNotes()" class="ms-3">
+        Kembali ke Senarai
+      </button>
+    </div>
+  </div>
+</div>

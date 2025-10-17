@@ -1,0 +1,79 @@
+<div class="container-fluid">
+  <!-- Header -->
+  <div class="card-buttons mb-3">
+    <button nz-button nzType="primary" (click)="returnToTable()">
+      <span nz-icon nzType="left"></span> Kembali
+    </button>
+  </div>
+  
+  <!-- Loading State -->
+  <div *ngIf="loadingState" class="text-center p-4">
+    <nz-spin nzSize="large"></nz-spin>
+    <p>Memuatkan data...</p>
+  </div>
+  
+  <!-- Detail View Content -->
+  <div *ngIf="!loadingState" class="card shadow rounded p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">{{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}</h3>
+    </div>
+    
+    <h4 class="mb-3">Maklumat {{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}</h4>
+    
+    <nz-descriptions nzBordered [nzColumn]="2">
+      <nz-descriptions-item nzTitle="No. {{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}">
+        {{ formData.code }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Agensi">
+        {{ formData.agencycode }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Agensi">
+        {{ formData.agencyName }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Saluran">
+        {{ formData.saluran }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Bulan Siaran">
+        {{ formData.bulansiaran }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Klien">
+        {{ formData.noKlien }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Kontrak">
+        {{ formData.noKontrak }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Barangan">
+        {{ formData.barangan }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah">
+        RM {{ FormData.jumlah?.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Komisen (-) (15%)">
+        RM {{ FormData.komisenAmount?.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="SST (+) (8%)">
+        RM {{ FormData.sstAmount?.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Keseluruhan">
+        RM {{ FormData.totalAmount?.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+    
+    <div class="mt-4">
+      <label class="form-label fw-bold">Catatan</label>
+      <div class="form-control-plaintext bg-light p-3 rounded">
+        {{ formData.catatan }}
+      </div>
+    </div>
+    
+    <!-- Action Buttons for Approver -->
+    <div class="d-flex justify-content-end gap-3 mt-4">
+      <button nz-button nzType="default" (click)="queryNote()">
+        Kuiri
+      </button>
+      <button nz-button nzType="primary" (click)="approveNote()">
+        Lulus
+      </button>
+    </div>
+  </div>
+</div>

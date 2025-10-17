@@ -1,0 +1,109 @@
+.request-proforma-container {
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+
+  nz-card {
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+
+    .ant-card-head {
+      background-color: #326EB3;
+      color: white;
+      border-radius: 8px 8px 0 0;
+
+      .ant-card-head-title {
+        color: white;
+        font-weight: 600;
+        font-size: 18px;
+      }
+    }
+
+    .ant-card-body {
+      padding: 32px;
+    }
+  }
+
+  nz-form-item {
+    margin-bottom: 16px;
+
+    nz-form-label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    nz-select,
+    nz-date-picker,
+    input,
+    textarea {
+      border-radius: 4px;
+      border: 1px solid #d9d9d9;
+
+      &:hover {
+        border-color: #326EB3;
+      }
+
+      &:focus {
+        border-color: #326EB3;
+        box-shadow: 0 0 0 2px rgba(50, 110, 179, 0.2);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .ant-btn {
+    border-radius: 4px;
+    font-weight: 500;
+    height: 40px;
+    padding: 0 24px;
+
+    &.ant-btn-primary {
+      background-color: #326EB3;
+      border-color: #326EB3;
+
+      &:hover {
+        background-color: #2a5a9e;
+        border-color: #2a5a9e;
+      }
+    }
+
+    &.ant-btn-default {
+      border-color: #d9d9d9;
+      color: #666;
+
+      &:hover {
+        border-color: #326EB3;
+        color: #326EB3;
+      }
+    }
+  }
+
+  .ant-form-item-required::before {
+    color: #ff4d4f;
+  }
+
+  .ant-form-item-explain-error {
+    color: #ff4d4f;
+    font-size: 12px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .request-proforma-container {
+    padding: 16px;
+
+    nz-card .ant-card-body {
+      padding: 20px;
+    }
+
+    nz-col {
+      margin-bottom: 8px;
+    }
+  }
+}

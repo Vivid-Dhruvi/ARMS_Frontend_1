@@ -1,0 +1,56 @@
+<ng-container *ngIf="!advertisingId">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2>Senarai Permohonan Bahan Iklan Rangka Cerita Media Digital</h2>
+        <button nz-button nzType="primary" (click)="goToApplyPage()" *ngIf="roleId == 'agency'">
+            <span nz-icon nzType="plus" style="margin-right: 6px;"></span>
+            Permohonan
+        </button>
+    </div>
+
+    <nz-radio-group *ngIf="listGroup" [(ngModel)]="selectedGroup" (ngModelChange)="onGroupChange($event)" nzSize="large"
+        nzButtonStyle="solid" style="margin-top: 16px; margin-bottom: 10px;">
+        <label nz-radio-button *ngFor="let status of listGroup" [nzValue]="status.value">{{ status.label }}</label>
+    </nz-radio-group>
+
+
+    <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+        [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+        [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+        (searchChange)="onTableSearchChange($event)">
+    </app-list-table>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+        <button nz-button nzType="default" (click)="goPreviousStep()" [disabled]="step === 1">Kembali</button>
+        <button nz-button nzType="primary" (click)="goNextStep()">Seterusnya</button>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="advertisingId">
+
+    <app-steps [config]="stepsConfig" (stepChange)="onStepChange($event)" (next)="goNextStep()"
+        (previous)="goPreviousStep()"></app-steps>
+
+
+    <media-application-form *ngIf="step === 1" 
+        [advertisingId]="advertisingId"
+        [roleId]="roleId"
+        [applicationFormData]="applicationFormData"
+        (next)="goNextStep()" 
+        (previous)="goPreviousStep()"
+        (formDataChange)="onApplicationFormData($event)"></media-application-form>
+    
+    <media-document-form *ngIf="step === 2" 
+        [formData]="combinedFormData"
+        [uploadedFiles]="uploadedFiles"
+        (next)="goNextStep()" 
+        (previous)="goPreviousStep()"
+        (formDataChange)="onDocumentFormData($event)"></media-document-form>
+    
+    <media-verification-form *ngIf="step === 3" 
+        [advertisingId]="advertisingId"
+        [roleId]="roleId"
+        [formData]="allFormData"
+        (next)="goNextStep()"
+        (previous)="goPreviousStep()"
+        (finalSubmit)="onFinalSubmit($event)"></media-verification-form>
+</ng-container>

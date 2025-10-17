@@ -1,0 +1,9 @@
+<ng-container *ngIf="!advertisingId">
+  <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)"></app-list-table>
+</ng-container>
+
+
+<material-verification-form *ngIf="advertisingId" ></material-verification-form>

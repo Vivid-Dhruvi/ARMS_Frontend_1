@@ -1,0 +1,66 @@
+<div class="booking-info-container">
+  <!-- Header Section -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div>
+      <h2 style="margin: 0; color: #333; font-size: 24px;">Senarai Maklumat Tempahan</h2>
+      <p style="margin: 4px 0 0 0; color: #666; font-size: 14px;">Papan Pemuka / Senarai Proforma Invois / Senarai Maklumat Tempahan</p>
+    </div>
+    <button 
+      nz-button 
+      nzType="default" 
+      (click)="goBack()"
+      style="height: 40px; padding: 0 20px;">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+
+  <!-- Booking Information Table -->
+  <!-- <nz-table 
+    #basicTable 
+    [nzData]="listData" 
+    [nzLoading]="loadingState"
+    [nzPageSize]="pageSize"
+    [nzPageIndex]="pageIndex"
+    [nzTotal]="total"
+    [nzShowPagination]="true"
+    [nzBordered]="true"
+    (nzQueryParams)="onQueryParamsChange($event)">
+    
+    <thead>
+      <tr>
+        <th *ngFor="let header of tableHeaders">{{ header.title }}</th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <tr *ngFor="let data of basicTable.data">
+        <td>{{ data.no }}</td>
+        <td>
+          <nz-tag >
+            {{ data.mediaType }}
+          </nz-tag>
+        </td>
+        <td>
+          <nz-tag nzColor="cyan">{{ data.channel }}</nz-tag>
+        </td>
+        <td>{{ data.bookingDate }}</td>
+        <td>{{ data.latestBroadcastMonth }}</td>
+        <td>
+          <button 
+            nz-button 
+            nzType="link" 
+            nzSize="small"
+            (click)="viewBookingDetails(data)">
+            <span nz-icon nzType="eye"></span>
+            Lihat
+          </button>
+        </td> 
+      </tr>
+    </tbody>
+  </nz-table> -->
+    <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)" (linkRowClick)="onTableLinkRowClick($event)"></app-list-table>
+</div>

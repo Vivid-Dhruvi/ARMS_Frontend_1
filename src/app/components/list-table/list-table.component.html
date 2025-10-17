@@ -1,0 +1,108 @@
+<div class="table-container">
+  <div class="table-controls" *ngIf="tableProperties.searchable">
+    <nz-form-item style="flex: 0.4">
+      <nz-form-control>
+        <nz-input-group [nzSuffix]="suffixTemplate" [nzPrefix]="prefixTemplateUser">
+          <input nz-input nzSize="large" [(ngModel)]="searchValue" placeholder="Carian" (ngModelChange)="onSearchChange()" />
+        </nz-input-group>
+        <ng-template #suffixTemplate>
+          <i *ngIf="searchValue" nz-icon nzType="close-circle" nzTheme="fill" class="clear-icon" (click)="searchValue = ''; onSearchChange()"></i>
+        </ng-template>
+        <ng-template #prefixTemplateUser><span nz-icon nzType="search"></span></ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="table-buttons" *ngIf="tableProperties.customButtons">
+      <ng-container *ngFor="let button of tableProperties.customButtons">
+        <button nz-button [nzType]="button.type" (click)="button.action()">{{ button.label }}</button>
+      </ng-container>
+    </div>
+  </div>
+
+  <nz-table #table [nzShowPagination]="tableProperties.showPagination" [nzPageIndex]="tableProperties.pageIndex ?? 1"
+    [nzPageSize]="tableProperties.pageSize ?? 10" [nzTotal]="tableProperties.total" [nzData]="tableData"
+    [nzBordered]="tableProperties.bordered" [nzPageSizeOptions]="pageSizeOptions" [nzLoading]="loadingState"
+    (nzQueryParams)="onQueryParamsChange($event)" [nzFrontPagination]="false">
+
+    <thead>
+      <!-- Group header row (only show if there are groups) -->
+      <tr *ngIf="processedHeaders.hasGroups" class="group-header-row">
+        <th *ngFor="let group of processedHeaders.groupHeaders"
+            [attr.colspan]="group.colspan"
+            class="group-header"
+            [class.empty-group-header]="group.title === ''"
+            [style.text-align]="'center'">
+          {{ group.title }}
+        </th>
+        <th *ngIf="rowActions?.length" nzAlign="center" [attr.rowspan]="2">Actions</th>
+      </tr>
+
+      <!-- Regular header row -->
+      <tr>
+        <th *ngFor="let header of tableHeaders"
+            [nzSortFn]="header.sortable ? true : false"
+            [nzColumnKey]="header.key"
+            [nzShowFilter]="!!header.filterOptions && header.filterOptions.length > 0"
+            [nzFilters]="header.filterOptions || []"
+            [nzFilterMultiple]="true"
+            [nzWidth]="header.width ?? null"
+            [nzAlign]="header.textAlign ?? null">
+          {{ header.title }}
+        </th>
+        <th *ngIf="rowActions?.length && !processedHeaders.hasGroups" nzAlign="center">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <ng-container *ngIf="tableData.length > 0">
+        <tr *ngFor="let row of tableData">
+          <td *ngFor="let header of tableHeaders" [style.text-align]="header.textAlign ? header.textAlign : null">
+            <ng-container
+              *ngIf="header.chips && tableProperties.chipsColor && tableProperties.chipsColor[header.key]; else normalCell">
+              <nz-tag [nzColor]="getChipsBackground(header.key, row[header.key]) || 'default'" [nzBordered]="false">
+                <span [style.color]="getChipsColor(header.key, row[header.key])">{{ row[header.key] }}</span>
+              </nz-tag>
+            </ng-container>
+            <ng-template #normalCell>
+              <ng-container *ngIf="header.checkbox; else linkOrTextCell">
+                <label nz-checkbox [(ngModel)]="row[header.key]"></label>
+              </ng-container>
+              <ng-template #linkOrTextCell>
+                <span *ngIf="header.link && header.linkKey; else htmlOrTextCell" class="nav-link" (click)="onLinkClick(row[header.linkKey], row)">{{ row[header.key] }}</span>
+                <ng-template #htmlOrTextCell>
+                  <span *ngIf="header.html; else textCell" [innerHTML]="row[header.key]"></span>
+                  <ng-template #textCell>
+                    <span>{{ row[header.key] }}</span>
+                  </ng-template>
+                </ng-template>
+              </ng-template>
+            </ng-template>
+          </td>
+          <td *ngIf="(row.rowActions?.length || rowActions?.length)" style="width: 110px; text-align: center">
+            <ng-container *ngIf="(row.rowActions?.length || rowActions?.length) > 2; else iconActions">
+              <button nz-button nzType="text" nz-dropdown [nzDropdownMenu]="actionMenu" nzTrigger="click">
+                <i nz-icon nzType="ellipsis"></i>
+              </button>
+              <nz-dropdown-menu #actionMenu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item *ngFor="let action of row.rowActions || rowActions" (click)="executeAction(row, action)">
+                    <span *ngIf="action.icon" nz-icon [nzType]="action.icon"></span>
+                    {{ action.label }}
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </ng-container>
+            <ng-template #iconActions>
+              <ng-container *ngFor="let action of row.rowActions || rowActions">
+                <button nz-button nzType="default" nzBlock nz-tooltip [nzTooltipTitle]="action.label" (click)="executeAction(row, action)" style="margin: 0 2px">
+                  <span *ngIf="action.icon" nz-icon [nzType]="action.icon"></span>
+                  <span *ngIf="action.label">{{ action.label }}</span>
+                </button>
+              </ng-container>
+            </ng-template>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </nz-table>
+</div>

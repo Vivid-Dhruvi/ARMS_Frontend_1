@@ -1,0 +1,534 @@
+<!-- <nz-steps [nzCurrent]="step" [nzStartIndex]="1" [nzProgressDot]="progressTemplate">
+  <nz-step nzTitle="Maklumat Permohonan"></nz-step>
+  <nz-step nzTitle="Muat Naik Dokumen"></nz-step>
+  <nz-step nzTitle="Tinjau dan Hantar"></nz-step>
+</nz-steps>
+<ng-template #progressTemplate let-dot let-status="status" let-index="index">
+  <span nz-popover nzPopoverContent="{{ status }}" style="margin-left: -100%;">
+    <ng-template [ngTemplateOutlet]="dot"></ng-template>
+  </span>
+</ng-template> -->
+
+<!-- app.component.html -->
+<app-steps [config]="stepsConfig" [currentStep]="step" (stepChange)="onStepChange($event)"></app-steps>
+
+<h2 *ngIf="step === 1 && verificationForm.get('adsPlatformId')?.value === 1">Borang Permohonan Bahan Siap Skrip
+  Billboard</h2>
+<h2 *ngIf="step === 2 && verificationForm.get('adsPlatformId')?.value === 1">Muat Naik Dokumen Sokongan</h2>
+<h2 *ngIf="step === 3 && verificationForm.get('adsPlatformId')?.value === 2">Pengesahan Borang Permohonan Semakan Skrip
+  Billboard</h2>
+<!-- <h2 *ngIf="step === 2 && verificationForm.get('adsPlatformId')?.value === 2">Kunci Masuk Maklumat Borang Permohonan
+  Bahan Siap Radio</h2>
+<h2 *ngIf="step === 3">Muat Naik Dokumen Sokongan</h2> -->
+
+<div class="form-container" *ngIf="[1].includes(step)">
+  <div *ngFor="let section of sections" class="info-section">
+    <h3 style="margin-top: 2px; color: #326EB3;">
+      {{ section.title }}
+    </h3>
+    <div class="grid-container">
+      <ng-container *ngFor="let item of section.data">
+        <div class="label">{{ item.label }}</div>
+        <div class="value">{{ item.value }}</div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Muat Naik Dokumen Section -->
+  <h3 style="margin-top: 24px; color: #326EB3;">
+    Muat Naik Dokumen
+  </h3>
+
+  <nz-row [nzGutter]="16">
+    <!-- Left column -->
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>Format MP4</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mp4" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mp4')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mp4')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <!-- Right column -->
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>MPEG</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mpeg" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mpeg')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mpeg')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>MOV</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mov" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mov')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mov')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>Dan lain-lain</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.others" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+  </nz-row>
+
+  <!-- Action Buttons -->
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button nz-button nzType="primary" nzDanger (click)="showSebabModal = true">
+      Tolak
+    </button>
+    <button nz-button nzType="primary" (click)="onSubmit(7)">
+      Lulus
+    </button>
+    <button nz-button nzType="primary" (click)="prevStep()">
+      Kembali
+    </button>
+    <button nz-button nzType="primary" (click)="nextStep()">
+      Seterusnya
+    </button>
+  </div>
+</div>
+
+
+<div class="form-container" *ngIf="step === 2">
+  <form [formGroup]="verificationForm" nz-form nzLayout="horizontal">
+    <fieldset formGroupName="supportingDocument">
+
+      <nz-row [nzGutter]="16" style="margin-bottom: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>FINAS</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('finas')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'finas')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'finas')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Lembaga Penapisan Filem (LPF)</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('lpf')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'lpf')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'lpf')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+
+      <nz-row [nzGutter]="16" style="margin-bottom: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Kementerian Kesihatan Lembaga Ikan Ubat (KKLIU)</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('kkliu')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'kkliu')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'kkliu')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Halal (JAKIM)</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('jakim')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'jakim')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'jakim')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+
+      <nz-row [nzGutter]="16" style="margin-bottom: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Carian Produk Berdaftar (NOT / MAL)</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('notmal')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'notmal')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'notmal')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>MQA</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('mqa')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'mqa')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'mqa')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+
+      <nz-row [nzGutter]="16" style="margin-bottom: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Kawalan dan Kualiti Mutu Makanan</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('foodQC')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'foodQC')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'foodQC')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Akta Buruh</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('laborAct')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'laborAct')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'laborAct')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+
+      <nz-row [nzGutter]="16" style="margin-bottom: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Peraturan Perlindungan Pengguna</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('cpr')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'cpr')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'cpr')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>DBP</div>
+            <div nz-form-control>
+              <input nz-input [value]="verificationForm.get('dbp')?.value" disabled style="width: 65%;" />
+              <nz-divider nzType="vertical"></nz-divider>
+              <button nz-button nzType="link" (click)="handleAttachment('preview', 'dbp')">Preview</button>
+              <button nz-button nzType="link" (click)="handleAttachment('download', 'dbp')">Download</button>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+
+      <nz-row [nzGutter]="16" style="margin-top: 24px;">
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Lembaga Iklan Racun Makhluk Perosak</div>
+            <div nz-form-control>
+              <div class="file-container">
+                <span class="file-name">makhluk-perosak.pdf</span>
+                <div class="button-group">
+                  <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+                  <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nz-col>
+        <nz-col [nzSpan]="12">
+          <div nz-form-item>
+            <div nz-form-label>Akta-akta Lain</div>
+            <div nz-form-control>
+              <div class="file-container">
+                <span class="file-name">others.pdf</span>
+                <div class="button-group">
+                  <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+                  <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nz-col>
+      </nz-row>
+    </fieldset>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+      <button nz-button nzType="primary" nzDanger (click)="showSebabModal = true">Tolak</button>
+      <button nz-button nzType="primary" (click)="onSubmit(7)">Lulus</button>
+      <button nz-button nzType="primary" (click)="prevStep()">Kembali</button>
+      <button nz-button nzType="primary" (click)="nextStep()">Seterusnya</button>
+    </div>
+  </form>
+</div>
+
+
+<div class="form-container" *ngIf="[3].includes(step)">
+  <h2 style="margin-top: 24px; color: #111827;">
+    Pengesahan Permohonan Semakan Skrip Billboard
+  </h2>
+  <div *ngFor="let section of sections" class="info-section">
+    <h3 style="margin-top: 2px; color: #326EB3;">
+      {{ section.title }}
+    </h3>
+    <div class="grid-container">
+      <ng-container *ngFor="let item of section.data">
+        <div class="label">{{ item.label }}</div>
+        <div class="value">{{ item.value }}</div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Muat Naik Dokumen Section -->
+  <h3 style="margin-top: 34px; color: #326EB3;">
+    Muat Naik Dokumen
+  </h3>
+
+  <nz-row [nzGutter]="16">
+    <!-- Left column -->
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>Format MP4</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mp4" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mp4')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mp4')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <!-- Right column -->
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>MPEG</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mpeg" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mpeg')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mpeg')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>MOV</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.mov" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'mov')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'mov')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+
+    <nz-col [nzSpan]="12">
+      <div nz-form-item>
+        <div nz-form-label>Dan lain-lain</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData?.documents?.others" disabled style="width: 65%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+        </div>
+      </div>
+    </nz-col>
+  </nz-row>
+
+  <div style="padding-top: 50px;">
+    <h2 style="color: #111827; margin-top: 40px;">Dokumen - Dokumen Sokongan</h2>
+    <form [formGroup]="verificationForm" nz-form nzLayout="horizontal">
+      <fieldset formGroupName="supportingDocument">
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>FINAS</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('finas')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'finas')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'finas')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Lembaga Penapisan Filem (LPF)</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('lpf')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'lpf')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'lpf')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Kementerian Kesihatan Lembaga Ikan Ubat (KKLIU)</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('kkliu')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'kkliu')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'kkliu')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Halal (JAKIM)</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('jakim')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'jakim')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'jakim')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Carian Produk Berdaftar (NOT / MAL)</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('notmal')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'notmal')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'notmal')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>MQA</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('mqa')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'mqa')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'mqa')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Kawalan dan Kualiti Mutu Makanan</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('foodQC')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'foodQC')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'foodQC')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Akta Buruh</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('laborAct')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'laborAct')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'laborAct')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Peraturan Perlindungan Pengguna</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('cpr')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'cpr')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'cpr')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>DBP</div>
+              <div nz-form-control>
+                <input nz-input [value]="verificationForm.get('dbp')?.value" disabled style="width: 65%;" />
+                <nz-divider nzType="vertical"></nz-divider>
+                <button nz-button nzType="link" (click)="handleAttachment('preview', 'dbp')">Preview</button>
+                <button nz-button nzType="link" (click)="handleAttachment('download', 'dbp')">Download</button>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+
+        <nz-row [nzGutter]="16" style="margin-top: 24px;">
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Lembaga Iklan Racun Makhluk Perosak</div>
+              <div nz-form-control>
+                <div class="file-container">
+                  <span class="file-name">makhluk-perosak.pdf</span>
+                  <div class="button-group">
+                    <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+                    <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nz-col>
+
+          <nz-col [nzSpan]="12">
+            <div nz-form-item>
+              <div nz-form-label>Akta-akta Lain</div>
+              <div nz-form-control>
+                <div class="file-container">
+                  <span class="file-name">others.pdf</span>
+                  <div class="button-group">
+                    <button nz-button nzType="link" (click)="handleAttachment('preview', 'others')">Preview</button>
+                    <button nz-button nzType="link" (click)="handleAttachment('download', 'others')">Download</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nz-col>
+        </nz-row>
+      </fieldset>
+
+      <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+        <button nz-button nzType="primary" nzDanger (click)="showSebabModal = true">Tolak</button>
+        <button nz-button nzType="primary" (click)="onSubmit(7)">Lulus</button>
+
+      </div>
+    </form>

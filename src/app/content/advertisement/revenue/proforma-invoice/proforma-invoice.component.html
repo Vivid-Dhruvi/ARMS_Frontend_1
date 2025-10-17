@@ -1,0 +1,125 @@
+<ng-container *ngIf="!performaInvoisId">
+  <!-- Header Section -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div>
+      <h2 style="margin: 0; color: #333; font-size: 24px;">Senarai Proforma Invois</h2>
+      <p style="margin: 4px 0 0 0; color: #666; font-size: 14px;">Hasil Iklan</p>
+    </div>
+    <button *ngIf="roleId == 'agency'"
+      nz-button 
+      nzType="primary" 
+      (click)="requestProformaInvoice()"
+      style="background-color: #326EB3; border-color: #326EB3; height: 40px; padding: 0 20px;">
+      + Mohon Proforma Invois
+    </button>
+  </div>
+
+  <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)" (linkRowClick)="onTableLinkRowClick($event)"></app-list-table>
+
+    <!-- Filter Modal -->
+<div class="filter-overlay" *ngIf="showFilterModal">
+  <div class="filter-card shadow rounded p-3" *ngIf="roleId != 'agency'">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">
+        <i class="bi bi-funnel"></i> Penapis
+        <button class="closebtn" (click)="showFilterModal = false">✕</button>
+      </h3>
+      <hr />
+      <div class="d-flex align-items-center">
+        <button class="resetbtn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+    <!-- Filter Options -->
+    <div class="fillter">
+      <!-- Bulan Siaran (Top Left) -->
+      <div class="col-md-6">
+        <label class="form-label">Bulan Siaran</label>
+        <select class="form-select" [(ngModel)]="filters.bulan">
+          <option value="">Sila pilih bulan siaran</option>
+          <option *ngFor="let bulan of bulanOptions" [value]="bulan">
+            {{ bulan }}
+          </option>
+        </select>
+      </div>
+      <!-- No. Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">No. Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.noKlien">
+          <option value="">Sila pilih no. klien / agensi</option>
+          <option *ngFor="let no of noKlienOptions" [value]="no">
+            {{ no }}
+          </option>
+        </select>
+      </div>
+      <!-- Nama Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">Nama Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.namaKlien">
+          <option value="">Sila pilih nama klien / agensi</option>
+          <option *ngFor="let nama of namaKlienOptions" [value]="nama">
+            {{ nama }}
+          </option>
+        </select>
+      </div>
+      <!-- Saluran -->
+      <div class="col-md-6">
+        <label class="form-label">Saluran</label>
+        <select class="form-select" [(ngModel)]="filters.saluran">
+          <option value="">Sila pilih saluran</option>
+          <option *ngFor="let s of saluranOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+</ng-container>
+
+<ng-container *ngIf="performaInvoisId">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetperformainvoiceId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Pendaftar</h4>
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <!-- Admin: Show all fields -->
+    <ng-container *ngIf="roleId === 'admin' || roleId === 'rtm' || roleId === 'approver'">
+      <nz-descriptions-item nzTitle="Kod Agensi">
+        {{ formData.clientcode || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Agensi">
+        {{ formData.ClientName || '-' }}
+      </nz-descriptions-item>
+    </ng-container>
+    <!-- Both Admin and Client: Show Media Type and Channel -->
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.mediatype || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Saluran">
+      {{ formData.Channel || '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak</h4>
+  <app-list-table [tableHeaders]="proformatableHeaders" [tableData]="proformaListData"
+  [tableProperties]="proformatabelProperties" [loadingState]="loadingState"   
+    (queryParamsChange)="onTableQueryParamsChange($event)" (linkRowClick)="onTableLinkRowClick($event)">
+  </app-list-table>
+  
+  	<div
+		style="
+			margin-top: 24px;
+			gap: 12px;
+			display: flex;
+			justify-content: flex-end;">
+  <button nz-button nzType="default" (click)="goToNextPage()">Seterusnya</button>
+</div>
+
+        <!-- <button nz-button nzType="default" (click)="onSubmit(0)">Seterusnya</button> -->
+
+</ng-container>

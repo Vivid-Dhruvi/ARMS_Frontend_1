@@ -1,0 +1,55 @@
+
+<ng-container *ngIf="!userId">
+  <h2>Maklumat Invois</h2>
+  <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties"  [tableProperties]="tableProperties1" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)" showInvoiceDetails></app-list-table>
+</ng-container>
+
+<ng-container *ngIf="userId">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetUserId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Invois</h4>
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="No.Klien/Agensi">
+      {{ formData.agencycode || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData.agencyName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="No.Invois">
+      {{ formData.noinvois || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh Invois">
+      {{ formData.TarikhInvois || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.jennismedia || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Saluran">
+      {{ formData.saluran || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bulan Siaran">
+      {{ formData.bulansiaran || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah">
+      {{ formData.jumlah || '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <app-list-table [tableHeaders]="tableHeaders1" [tableData]="listData"  [loadingState]="loadingState" 
+     (queryParamsChange)="onTableQueryParamsChange($event)">
+  </app-list-table>
+</ng-container>
+
+
+
+
+
+
+
+

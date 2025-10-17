@@ -1,0 +1,137 @@
+<form [formGroup]="receiptForm" nz-form nzLayout="horizontal">
+  <h2>Kunci Masuk Resit</h2>
+  <p>Bayaran telah disahkan. Sila pilih kaedah kemasukan resit.</p>
+
+  <div nz-row nzGap="small" style="margin-bottom: 16px; margin-top: 16px;">
+    <div nz-form-item nz-col nzSpan="24">
+      <nz-form-control>
+        <nz-radio-group formControlName="receiptMethod">
+          <label nz-radio nzValue="new">Kunci Masuk Resit Baharu</label>
+          <label nz-radio nzValue="existing" style="margin-left: 16px">Kunci Masuk Resit Sedia Ada</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </div>
+  </div>
+
+  <ng-container *ngIf="method === 'new'">
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>No. Rujukan</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="referenceNo" placeholder="Sila masukkan No. Rujukan" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>No. Resit</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="receiptNo" placeholder="Sila masukkan No. Resit" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+    </div>
+
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Nama Agensi / Pelanggan</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="clientName" placeholder="Sila masukkan Nama Agensi / Pelanggan" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Jenis Resit</nz-form-label>
+        <nz-form-control>
+          <nz-select formControlName="receiptType" nzPlaceHolder="Sila Pilih Kategori Iklan" [ngStyle]="{ width: '95%' }">
+            <nz-option nzValue="1" nzLabel="Receipt Type 1"></nz-option>
+            <nz-option nzValue="2" nzLabel="Receipt Type 2"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </div>
+    </div>
+
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Tarikh Resit</nz-form-label>
+        <nz-form-control>
+          <nz-date-picker formControlName="receiptDate" nzFormat="dd/MM/yyyy" nzPlaceholder="Sila pilih tarikh resit" style="width: 95%;"></nz-date-picker>
+        </nz-form-control>
+      </div>
+
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Keterangan</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="description" placeholder="Sila masukkan Keterangan" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+    </div>
+
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="24">
+        <nz-form-label>Catatan / Ulasan</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input formControlName="remark" placeholder="Sila Masukkan Catatan / Ulasan" style="width: 100%"></textarea>
+        </nz-form-control>
+      </div>
+    </div>
+
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Maklumat Transaksi</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="transactionDetail" placeholder="Sila Masukkan Maklumat Transaksi" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>Dokumen Belum Selesai</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="incompleteDocument" placeholder="Sila Masukkan No. Dokumen" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="method === 'existing'">
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>No. Resit Sedia Ada</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="existingReceiptNo" placeholder="Sila masukkan No. Resit Sedia Ada" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-label>No. Resit</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="receiptNo" placeholder="Sila masukkan No. Resit" style="width: 95%"/>
+        </nz-form-control>
+      </div>
+    </div>
+
+    <div nz-row nzGap="small" style="margin-bottom: 24px">
+      <div nz-form-item nz-col nzSpan="12">
+        <nz-form-control>
+          <nz-form-label>No. Resit Sedia Ada</nz-form-label>
+          <nz-upload
+            nzAction="https://httpbin.org/post"
+            [nzHeaders]="{ authorization: 'authorization-text' }"
+            nzListType="picture"
+            nzAccept=".pdf"
+            [nzPreviewFile]="previewFile"
+          >
+            <button nz-button>
+              <span nz-icon nzType="upload"></span>
+              Upload
+            </button>
+          </nz-upload>
+        </nz-form-control>
+      </div>
+    </div>
+  </ng-container>
+
+
+
+  <div style=" margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button [disabled]="!receiptForm.valid" nz-button nzType="primary" (click)="submit()">Jana Resit</button>
+  </div>
+</form>

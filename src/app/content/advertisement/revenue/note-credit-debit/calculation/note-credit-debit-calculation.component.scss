@@ -1,0 +1,158 @@
+.calculation-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    color: #326eb3;
+    font-size: 24px;
+  }
+}
+
+.info-card, .calculation-card {
+  margin-bottom: 24px;
+  
+  .ant-card-head {
+    background-color: #f5f5f5;
+    
+    .ant-card-head-title {
+      color: #326eb3;
+      font-weight: 600;
+    }
+  }
+}
+
+.amount-input, .rate-input {
+  width: 200px;
+  text-align: right;
+}
+
+.commission-section {
+  .commission-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .commission-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 24px;
+
+    .rate-input {
+      width: 80px;
+    }
+
+    .commission-amount {
+      font-weight: 600;
+      color: #1890ff;
+    }
+  }
+}
+
+.sst-section {
+  .sst-options {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 12px;
+
+    .sst-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+  }
+
+  .sst-amounts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: 24px;
+
+    .sst-amount {
+      font-weight: 600;
+      color: #52c41a;
+    }
+  }
+}
+
+.final-amount {
+  background-color: #f0f8ff;
+  
+  .final-amount-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1890ff;
+  }
+}
+
+.reason-textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 24px;
+  background-color: #fafafa;
+  border-radius: 8px;
+
+  button {
+    min-width: 150px;
+    height: 40px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .calculation-container {
+    padding: 16px;
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+
+  .commission-section .commission-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sst-section .sst-options {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+
+    button {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+}

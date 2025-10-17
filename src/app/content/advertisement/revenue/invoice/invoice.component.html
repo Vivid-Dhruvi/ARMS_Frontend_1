@@ -1,0 +1,212 @@
+<ng-container *ngIf="!invoiceId">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2>Senarai Invois</h2>
+    </div>
+
+    <div style="margin-top:  16px; margin-bottom: 10px;" *ngIf="roleId === 'agency'">
+        <nz-radio-group *ngIf="listGroup" [(ngModel)]="selectedGroup" (ngModelChange)="onGroupChange($event)"
+            nzSize="large" nzButtonStyle="solid">
+            <label nz-radio-button *ngFor="let status of listGroup" [nzValue]="status.value">{{ status.label }}</label>
+        </nz-radio-group>
+    </div>
+
+    <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+        [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+        (queryParamsChange)="onTableQueryParamsChange($event)" (searchChange)="onTableSearchChange($event)"
+        [rowActions]="rowActions">
+    </app-list-table>
+
+</ng-container>
+
+<!-- Filter Modal -->
+<div class="filter-overlay" *ngIf="showFilterModal">
+  <div class="filter-card shadow rounded p-3">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">
+        <i class="bi bi-funnel"></i> Penapis
+        <button class="closebtn" (click)="showFilterModal = false">✕</button>
+      </h3>
+      <hr />
+      <div class="d-flex align-items-center">
+        <button class="resetbtn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+    <!-- Filter Options -->
+    <div class="fillter">
+      <!-- Status -->
+      <div class="col-md-6">
+        <label class="form-label">Status</label>
+        <select class="form-select" [(ngModel)]="filters.status" (ngModelChange)="onStatusChange()">
+          <option value="">Sila pilih status</option>
+          <option *ngFor="let status of filterOptions.statuses" [value]="status.value">
+            {{ status.label }}
+          </option>
+        </select>
+      </div>
+      <!-- Client ID -->
+      <div class="col-md-6">
+        <label class="form-label">No. Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.clientId" (ngModelChange)="onClientIdChange()">
+          <option value="">Sila pilih no. klien / agensi</option>
+          <option *ngFor="let client of filterOptions.clients" [value]="client.id">
+            {{ client.id }} - {{ client.name }}
+          </option>
+        </select>
+      </div>
+      <!-- Client Name -->
+      <div class="col-md-6">
+        <label class="form-label">Nama Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.clientName" (ngModelChange)="onClientNameChange()">
+          <option value="">Sila pilih nama klien / agensi</option>
+          <option *ngFor="let client of filterOptions.clients" [value]="client.name">
+            {{ client.name }}
+          </option>
+        </select>
+      </div>
+      <!-- Start Date -->
+      <div class="col-md-6">
+        <label class="form-label">Tarikh Mula</label>
+        <input type="date" class="form-control" [(ngModel)]="filters.startDate" (ngModelChange)="onDateRangeChange()">
+      </div>
+      <!-- End Date -->
+      <div class="col-md-6">
+        <label class="form-label">Tarikh Akhir</label>
+        <input type="date" class="form-control" [(ngModel)]="filters.endDate" (ngModelChange)="onDateRangeChange()">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<ng-container *ngIf="invoiceId">
+    <div class="card-buttons">
+        <button nz-button nzType="primary" (click)="resetUserId()">
+            <span nz-icon nzType="left"></span>
+            Kembali
+        </button>
+    </div>
+
+    <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;"*ngIf="roleId != 'admin'">Maklumat Invois</h4>
+
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1" *ngIf="roleId != 'admin'">
+        <nz-descriptions-item nzTitle="No.Invois">
+            {{ formData.receiptNo || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Invois">
+            {{ formData.invoice_date || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Matang">
+            {{ formData.due_date || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jenis Media">
+            {{ formData.mediatype || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Saluran">
+            {{ formData.channel || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Bulan Siaran">
+            {{ formData.bulanSiaran || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jumlah Invois">
+            {{ formData.jumlahInvois || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tunggakan">
+            {{ formData.tunggakan || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Status">
+            {{ formData.status || '-' }}
+        </nz-descriptions-item>
+    </nz-descriptions>
+
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;"*ngIf="roleId == 'admin'">Maklumat Pakej</h4>
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1" *ngIf="roleId == 'admin'">
+        <nz-descriptions-item nzTitle="kod Agensi">
+            {{ formData.clientcode || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Nama Agensi">
+            {{ formData.ClientName || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jenis Media">
+            {{ formData.mediatype || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Saluran">
+            {{ formData.Channel || '-' }}
+        </nz-descriptions-item>
+    </nz-descriptions>
+
+    <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak</h4>
+    <app-list-table [tableHeaders]="tableHeaders1" [tableData]="listData1" [tableProperties]="tableProperties"
+        [loadingState]="loadingState" (queryParamsChange)="onTableQueryParamsChange($event)"
+        (linkRowClick)="onTableLinkRowClick($event)">
+    </app-list-table>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;" *ngIf="roleId != 'admin'">
+        <h3>Ulasan Pindaan</h3>
+    </div>
+
+    <div class="footer-container" contenteditable="true" *ngIf="roleId != 'admin'" style="border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            min-height: 80px;
+            padding: 8px;
+            line-height: 3.5715;
+            background-color: #E5E7EB;
+            width: 100%;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+            display: block;">
+        <span style="color: #888;">Ulasan</span>
+    </div>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+        <button nz-button nzType="default" (click)="resetUserId()">Tutup</button>
+        <button nz-button nzType="primary" (click)="onSubmit(0)" *ngIf="['1', '8', '9', '10'].includes(userTypeId)">Maklumat Kontrak</button>
+        <button nz-button nzType="primary" (click)="goNextStep()">Seterusnya</button>
+    </div>
+
+</ng-container>
+
+<ng-container *ngIf="contractId">
+    <div class="card-buttons">
+        <button nz-button nzType="primary" (click)="resetUserId()">
+            <span nz-icon nzType="left"></span>
+            Kembali
+        </button>
+    </div>
+
+    <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak (Paparan Sahaja)</h4>
+
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+        <nz-descriptions-item nzTitle="No. Kontrak">
+            {{ formData.NoKontrak || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Nama Klien">
+            {{ formData.NamaKlien || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Kontrak">
+            {{ formData.TarikhKontrak || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tempoh Kontrak">
+            {{ formData.TempohKontrak || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jumlah Kontrak">
+            {{ formData.JumlahKontrak || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tempoh Proforma">
+            {{ formData.TempohProforma || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jumlah Bulan">
+            {{ formData.JumlahBulan || '-' }}
+        </nz-descriptions-item>
+    </nz-descriptions>
+
+    <app-list-table [tableHeaders]="tableHeader2" [tableData]="listData2" [tableProperties]="tableProperties"
+        [loadingState]="loadingState" (queryParamsChange)="onTableQueryParamsChange($event)">
+    </app-list-table>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+        <button nz-button nzType="primary" (click)="goNextStep()">Seterusnya</button>
+    </div>
+</ng-container>

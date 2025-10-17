@@ -1,0 +1,128 @@
+<div class="landing-header">
+  <div class="logo" [routerLink]="['/']">
+    <img src="assets/images/logo_bm.png" height="90" alt="" class="logo">
+    <p>Kementerian Komunikasi</p>
+  </div>
+  <h1 style="color: -var(--secondary-color)">SISTEM ARMS</h1>
+</div>
+
+<div class="login-content">
+  <div class="login-img"></div>
+  <div class="login-form">
+    <form *ngIf="!forgotPassword" nz-form [formGroup]="loginForm" class="" (ngSubmit)="submitLogin()">
+      <div class="form-title">
+        <h3>Masuk</h3>
+        <p>Sila isi maklumat dibawah</p>
+      </div>
+      <nz-form-item>
+        <nz-form-control [nzErrorTip]="getFieldError('id')" [nzValidateStatus]="loginForm.get('id')!">
+          <nz-form-label nzLabelAlign="left" [nzSpan]="12" nzFor="id">No. ID</nz-form-label>
+          <nz-input-group>
+            <input type="text" nz-input formControlName="id" placeholder="No. ID" />
+          </nz-input-group>
+          <span style="color: #DA322C" nzstatus="error"><span nz-icon nzType="exclamation-circle" nzTheme="outline"></span> Gunakan No. SSM / PTJ / IC mengikut jenis pengguna.</span>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-control [nzErrorTip]="getFieldError('password')" [nzValidateStatus]="loginForm.get('password')!">
+          <nz-form-label nzLabelAlign="left" [nzSpan]="12" nzFor="password">Kata Laluan</nz-form-label>
+          <nz-input-group [nzSuffix]="suffixTemplate">
+            <input [type]="passwordVisible ? 'text' : 'password'" nz-input placeholder="Kata Laluan"
+              formControlName="password" />
+          </nz-input-group>
+          <ng-template #suffixTemplate>
+            <span nz-icon class="ant-input-password-icon" [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+              (click)="passwordVisible = !passwordVisible"></span>
+          </ng-template>
+          <div nz-col style="text-align: left">
+            <small style="color: #326EB3; cursor: pointer" (click)="toggleForgotPassword()">Lupa kata laluan?</small>
+          </div>
+          <label nz-checkbox formControlName="remember">Ingat Saya</label>
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button class="btn primary-btn" style="width: 100%" [nzType]="'primary'">Masuk</button>
+      <p style="align-self: center">Tidak punya akaun? <a [routerLink]="['/register']" routerLinkActive="router-link-active">Daftar Sekarang</a></p>
+      <nz-alert nzType="error" nzMessage="Akaun masih belum disahkan." *ngIf="unverified" nzShowIcon></nz-alert>
+    </form>
+
+    <form *ngIf="forgotPassword" nz-form [formGroup]="forgotPasswordForm" class="" (ngSubmit)="submitForgotPassword()">
+      <div class="form-title">
+      <h3>Lupa Kata Laluan</h3>
+      <p>Sila masukkan e-mel anda yang telah berdaftar dengan sistem.</p>
+      </div>
+
+      <nz-form-item>
+  <nz-form-control
+    [nzValidateStatus]="forgotPasswordForm.get('email')!"
+    [nzErrorTip]="getForgotPasswordFieldError('email')"
+    nzHasFeedback>
+    
+    <nz-form-label nzLabelAlign="left" [nzSpan]="12" nzFor="email">Emel</nz-form-label>
+    <nz-input-group>
+      <input
+        type="text"
+        nz-input
+        formControlName="email"
+        autocomplete="off"
+        placeholder="pengguna@kk.gov.my" />
+    </nz-input-group>
+  </nz-form-control>
+    <div *ngIf="emailSuccessMessage" style="color: green;">
+    {{ emailSuccessMessage }}
+  </div>
+</nz-form-item>
+
+      <button nz-button class="btn primary-btn" [disabled]="isMailSent" style="width: 100%" [nzType]="'primary'">Hantar</button>
+      <small style="color: #326EB3; cursor: pointer" (click)="toggleForgotPassword()">
+        <span nz-icon nzType="left"></span>
+        Kembali
+      </small>
+    </form>
+  </div>
+</div>
+
+<section class="landing-footer">
+  <div class="footer-logo">
+    <img src="assets/images/logo.svg" alt="">
+    <div class="footer-name">
+      <h1>SISTEM ARMS</h1>
+      <hr>
+      <h3>Sistem Airtime Revenue Management</h3>
+      <h4>Kementerian Komunikasi</h4>
+    </div>
+  </div>
+  <div class="footer-social">
+    <h2>Hubungi Kami</h2>
+    <div class="footer-item">
+      <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M16.8307 2.0026C16.8307 1.08594 16.0807 0.335938 15.1641 0.335938H1.83073C0.914062 0.335938 0.164062 1.08594 0.164062 2.0026V12.0026C0.164062 12.9193 0.914062 13.6693 1.83073 13.6693H15.1641C16.0807 13.6693 16.8307 12.9193 16.8307 12.0026V2.0026ZM15.1641 2.0026L8.4974 6.16927L1.83073 2.0026H15.1641ZM15.1641 12.0026H1.83073V3.66927L8.4974 7.83594L15.1641 3.66927V12.0026Z"
+          fill="#FFEEB5" />
+      </svg>
+      <p>info&#64;komunikasi.gov.my</p>
+    </div>
+    <div class="footer-item">
+      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.3602 10.5728L11.7402 10.1953L10.8577 9.30862L10.4794 9.68612L11.3602 10.5728ZM13.0144 10.037L14.6069 10.9028L15.2027 9.80445L13.6111 8.93946L13.0144 10.037ZM14.9127 12.6228L13.7294 13.8003L14.6102 14.6861L15.7936 13.5095L14.9127 12.6228ZM13.0077 14.1786C11.7994 14.292 8.67441 14.1911 5.28942 10.8261L4.40775 11.712C8.10108 15.3845 11.6169 15.5645 13.1244 15.4236L13.0077 14.1786ZM5.28942 10.8261C2.06358 7.61779 1.52858 4.92029 1.46192 3.74946L0.213582 3.82029C0.296915 5.29362 0.959416 8.28362 4.40775 11.712L5.28942 10.8261ZM6.43525 5.67612L6.67442 5.43779L5.79441 4.55196L5.55525 4.78946L6.43525 5.67612ZM6.86442 2.40862L5.81442 1.00529L4.81358 1.75529L5.86358 3.15779L6.86442 2.40862ZM2.28025 0.699455L0.971915 1.99946L1.85358 2.88612L3.16108 1.58612L2.28025 0.699455ZM5.99525 5.23279C5.55358 4.78946 5.55358 4.78946 5.55358 4.79112H5.55192L5.54942 4.79446C5.50981 4.83438 5.47436 4.87822 5.44358 4.92529C5.39858 4.99196 5.34942 5.07946 5.30775 5.19029C5.20631 5.47639 5.18104 5.78396 5.23442 6.08279C5.34608 6.80362 5.84275 7.75612 7.11442 9.02112L7.99608 8.13446C6.80525 6.95112 6.52192 6.23112 6.46942 5.89112C6.44442 5.72945 6.47025 5.64946 6.47775 5.63112C6.48275 5.62001 6.48275 5.61834 6.47775 5.62612C6.47032 5.63762 6.46196 5.64849 6.45275 5.65862L6.44442 5.66695L6.43608 5.67446L5.99525 5.23279ZM7.11442 9.02112C8.38692 10.2861 9.34442 10.7795 10.0661 10.8895C10.4352 10.9461 10.7327 10.9011 10.9586 10.817C11.0851 10.7707 11.2033 10.7043 11.3086 10.6203L11.3502 10.5828L11.3561 10.5778L11.3586 10.5753L11.3594 10.5736C11.3594 10.5736 11.3602 10.5728 10.9194 10.1295C10.4777 9.68612 10.4802 9.68529 10.4802 9.68529L10.4819 9.68362L10.4836 9.68196L10.4886 9.67779L10.4969 9.66946L10.5286 9.64446C10.5364 9.63946 10.5344 9.64001 10.5227 9.64612C10.5019 9.65362 10.4202 9.67945 10.2561 9.65446C9.91108 9.60112 9.18608 9.31779 7.99608 8.13446L7.11442 9.02112ZM5.81442 1.00446C4.96442 -0.128878 3.29441 -0.308878 2.28025 0.699455L3.16108 1.58612C3.60442 1.14529 4.39108 1.19112 4.81358 1.75529L5.81442 1.00446ZM1.46275 3.75029C1.44608 3.46196 1.57858 3.16029 1.85358 2.88696L0.971082 2.00029C0.523582 2.44529 0.171082 3.07529 0.213582 3.82029L1.46275 3.75029ZM13.7294 13.8003C13.5011 14.0286 13.2544 14.157 13.0086 14.1795L13.1244 15.4236C13.7369 15.3661 14.2377 15.0578 14.6111 14.687L13.7294 13.8003ZM6.67442 5.43779C7.49525 4.62196 7.55608 3.33279 6.86525 2.40946L5.86442 3.15862C6.20025 3.60779 6.15025 4.19696 5.79358 4.55279L6.67442 5.43779ZM14.6077 10.9036C15.2886 11.2736 15.3944 12.1453 14.9136 12.6236L15.7952 13.5095C16.9119 12.3986 16.5677 10.5461 15.2036 9.80529L14.6077 10.9036ZM11.7402 10.1961C12.0602 9.87779 12.5752 9.79945 13.0152 10.0378L13.6119 8.94029C12.7086 8.44862 11.5886 8.58446 10.8586 9.30945L11.7402 10.1961Z"
+          fill="#FFEEB5" />
+      </svg>
+      <p>03 - 1234 5678 / 03 - 1234 5678</p>
+    </div>
+  </div>
+  <div class="footer-address">
+    <h2>Alamat</h2>
+    <div class="footer-item">
+      <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M3.33129 2.96432C4.57323 1.74723 6.2453 1.06943 7.98415 1.07821C9.72301 1.08699 11.3882 1.78165 12.6177 3.01122C13.8473 4.24079 14.542 5.90593 14.5507 7.64479C14.5595 9.38365 13.8817 11.0557 12.6646 12.2977L9.17629 15.786C8.86375 16.0984 8.4399 16.274 7.99796 16.274C7.55602 16.274 7.13217 16.0984 6.81963 15.786L3.33129 12.2977C2.0937 11.0599 1.39844 9.3813 1.39844 7.63098C1.39844 5.88067 2.0937 4.20204 3.33129 2.96432Z"
+          stroke="#FFEEB4" stroke-width="1.25" stroke-linejoin="round" />
+        <path
+          d="M8 10.1328C9.38071 10.1328 10.5 9.01352 10.5 7.63281C10.5 6.2521 9.38071 5.13281 8 5.13281C6.61929 5.13281 5.5 6.2521 5.5 7.63281C5.5 9.01352 6.61929 10.1328 8 10.1328Z"
+          stroke="#FFEEB4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p>Aras 5, Kompleks Komunikasi, <br>Presint 4, <br>62100 Putrajaya, Malaysia.</p>
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,38 @@
+<ng-container *ngIf="!packageId">
+  <div class="header">
+    <h2>Senarai Resit</h2>
+    <button nz-button nzType="primary" >
+      <span nz-icon nzType="plus"></span>
+      Mohon Pembatalan Pakej
+    </button>
+  </div>
+
+  <!-- Show Tabs for roles 1, 4, 5 -->
+  <div *ngIf="[1,4,5].includes(+role)" style="margin-bottom: 16px;">
+      <nz-radio-group
+    *ngIf="listGroup"
+    [(ngModel)]="selectedGroup"
+    (ngModelChange)="onGroupChange($event)"
+    nzSize="large"
+    nzButtonStyle="solid"
+  >
+    <label
+      nz-radio-button
+      *ngFor="let status of listGroup"
+      [nzValue]="status.label"
+      >{{ status.label }}</label
+    >
+  </nz-radio-group>
+  </div>
+
+  <!-- Table -->
+  <app-list-table
+    [tableHeaders]="tableHeaders"
+    [tableData]="listData"
+    [tableProperties]="tableProperties"
+    [loadingState]="loadingState"
+    [rowActions]="rowActions"
+    (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)">
+  </app-list-table>
+</ng-container>

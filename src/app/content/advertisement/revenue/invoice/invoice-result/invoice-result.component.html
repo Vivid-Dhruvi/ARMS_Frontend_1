@@ -1,0 +1,67 @@
+<div class="result-container">
+  <div class="result-card">
+    <div class="success-icon">
+      <i nz-icon nzType="check-circle" nzTheme="fill" style="color: #52c41a; font-size: 64px;"></i>
+    </div>
+    
+    <h2 class="result-title">
+      Sedia untuk menjana Invoice!
+    </h2>
+    
+    <p class="result-message">
+      Maklumat invoice telah disediakan. Klik butang di bawah untuk menjana invoice PDF.
+    </p>
+    
+    <div class="invoice-details" *ngIf="invoiceData">
+      <div class="detail-row">
+        <span class="detail-label">No. Invoice:</span>
+        <span class="detail-value">{{ invoiceData.invoice_no || 'INV-' + invoiceId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Jumlah:</span>
+        <span class="detail-value">{{ formatCurrency(invoiceData.total_amount || 0) }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Tarikh:</span>
+        <span class="detail-value">{{ formatDate(invoiceData.created_at) }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Status:</span>
+        <span class="detail-value status-ready">{{ isGenerated ? 'Dijana' : 'Sedia' }}</span>
+      </div>
+    </div>
+    
+    <!-- Invoice PDF Display (show after generation) -->
+    <div class="invoice-pdf-container" *ngIf="isGenerated && invoiceData">
+      <div class="invoice-pdf">
+        <h3>Invoice PDF</h3>
+        <div class="pdf-content">
+          <p><strong>No. Invoice:</strong> {{ invoiceData.invoice_no }}</p>
+          <p><strong>Jumlah:</strong> {{ formatCurrency(invoiceData.total_amount) }}</p>
+          <p><strong>Tarikh Dijana:</strong> {{ formatDate(invoiceData.created_at) }}</p>
+          <p><strong>Status:</strong> Dijana</p>
+          <!-- Add more invoice details here -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <!-- Generate Button (show when not generated) -->
+      <button *ngIf="!isGenerated" nz-button nzType="primary" (click)="generateInvoice()" [nzLoading]="loading">
+        <i nz-icon nzType="file-add" nzTheme="outline"></i>
+        Jana Invoice
+      </button>
+      
+      <!-- View PDF Button (show after generation) -->
+      <button *ngIf="isGenerated" nz-button nzType="primary" (click)="viewInvoicePDF()" [nzLoading]="loading">
+        <i nz-icon nzType="file-pdf" nzTheme="outline"></i>
+        Lihat PDF Invoice
+      </button>
+      
+      <button nz-button nzType="default" (click)="goToDashboard()">
+        <i nz-icon nzType="home" nzTheme="outline"></i>
+        Papan Pemuka
+      </button>
+    </div>
+  </div>
+</div>

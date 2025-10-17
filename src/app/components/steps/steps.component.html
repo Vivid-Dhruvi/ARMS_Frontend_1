@@ -1,0 +1,26 @@
+<!-- stepper.component.html -->
+<nz-steps
+  [nzCurrent]="config.currentStep"
+  [nzDirection]="config.direction || 'horizontal'"
+  [nzSize]="config.size || 'default'"
+  [nzLabelPlacement]="config.labelPlacement || 'horizontal'"
+  [nzType]="(config.type === 'navigation' ? 'navigation' : 'default')"
+>
+  <nz-step
+    *ngFor="let step of config.data; index as i"
+    [nzTitle]="step.label"
+    [nzDescription]="step.description"
+    [nzStatus]="getStatus(i)"
+    [nzIcon]="config.stepIcons?.[i]"
+    (click)="(config.type === 'navigation' ? goToStep(i) : null)"
+    [class.clickable]="(config.type === 'navigation' ? true : false)"
+  >
+  </nz-step>
+</nz-steps>
+
+<!-- <ng-template #progressTemplate let-dot let-status="status" let-index="index">
+  <span nz-popover nzPopoverContent="{{ status }}" style="margin-left: -100%;">
+    <ng-template [ngTemplateOutlet]="dot"></ng-template>
+  </span>
+</ng-template> -->
+

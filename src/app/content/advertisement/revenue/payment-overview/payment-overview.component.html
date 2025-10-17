@@ -1,0 +1,126 @@
+<div class="payment-overview-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="breadcrumb">
+      <a routerLink="/dashboard/advertisement_revenue" class="back-link">
+        <i nz-icon nzType="left"></i> Kembali
+      </a>
+      <span class="separator">/</span>
+      <span>Hasil Iklan</span>
+      <span class="separator">/</span>
+      <span class="current">Resit & Pembayaran</span>
+    </div>
+    
+    <h1 class="page-title">Resit & Pembayaran</h1>
+  </div>
+
+  <!-- Document Type Filter -->
+  <div class="filter-section">
+    <nz-segmented 
+      [nzOptions]="documentTypeOptions" 
+      [(ngModel)]="documentTypeFilter"
+      (ngModelChange)="onDocumentTypeFilterChange($event)"
+      class="document-filter">
+    </nz-segmented>
+    
+    <button nz-button nzType="primary" class="advance-payment-btn" (click)="onAdvancePayment()">
+      Bayaran Pendahuluan
+    </button>
+  </div>
+
+  <!-- Payment Documents Table -->
+  <nz-card class="payment-table-card">
+    <nz-spin [nzSpinning]="loadingState">
+      <nz-table 
+        #paymentTable
+        [nzData]="listData"
+        [nzTotal]="tableProperties.total"
+        [nzPageIndex]="tableProperties.pageIndex"
+        [nzPageSize]="tableProperties.pageSize"
+        [nzLoading]="tableProperties.loading"
+        [nzShowPagination]="true"
+        [nzShowSizeChanger]="true"
+        [nzPageSizeOptions]="[10, 20, 50]"
+        (nzQueryParams)="onTableQueryParamsChange($event)"
+        class="payment-table">
+        
+        <thead>
+          <tr>
+            <th nzWidth="50px">
+              <label nz-checkbox 
+                [nzChecked]="selectedDocuments.length === listData.length && listData.length > 0"
+                [nzIndeterminate]="selectedDocuments.length > 0 && selectedDocuments.length < listData.length"
+                (nzCheckedChange)="onSelectAll($event)">
+              </label>
+            </th>
+            <th nzWidth="80px">No.</th>
+            <th nzWidth="120px">No. Dokumen</th>
+            <th nzWidth="100px">Tarikh</th>
+            <th nzWidth="120px">Jenis Dokumen</th>
+            <th nzWidth="120px">Saluran</th>
+            <th nzWidth="120px">Bulan Siaran</th>
+            <th nzWidth="120px">Jumlah Invois</th>
+            <th nzWidth="120px">Tunggakan</th>
+            <th nzWidth="100px">Status</th>
+            <th nzWidth="80px">Bayaran</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          <tr *ngFor="let item of listData; let i = index">
+            <td>
+              <label nz-checkbox 
+                [nzChecked]="item.selected"
+                (nzCheckedChange)="onDocumentSelect(item, $event)">
+              </label>
+            </td>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <a class="document-link" (click)="onDocumentClick(item)">
+                {{ item.documentNo }}
+              </a>
+            </td>
+            <td>{{ item.date }}</td>
+            <td>{{ item.documentType }}</td>
+            <td>{{ item.channel }}</td>
+            <td>{{ item.broadcastMonth }}</td>
+            <td class="amount">{{ formatCurrency(item.invoiceAmount) }}</td>
+            <td class="amount">{{ formatCurrency(item.outstandingAmount) }}</td>
+            <td>
+              <nz-tag [nzColor]="getStatusColor(item.status)">
+                {{ item.status }}
+              </nz-tag>
+            </td>
+            <td>
+              <label nz-checkbox 
+                [nzChecked]="item.selected"
+                (nzCheckedChange)="onDocumentSelect(item, $event)">
+              </label>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </nz-card>
+
+  <!-- Payment Summary -->
+  <div class="payment-summary" *ngIf="selectedDocuments.length > 0">
+    <div class="summary-content">
+      <span class="total-label">Jumlah Perlu Bayar:</span>
+      <span class="total-amount">{{ formatCurrency(totalAmountDue) }}</span>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button 
+      nz-button 
+      nzType="primary" 
+      nzSize="large"
+      [disabled]="selectedDocuments.length === 0"
+      (click)="onPay()"
+      class="pay-button">
+      Bayar
+    </button>
+  </div>
+</div>

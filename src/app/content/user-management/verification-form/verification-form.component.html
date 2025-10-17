@@ -1,0 +1,192 @@
+
+  <form [formGroup]="verificationForm" nz-form nzLayout="horizontal">
+    <!-- Maklumat Pengguna -->
+    <fieldset>
+      <legend>Maklumat Pengguna</legend>
+      <div nz-row nzGap="small" style="margin-bottom: 12px;">
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>Jenis Pengguna</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.jenisPengguna" disabled style="width: 80%;" />
+          </div>
+        </div>
+      </div>
+      <div nz-row nzGap="small" style="margin-bottom: 12px;">
+
+        <div nz-form-item nz-col nzSpan="12"
+          *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - SWASTA' || formData.jenisPengguna === 'AGENSI BERTAULIAH'">
+          <div nz-form-label>Nama Syarikat</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.namaSyarikat" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="namaSyarikat"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - KERAJAAN'">
+          <div nz-form-label>Nama Kementerian/Jabatan</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.namaKementerian" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="namaKementerian"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - INDIVIDU'">
+          <div nz-form-label>Nama</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.nama" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="nama"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12"
+          *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - SWASTA' || formData.jenisPengguna === 'AGENSI BERTAULIAH'">
+          <div nz-form-label>No. SSM</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noSSM" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noSSM"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - KERAJAAN'">
+          <div nz-form-label>No. PTJ</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noPTJ" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noPTJ"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - INDIVIDU'">
+          <div nz-form-label>No. Kad Pengenalan</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noKadPengenalan" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noKadPengenalan"></label>
+          </div>
+        </div>
+      </div>
+      <div nz-row nzGap="small" style="margin-bottom: 12px;">
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>No. Telefon</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noTelefon" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noTelefon"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>Emel</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.emel" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="emel"></label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Maklumat PIC -->
+    <fieldset style="margin-top: 16px;">
+      <legend>Maklumat PIC</legend>
+      <div nz-row nzGap="small" style="margin-bottom: 12px;">
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>Nama PIC</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.namaPIC" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="namaPIC"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>No. Kad Pengenalan PIC</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noKadPengenalanPIC" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noKadPengenalanPIC"></label>
+          </div>
+        </div>
+      </div>
+      <div nz-row nzGap="small" style="margin-bottom: 12px;">
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>No. Telefon PIC</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.noTelefonPIC" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="noTelefonPIC"></label>
+          </div>
+        </div>
+        <div nz-form-item nz-col nzSpan="12">
+          <div nz-form-label>Emel PIC</div>
+          <div nz-form-control>
+            <input nz-input [value]="formData.emelPIC" disabled style="width: 80%;" />
+            <nz-divider nzType="vertical"></nz-divider>
+            <label nz-checkbox formControlName="emelPIC"></label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Dokumen Sokongan -->
+    <fieldset style="margin-top: 16px;">
+      <legend>Dokumen Sokongan</legend>
+
+      <div nz-form-item nz-col nzSpan="24" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - SWASTA' || formData.jenisPengguna === 'AGENSI BERTAULIAH'">
+        <div nz-form-label>No. Pendaftaran Syarikat / SSM</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData.dokumenSokongan?.noPendaftaranSyarikat" disabled style="width: 75%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'noPendaftaranSyarikat')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'noPendaftaranSyarikat')">Download</button>
+          <nz-divider nzType="vertical"></nz-divider>
+          <label nz-checkbox formControlName="noPendaftaranSyarikat"></label>
+        </div>
+      </div>
+      <div nz-form-item nz-col nzSpan="24" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - KERAJAAN'">
+        <div nz-form-label>Data Induk PTJ</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData.dokumenSokongan?.dataIndukPTJ" disabled style="width: 75%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'dataIndukPTJ')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'dataIndukPTJ')">Download</button>
+          <nz-divider nzType="vertical"></nz-divider>
+          <label nz-checkbox formControlName="dataIndukPTJ"></label>
+        </div>
+      </div>
+      <div nz-form-item nz-col nzSpan="24" *ngIf="formData.jenisPengguna === 'KLIEN LANGSUNG - INDIVIDU'">
+        <div nz-form-label>No. Kad Pengenalan</div>
+        <div nz-form-control>
+          <input nz-input [value]="formData.dokumenSokongan?.noKadPengenalanDokumen" disabled style="width: 75%;" />
+          <nz-divider nzType="vertical"></nz-divider>
+          <button nz-button nzType="link" (click)="handleAttachment('preview', 'noKadPengenalanDokumen')">Preview</button>
+          <button nz-button nzType="link" (click)="handleAttachment('download', 'noKadPengenalanDokumen')">Download</button>
+          <nz-divider nzType="vertical"></nz-divider>
+          <label nz-checkbox formControlName="noKadPengenalanDokumen"></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Sebab (Reason) Section -->
+    <nz-modal [(nzVisible)]="showSebabModal" nzTitle="Sebab" [nzFooter]="modalFooter"
+      (nzOnCancel)="handleSebabCancel()">
+      <div *nzModalContent>
+        <div style="display: flex; align-items: center;">
+          <nz-textarea-count style="width: 100%" [nzMaxCharacterCount]="250">
+            <textarea rows="4" formControlName="sebab" required nz-input [nzAutosize]="{ minRows: 3, maxRows: 5 }" style="width: 100%;"></textarea>
+          </nz-textarea-count>
+        </div>
+      </div>
+      <ng-template #modalFooter>
+        <button nz-button nzType="primary" (click)="handleSebabCancel()">Batal</button>
+        <button nz-button nzType="primary" nzDanger [disabled]="!verificationForm.value.sebab"
+          (click)="handleSebabSubmit()">Hantar</button>
+      </ng-template>
+    </nz-modal>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+      <button nz-button nzType="primary" nzDanger (click)="showSebabModal = true">
+        Tolak
+      </button>
+      <button nz-button nzType="primary" (click)="onSubmit('approve')">
+        Lulus
+      </button>
+    </div>
+  </form>

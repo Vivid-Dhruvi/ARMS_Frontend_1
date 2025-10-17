@@ -1,0 +1,101 @@
+:host {
+  .table-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .table-controls {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+
+      input.ant-input {
+        min-height: 30px;
+      }
+
+      .table-buttons {
+        display: flex;
+        gap: 8px;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .ant-radio-group-solid {
+        label {
+          margin-right: 5px;
+          border-radius: 5px;
+        }
+
+        .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+          background-color: #285689;
+        }
+
+        .ant-radio-button-wrapper {
+          border: none;
+        }
+
+        .ant-radio-button-wrapper:not(:first-child)::before {
+          background: none;
+        }
+
+        .ant-radio-button-wrapper:hover {
+          color: #285689;
+          border: none;
+        }
+
+        .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled):hover {
+          background-color: #285689;
+          color: #FFFFFF;
+        }
+      }
+    }
+
+    .ant-tag {
+      width: 140px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      border-radius: 10px;
+    }
+
+    // New styles for grouped headers
+    ::ng-deep .ant-table-thead {
+      .group-header-row {
+        .group-header {
+          background-color: #f5f5f5;
+          font-weight: 600;
+          border-bottom: 2px solid #d9d9d9;
+          text-align: center;
+          padding: 12px 8px;
+
+          &.ant-table-cell {
+            background-color: #f5f5f5;
+          }
+
+          // Style for empty group headers (ungrouped columns)
+          &.empty-group-header {
+            background-color: transparent;
+            border: none;
+            border-bottom: none;
+            padding: 0;
+            height: 0;
+            line-height: 0;
+          }
+        }
+      }
+
+      // Style for regular headers when groups are present
+      tr:last-child th {
+        border-top: none;
+        font-weight: 500;
+      }
+    }
+  }
+}
+.nav-link{
+  color:#285689
+}

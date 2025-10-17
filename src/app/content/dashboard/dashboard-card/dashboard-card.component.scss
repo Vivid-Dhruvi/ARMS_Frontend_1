@@ -1,0 +1,100 @@
+:host{
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  // background: green;
+
+  .card-item{
+    flex: 1;
+    padding: 10px;
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: var(--white-color);
+    padding: 28px;
+
+    h3{
+      font-family: Inter;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 24px;
+      letter-spacing: 0%;
+      color: #326EB3;
+    }
+  }
+
+  .welcome-card{
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white-color);
+    padding: 28px;
+    background: linear-gradient(90deg, #285689 0%, #326EB3 100%);
+
+    h1,p{
+      color: var(--white-color)
+    }
+
+    .welcome-content{
+      padding-left: 22px;
+    }
+  }
+
+  .applicatonList-card{
+    display: block;
+    background: var(--white-color);
+    padding: 28px;
+  }
+
+  .notifications-card{
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 20px;
+    background-color: #FFFFFF;
+
+    p{
+      color: #326EB3
+    }
+
+    .notification-item{
+      display: flex;
+      width: 100%;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 20px;
+      height: 56px;
+      position: relative;
+      cursor: pointer;
+
+
+      .right{
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translate(0, -50%);
+      }
+    }
+  }
+
+  .table-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    background: var(--white-color);
+    padding: 28px;
+  }
+
+  .table-search{
+    flex-direction: row;
+    display: flex;
+    gap: 10px;
+  }
+}

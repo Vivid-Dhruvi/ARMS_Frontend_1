@@ -1,0 +1,81 @@
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: flex-end; /* box move to right side */
+  align-items: center;
+  z-index: 1050;
+}
+
+.filter-card {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  margin-right: 40px; /* right side gap */
+  padding: 20px;
+  border-radius: 8px;
+}
+
+// /* Grid layout for dropdowns */
+// .fillter {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr); /* 2 column layout */
+//   gap: 16px; /* spacing between columns and rows */
+// }
+
+.resetbtn {
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.closebtn {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fillter {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 20px; /* spacing between items */
+}
+
+.fillter .col-md-6 {
+  display: flex;
+  flex-direction: column; /* label on top, select below */
+}
+
+.fillter label {
+  margin-bottom: 6px;  /* gap between label and dropdown */
+  font-weight: 500;
+}
+
+.fillter select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.fillter select option:first-child {
+  color: #999; /* light grey color */
+}
+.form-control {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+}
+
+.form-control option[value=""] {
+  color: #999; /* placeholder grey */
+}

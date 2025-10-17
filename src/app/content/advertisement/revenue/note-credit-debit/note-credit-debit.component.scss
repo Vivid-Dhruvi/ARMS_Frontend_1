@@ -1,0 +1,404 @@
+
+:host {
+  .card-buttons {
+    margin-bottom: 12px;
+  }
+  .custom-status-cell {
+    background: #e6f7ff;
+    border-radius: 8px;
+    border: 1px solid #b2d8f7;
+    padding: 4px 16px;
+    display: inline-block;
+    color: #222;
+    font-weight: 500;
+    text-align: center;
+  }
+}
+
+.filter-box {
+  display: flex;
+  flex-direction: column;
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+}
+.card {
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+h5 i {
+  margin-right: 6px;
+}
+
+// .filter-overlay {
+//   position: absolute;
+//   top: 70px; /* adjust based on your search bar */
+//   left: 20px;
+//   z-index: 1050;
+//   width: 500px; /* control width */
+// }
+
+// .filter-card {
+//   background: #fff;
+//   border: 1px solid black;
+// }
+// .resetbtn{
+//   margin-left: 80%;
+// }
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: flex-end; /* box move to right side */
+  align-items: center;
+  z-index: 1050;
+}
+
+.filter-card {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  margin-right: 40px; /* right side gap */
+  padding: 20px;
+  border-radius: 8px;
+}
+
+// /* Grid layout for dropdowns */
+// .fillter {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr); /* 2 column layout */
+//   gap: 16px; /* spacing between columns and rows */
+// }
+
+.resetbtn {
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.closebtn {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fillter {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 20px; /* spacing between items */
+}
+
+.fillter .col-md-6 {
+  display: flex;
+  flex-direction: column; /* label on top, select below */
+}
+
+.fillter label {
+  margin-bottom: 6px;  /* gap between label and dropdown */
+  font-weight: 500;
+}
+
+.fillter select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.fillter select option:first-child {
+  color: #999; /* light grey color */
+}
+.form-control {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+}
+
+.form-control option[value=""] {
+  color: #999; /* placeholder grey */
+}
+
+
+
+
+.section-title {
+  margin-top: 14px;
+  font-size: 16px;
+  color: #326eb3;
+  font-weight: 600;
+}
+
+.nota-debit-descriptions {
+  font-size: 14px;
+  // border: 1px solid #000;
+
+  .ant-descriptions-item-label {
+    width: 220px;
+    background: #f8f8f8;
+    border-right: 1px solid #000 !important;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .ant-descriptions-item-content {
+    // border-left: 1px solid #000 !important;
+    padding: 4px 10px !important;
+  }
+
+  input[nz-input],
+  select {
+    width: 70%;
+    border: none;
+    border: 1px solid #e9e9e9;
+    background: transparent;
+    font-size: 14px;
+    padding: 2px 6px;
+  }
+
+  .right-input {
+    text-align: right;
+    background-color: #f5f5f5;
+  }
+
+  .checkbox-row {
+    display: flex;
+    gap: 12px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    input[type='checkbox'] {
+      transform: scale(1.1);
+    }
+  }
+
+  .sst-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .sst-options {
+      display: flex;
+      gap: 15px;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      input[type='radio'] {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .total-field {
+    font-weight: 700;
+    font-size: 15px;
+    background-color: #eaeaea !important;
+  }
+}
+
+.nota-debit-footer {
+  margin-top: 40px;
+
+  .catatan-box {
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      // border: 1px solid #000;
+      border-radius: 6px;
+      padding: 8px;
+      resize: none;
+    }
+  }
+
+  .button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+
+    .btn-outline {
+      border: 2px solid #326eb3;
+      color: #326eb3;
+      width: 300px;
+      height: 40px;
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button[nz-button] {
+      width: 300px;
+      margin-left: 20px;
+    }
+  }
+}
+
+// Result page styles - matching other modules
+.result-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.modal-body {
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  gap: 30px;
+}
+
+.text-content {
+  flex: 1;
+
+  .modal-title {
+    color: #326EB3;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .modal-description {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.modal-icon {
+  flex-shrink: 0;
+}
+
+.document-icon {
+  width: 80px;
+  height: 100px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.document-body {
+  width: 100%;
+  height: 100%;
+  background: #326EB3;
+  border-radius: 8px;
+  position: relative;
+  transform: rotateY(-10deg) rotateX(5deg);
+  box-shadow: 0 8px 20px rgba(50, 110, 179, 0.3);
+
+  .document-lines {
+    position: absolute;
+    top: 20px;
+    left: 15px;
+    right: 15px;
+
+    .line {
+      height: 3px;
+      background: white;
+      margin-bottom: 8px;
+      border-radius: 2px;
+
+      &:nth-child(1) { width: 80%; }
+      &:nth-child(2) { width: 60%; }
+      &:nth-child(3) { width: 70%; }
+    }
+  }
+
+  .checkmark {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #326EB3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    .anticon {
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+}
+
+.modal-footer {
+  padding: 20px 40px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+
+  .dashboard-btn {
+    min-width: 200px;
+    height: 40px;
+    font-weight: 500;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .modal-body {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .modal-content {
+    margin: 20px;
+  }
+
+  .modal-body {
+    padding: 30px 20px;
+  }
+
+  .modal-footer {
+    padding: 20px;
+  }
+}

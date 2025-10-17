@@ -1,0 +1,438 @@
+.invoice-generation-container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calculation-adjustment-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+  
+  .section-title {
+    color: #326EB3;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  
+  .calculation-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      
+      .control-label {
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        input[type="checkbox"] {
+          margin: 0;
+        }
+      }
+      
+      .amount-input {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        
+        &:focus {
+          outline: none;
+          border-color: #326EB3;
+          box-shadow: 0 0 0 2px rgba(50, 110, 179, 0.2);
+        }
+      }
+      
+      .amount-display {
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+        padding: 8px 12px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        text-align: right;
+      }
+      
+      &.final-amount-control {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+        padding-top: 15px;
+        border-top: 2px solid #326EB3;
+        
+        .control-label {
+          font-size: 16px;
+          font-weight: bold;
+          color: #326EB3;
+        }
+        
+        .final-amount-display {
+          font-size: 18px;
+          font-weight: bold;
+          color: #326EB3;
+          background: #e6f3ff;
+          border-color: #326EB3;
+        }
+      }
+    }
+  }
+}
+
+.invoice-document {
+  background: white;
+  padding: 40px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  margin: 20px 0;
+}
+
+.government-header {
+  text-align: center;
+  margin-bottom: 30px;
+  
+  .logo-section {
+    margin-bottom: 15px;
+    
+    .malaysia-logo {
+      font-size: 32px;
+    }
+  }
+  
+  .header-info {
+    h2 {
+      color: #326EB3;
+      font-size: 20px;
+      margin: 8px 0;
+      font-weight: bold;
+    }
+    
+    h3 {
+      color: #326EB3;
+      font-size: 16px;
+      margin: 5px 0;
+      font-weight: 600;
+    }
+    
+    p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: #333;
+    }
+  }
+}
+
+.header-divider {
+  border: 1px solid #ccc;
+  margin: 25px 0;
+}
+
+.invoice-identification {
+  margin-bottom: 30px;
+  
+  .invoice-title {
+    h1 {
+      color: #DC3545;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    
+    p {
+      text-align: center;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+    
+    h2 {
+      text-align: center;
+      font-size: 18px;
+      margin: 15px 0;
+      font-weight: 600;
+    }
+    
+    h3 {
+      text-align: center;
+      font-size: 16px;
+      margin: 10px 0;
+      color: #326EB3;
+    }
+  }
+}
+
+.client-details {
+  margin: 25px 0;
+  
+  .client-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .client-info-grid {
+    display: flex;
+    justify-content: space-between;
+    
+    .left-column, .right-column {
+      flex: 1;
+      
+      p {
+        margin: 8px 0;
+        font-size: 14px;
+        
+        strong {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.line-items-section {
+  margin: 30px 0;
+  
+  .line-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 8px;
+      text-align: left;
+      font-size: 13px;
+    }
+    
+    th {
+      background-color: #f8f9fa;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    td.amount {
+      text-align: right;
+      font-weight: 500;
+    }
+    
+    tbody tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+.calculation-summary {
+  margin: 30px 0;
+  
+  .calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    
+    .label {
+      font-weight: 500;
+      color: #333;
+    }
+    
+    .amount {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    &.final-total {
+      border-top: 2px solid #326EB3;
+      border-bottom: none;
+      padding-top: 15px;
+      margin-top: 15px;
+      
+      .label, .amount {
+        font-size: 16px;
+        font-weight: bold;
+        color: #326EB3;
+      }
+    }
+  }
+}
+
+.terms-section {
+  margin-top: 40px;
+  
+  .computer-generated {
+    text-align: center;
+    font-style: italic;
+    color: #666;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  
+  h4 {
+    color: #326EB3;
+    font-size: 16px;
+    margin: 20px 0 15px 0;
+    font-weight: 600;
+  }
+  
+  ol {
+    margin: 15px 0;
+    
+    li {
+      margin: 8px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #333;
+    }
+  }
+}
+
+.header-section {
+  margin-bottom: 24px;
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #326EB3;
+    text-decoration: none;
+    margin-bottom: 12px;
+    cursor: pointer;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  
+  .breadcrumb {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    
+    span {
+      color: #326EB3;
+      
+      &:last-child {
+        color: #333;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+}
+
+.invoice-details-section {
+  margin-bottom: 32px;
+  
+  .section-title {
+    font-size: 16px;
+    color: #326EB3;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+}
+
+.calculation-section {
+  margin-bottom: 32px;
+  
+  .section-title {
+    font-size: 16px;
+    color: #326EB3;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  
+  .calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .calculation-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #333;
+      
+      label {
+        margin: 0;
+        font-weight: normal;
+      }
+    }
+    
+    .calculation-value {
+      font-weight: 600;
+      color: #333;
+      font-size: 16px;
+    }
+    
+    &.final-amount {
+      background-color: #f6f8fa;
+      border: 2px solid #326EB3;
+      border-radius: 8px;
+      margin-top: 16px;
+      
+      .calculation-label {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      
+      .calculation-value {
+        font-size: 20px;
+        color: #326EB3;
+      }
+    }
+  }
+}
+
+.action-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+  
+  .generate-button {
+    background-color: #326EB3;
+    border-color: #326EB3;
+    height: 48px;
+    padding: 0 32px;
+    font-size: 16px;
+    font-weight: 600;
+    
+    &:hover {
+      background-color: #2a5a9a;
+      border-color: #2a5a9a;
+    }
+  }
+}
+
+// Ant Design overrides
+::ng-deep {
+  .ant-descriptions-item-label {
+    background-color: #f6f8fa !important;
+    font-weight: 500;
+  }
+  
+  .ant-checkbox-wrapper {
+    margin-right: 8px;
+  }
+}

@@ -1,0 +1,83 @@
+<div class="dashboard-container">
+  <!-- <app-dashboard-card *ngFor="let card of cardsData" [cardsData]="card"  [ngStyle]="{'grid-row': 'span ' + card.rowSpan, 'grid-column': 'span ' + card.colSpan}"></app-dashboard-card> -->
+
+  <div class="dashboard-top">
+    <div class="dashboard-left">
+      <div class="welcome-card">
+        <div class="welcome-container">
+          <div class="welcome-content">
+            <h1>Selamat Datang, {{ name }}!</h1>
+            <h2>Mulakan tugas anda hari ini.</h2>
+          </div>
+          <img src="assets/images/dashboard/welcome.png" alt="">
+        </div>
+      </div>
+
+      <div class="dashboard-cards">
+        <div class="card-item">
+          <div class="card-icon">
+            <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6.5H17V4.5C17 3.397 16.103 2.5 15 2.5H9C7.897 2.5 7 3.397 7 4.5V6.5H4C2.897 6.5 2 7.397 2 8.5V11.5H22V8.5C22 7.397 21.103 6.5 20 6.5ZM9 4.5H15V6.5H9V4.5ZM14 14.5H10V12.5H2V19.5C2 20.603 2.897 21.5 4 21.5H20C21.103 21.5 22 20.603 22 19.5V12.5H14V14.5Z" fill="#E5E7EB"/>
+            </svg>
+          </div>
+          <div class="card-details">
+            <h2><b>20</b></h2>
+            <p>Permohonan Pentauliahan</p>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-icon">
+            <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.33325 3.5V22.5L6.33325 20.5L9.33325 22.5L12.3333 20.5L15.3333 22.5L18.3333 20.5L21.3333 22.5V3.5H3.33325ZM17.3333 7.5V9.5H7.33325V7.5H17.3333ZM15.3333 11.5V13.5H7.33325V11.5H15.3333Z" fill="white"/>
+            </svg>
+          </div>
+          <div class="card-details">
+            <h2><b>RM 4,350.00</b></h2>
+            <p>Jumlah Amaun Invois</p>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-icon">
+            <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23.4546 6.54146V3.80116C23.4568 3.16527 23.2634 2.54602 22.9038 2.03758C22.5443 1.52914 22.0382 1.15933 21.4626 0.984398C21.0719 0.869816 20.6622 0.848058 20.2626 0.92067L12.4507 2.19522C12.0848 1.74088 11.6409 1.36458 11.1427 1.08636C10.4758 0.70207 9.72931 0.500553 8.97066 0.500067H5.27468C4.66866 0.496688 4.06802 0.620976 3.50752 0.86574C2.94702 1.1105 2.43777 1.47089 2.00924 1.92604C1.58072 2.38119 1.24142 2.92207 1.01097 3.5174C0.780525 4.11273 0.663508 4.75068 0.666689 5.39436V19.6184C0.665097 20.261 0.783287 20.8976 1.01444 21.4914C1.2456 22.0853 1.58515 22.6246 2.01352 23.0784C2.44189 23.5322 2.95059 23.8915 3.51031 24.1355C4.07002 24.3794 4.66967 24.5033 5.27468 24.4999H20.0706C20.6745 24.5012 21.2726 24.3758 21.8307 24.1308C22.3888 23.8858 22.8958 23.5261 23.3226 23.0724C24.1788 22.1521 24.6613 20.9121 24.6666 19.6184V9.80432C24.669 8.59237 24.2354 7.42523 23.4546 6.54146ZM18.2466 18.9811H7.14667C6.82841 18.9811 6.52319 18.8468 6.29814 18.6078C6.0731 18.3688 5.94667 18.0446 5.94667 17.7066C5.94667 17.3685 6.0731 17.0443 6.29814 16.8053C6.52319 16.5663 6.82841 16.432 7.14667 16.432H18.2466C18.5649 16.432 18.8701 16.5663 19.0952 16.8053C19.3202 17.0443 19.4466 17.3685 19.4466 17.7066C19.4466 18.0446 19.3202 18.3688 19.0952 18.6078C18.8701 18.8468 18.5649 18.9811 18.2466 18.9811ZM21.7026 5.33063C21.2027 5.13699 20.6747 5.03777 20.1426 5.03748H14.8626C14.6657 5.03644 14.472 4.98391 14.2986 4.88454C14.1299 4.78632 13.9858 4.64643 13.8786 4.47668L13.6026 4.04333L20.5626 2.85799C20.6971 2.82694 20.8362 2.82694 20.9706 2.85799C21.1046 2.89351 21.2282 2.96355 21.3306 3.06192C21.4399 3.15001 21.5231 3.2694 21.5706 3.40605C21.6305 3.53688 21.6593 3.68128 21.6546 3.82665L21.7026 5.33063Z" fill="#E5E7EB"/>
+            </svg>
+          </div>
+          <div class="card-details">
+            <h2><b>50</b></h2>
+            <p>Jumlah Iklan Dihantar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-right">
+      <div class="notifications-card">
+        <h2>Notifikasi</h2>
+        <div class="notification-item" *ngFor="let item of notificationsList">
+          <div class="notification-icon" [ngClass]="{ 'danger': ['danger', 'unpaid_invoice', 'pending_payment', 'rejected_application'].includes(item.type), 'warning': ['new_user_registration', 'upload_file'].includes(item.type) }">
+            <span nz-icon [nzType]="item.icon" nzTheme="outline"></span>
+          </div>
+          <p>{{ item.message}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-bottom">
+    <div class="table-card">
+      <h2><b>Senarai Tugasan</b></h2>
+
+      <!-- 9=RTM, 10=CP Pelulus -->
+      <nz-radio-group [(ngModel)]="radioValue" nzSize="large" nzButtonStyle="solid">
+        <label nz-radio-button nzValue="semua">Semua</label>
+        <label nz-radio-button nzValue="pentauliahan" *ngIf="['1','2','8','10'].includes(user_type)">Pentauliahan</label>
+        <label nz-radio-button nzValue="bahan_iklan" *ngIf="['1','8','10'].includes(user_type)">Bahan Iklan</label>
+        <label nz-radio-button nzValue="pakej_iklan" *ngIf="['2','3','4','8','9','10'].includes(user_type)">Pakej Iklan</label>
+        <label nz-radio-button nzValue="hasil_iklan" *ngIf="['1','2','3','4','8','10'].includes(user_type)">Hasil Iklan</label>
+        <label nz-radio-button nzValue="baki_deposit" *ngIf="['8','10'].includes(user_type)">Baki Deposit</label>
+        <label nz-radio-button nzValue="pelarasan_kredit" *ngIf="['1','2','3','4','9'].includes(user_type)">Pelarasan Kredit</label>
+      </nz-radio-group>
+
+      <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData" [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort" [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"></app-list-table>
+    </div>
+  </div>
+</div>

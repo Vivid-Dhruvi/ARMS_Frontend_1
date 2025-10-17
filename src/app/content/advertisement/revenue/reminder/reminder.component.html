@@ -1,0 +1,65 @@
+<ng-container>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h2>Resit & Pembayaran</h2>
+  </div>
+  <div [ngStyle]="{'margin-top': '-40px'}">
+    <app-list-table
+        [tableHeaders]="tableHeaders"
+        [tableData]="listData"
+        [filterData]="filterData"
+        [tableProperties]="tableProperties"
+        [rowActions]="rowActions"
+        (queryParamsChange)="onTableQueryParamsChange($event)"
+        (searchChange)="onTableSearchChange($event)"
+
+
+        showDetails>
+    </app-list-table>
+  </div>
+     <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+        <button *ngIf="roleId !== 'approver'" nz-button nzType="primary" (click)="onSubmit(5)">Bayar</button>
+    </div>
+</ng-container>
+
+<!-- Filter Modal -->
+<div class="filter-overlay" *ngIf="showFilterModal">
+  <div class="filter-card shadow rounded p-3">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">
+        <i class="bi bi-funnel"></i> Penapis
+        <button class="closebtn" (click)="showFilterModal = false">✕</button>
+      </h3>
+      <hr />
+      <div class="d-flex align-items-center">
+        <button class="resetbtn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+    <!-- Filter Options -->
+    <div class="fillter">
+      <!-- Bulan Siaran (Top Left) -->
+      <!-- No. Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">No. Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.noKlien">
+          <option value="">Sila pilih no. klien / agensi</option>
+          <option *ngFor="let no of noKlienOptions" [value]="no">
+            {{ no }}
+          </option>
+        </select>
+      </div>
+      <!-- Nama Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">Nama Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.namaKlien">
+          <option value="">Sila pilih nama klien / agensi</option>
+          <option *ngFor="let nama of namaKlienOptions" [value]="nama">
+            {{ nama }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+

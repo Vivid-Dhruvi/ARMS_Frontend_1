@@ -1,0 +1,107 @@
+/* Payment Information Component Styles */
+
+.stepper-container {
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #f0f1f2;
+  padding: 24px;
+}
+.stepper-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e6f4ff;
+  color: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 4px;
+  border: 2px solid #91d5ff;
+  transition: background 0.3s, color 0.3s;
+}
+.step.active .circle {
+  background: #1890ff;
+  color: #fff;
+  border-color: #1890ff;
+}
+.step.completed .circle {
+  background: #1890ff;
+  color: #fff;
+  border-color: #1890ff;
+}
+.label {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+}
+.step.active .label {
+  color: #1890ff;
+  font-weight: 500;
+}
+.step.completed .label {
+  color: #1890ff;
+  font-weight: 500;
+}
+.step-connector {
+  width: 40px;
+  height: 2px;
+  background: #e6f4ff;
+  margin: 0 8px;
+  transition: background 0.3s;
+}
+.step-connector.completed {
+  background: #1890ff;
+}
+.step-content {
+  min-height: 300px;
+}
+.step-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.custom-upload-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.custom-upload-group input[nz-input] {
+  flex: 1;
+}
+
+.nota-debit-footer {
+  margin-top: 40px;
+
+  .catatan-box {
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      border: 1px solid #000;
+      border-radius: 6px;
+      padding: 8px;
+      resize: none;
+    }
+  }
+}

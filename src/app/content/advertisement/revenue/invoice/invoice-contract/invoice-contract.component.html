@@ -1,0 +1,52 @@
+<ng-container>
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="goBack()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak Invoice</h4>
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="Kod Agensi">
+      {{ formData.agencycode || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData.agencyName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.mediatype || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Saluran">
+      {{ formData.channel || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Klien">
+      {{ formData.clientName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh Klien">
+      {{ formData.clientDate || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tempoh Kontrak">
+      {{ formData.contractPeriod || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Kontrak">
+      {{ formData.contractAmount || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Telah Bil">
+      {{ formData.billedAmount || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Belum Bil">
+      {{ formData.unbilledAmount || '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <app-list-table [tableHeaders]="ContractTabel" [tableData]="contractListData"
+    [tableProperties]="invoiceTableProperties" [loadingState]="loadingState"
+    (queryParamsChange)="onTableQueryParamsChange($event)">
+  </app-list-table>
+
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+    <button nz-button nzType="default" (click)="goBack()">Kembali</button>
+    <button nz-button nzType="primary" (click)="goNextStep()">Tutup</button>
+  </div>
+</ng-container>

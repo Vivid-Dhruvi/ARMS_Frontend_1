@@ -1,0 +1,83 @@
+<ng-container *ngIf="!successScreen">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetUserId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326eb3">
+    Maklumat Resit
+  </h4>
+<nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="No. Resit">
+      {{ receivedRow?.No_Result || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh Resit">
+      {{ receivedRow?.Tarikh_Resit || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="No.Klien/Agensi">
+      {{ receivedRow?.KodKlienAgensi || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Klien/Agensi">
+      {{ receivedRow?.NamaKlienAgensi || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="No. Rujukan">
+      {{ receivedRow?.No_Rujukan || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Bayaran">
+      <span>Manual</span>
+    </nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Jenis Resit">
+    <nz-select [(ngModel)]="selectedJenisResit" nzPlaceHolder="Sila pilih jenis resit" style="width: 100%;">
+      <nz-option *ngFor="let option of jenisResitOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+    </nz-select>
+  </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah">
+      {{ receivedRow?.Jumlah_Dokumen || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="catatan">
+      {{ receivedRow?.jumlah || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bukti Bayaran">
+      BuktiBayaran.pdf
+      <button nz-button nzType="primary" style="margin-left: 75%;">Lihat Invois</button>
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah Telah Bayar">
+      {{ receivedRow?.Jumlah_Dokumen || "-" }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <div class="button-row">
+    <button nz-button nzType="primary" style="margin-left: 40%;width: 300px;" (click)="confirmsave()">
+      Simpan
+    </button>
+  </div>
+
+</ng-container>
+
+<div *ngIf="successScreen" class="advertisement-material-result">
+  <div class="result-container">
+    <div class="result-text">
+      <h1>{{successData.heading}}</h1>
+      <p>{{successData.text}}</p>
+    </div>
+
+    <div class="result-image">
+      <svg width="210" height="210" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <rect width="210" height="210" fill="url(#pattern0_2372_256056)" />
+        <defs>
+          <pattern id="pattern0_2372_256056" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <use xlink:href="#image0_2372_256056" transform="scale(0.000976562)" />
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="result-buttons">
+      <button nz-button nzType="primary" (click)="goToDashboard()">
+        {{successData.buttonText}}
+      </button>
+    </div>
+  </div>
+</div>

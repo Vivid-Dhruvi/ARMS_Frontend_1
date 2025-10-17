@@ -1,0 +1,180 @@
+<!-- Debug: Show userType for ALL users -->
+<div style="padding: 12px; background: #f0f0f0; margin-bottom: 12px; border-radius: 4px;">
+  <strong>Debug - Current userType:</strong> "{{ userType }}"
+</div>
+
+<form *ngIf="userType === 'admin' || userType === 'rtm'" [formGroup]="packageForm" nz-form nzLayout="horizontal">
+  <legend [ngStyle]="{ marginTop: '24px' }">Maklumat Pakej Iklan</legend>
+
+	<nz-descriptions nzBordered [nzColumn]="1">
+		<nz-descriptions-item nzTitle="No. Kontrak">
+			{{ packageForm.value.contractNo ?? '-' }}
+		</nz-descriptions-item>
+		<nz-descriptions-item nzTitle="Nama Klien / Agensi">
+			{{ packageForm.value.clientName ?? '-' }}
+		</nz-descriptions-item>
+		<nz-descriptions-item nzTitle="Kod Klien / Agensi">
+			{{ packageForm.value.clientCode ?? '-' }}
+		</nz-descriptions-item>
+	<nz-descriptions-item nzTitle="Jenis Media">
+		{{ formData.mediaTypeName ?? '-' }}
+	</nz-descriptions-item>
+		<nz-descriptions-item nzTitle="Dokumen Pakej Iklan">
+			<div style="display: flex; align-items: center; justify-content: space-between;">
+				<span>{{ packageForm.value.packageDocumentName ?? '-' }}</span>
+				<button *ngIf="packageForm.value.packageDocumentName && packageForm.value.packageDocumentName !== '-'" 
+					nz-button nzType="primary" (click)="viewDocument()"
+					style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+					Lihat
+				</button>
+			</div>
+		</nz-descriptions-item>
+	</nz-descriptions>
+
+  <div [ngStyle]="{'margin-top': '2rem', 'margin-bottom': '2rem'}">
+    <nz-table nzTemplateMode>
+      <thead>
+        <tr>
+          <th>Bil.</th>
+          <th>Perkara</th>
+          <th>Kos Waktu Siaran & 8 % Cukai Kerajaan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.</td>
+          <td>
+            <input nz-input formControlName="itemDescription" placeholder="Sila masukkan perkara"/>
+          </td>
+          <td><nz-input-number formControlName="itemAmount" [nzFormatter]="formatterRinggit" [nzParser]="parserRinggit" placeholder="0.00"></nz-input-number></td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Rounding</td>
+          <td><nz-input-number formControlName="roundingAmount" [nzFormatter]="formatterRinggit" [nzParser]="parserRinggit" placeholder="0.00"></nz-input-number></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td><b>Total</b></td>
+          <td><nz-input-number formControlName="totalAmount" [nzFormatter]="formatterRinggit" [nzParser]="parserRinggit" placeholder="0.00"></nz-input-number></td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <legend>Maklumat Pegawai</legend>
+
+  <div nz-row nzGap="small" style="margin-bottom: 24px">
+    <div nz-form-item nz-col nzSpan="12">
+      <div nz-form-label>Nama Pegawai PIC</div>
+      <div nz-form-control>
+        <input nz-input formControlName="picName" placeholder="Sila masukkan Nama Pegawai PIC" style="width: 95%"/>
+      </div>
+    </div>
+
+    <div nz-form-item nz-col nzSpan="12">
+      <div nz-form-label>No. Telefon Bimbit</div>
+      <div nz-form-control>
+        <input nz-input formControlName="picPhone" placeholder="Contoh: 012-3456789" style="width: 95%"/>
+      </div>
+    </div>
+  </div>
+
+  <div style=" margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button [disabled]="!packageForm.valid" nz-button nzType="primary" (click)="onSubmit('draft')">Hantar</button>
+  </div>
+</form>
+
+<form *ngIf="userType === 'approver'" [formGroup]="packageForm" nz-form nzLayout="horizontal">
+  <h2>Maklumat Resit</h2>
+  <legend [ngStyle]="{ marginTop: '24px' }">Maklumat Pakej Iklan</legend>
+
+  <nz-descriptions nzBordered [nzColumn]="1">
+    <nz-descriptions-item nzTitle="No. Kontrak">
+      {{ packageForm.value.contractNo ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Klien / Agensi">
+      {{ packageForm.value.clientName ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Kod Klien / Agensi">
+      {{ packageForm.value.clientCode ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.mediaTypeName ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Dokumen Pakej Iklan">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span>{{ packageForm.value.packageDocumentName ?? '-' }}</span>
+        <button *ngIf="packageForm.value.packageDocumentName && packageForm.value.packageDocumentName !== '-'" 
+          nz-button nzType="primary" (click)="viewDocument()"
+          style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+          Lihat
+        </button>
+      </div>
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Surat Tuntutan">
+      {{ '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bukti Bayaran">
+      {{ '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <div *ngIf="packageStatus === 'rejecting'" nz-row nzGap="small" style="margin-bottom: 24px; margin-top: 24px;">
+    <div nz-form-item nz-col nzSpan="24">
+      <div nz-form-label>Ulasan</div>
+      <div nz-form-control>
+        <textarea nz-input formControlName="remark" placeholder="Sila Masukkan Ulasan Anda" style="width: 100%"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button *ngIf="packageStatus !== 'rejecting'" nz-button nzType="default" nzDanger (click)="onSubmit('rejecting')">Tidak Setuju</button>
+    <button *ngIf="packageStatus !== 'rejecting'" nz-button nzType="primary" (click)="onSubmit('approve')">Setuju</button>
+    <button *ngIf="packageStatus === 'rejecting'" nz-button nzType="primary" (click)="onSubmit('rejected')">Hantar</button>
+  </div>
+
+</form>
+
+<form *ngIf="userType === 'company' || userType === 'agency' || userType === 'user' || userType === 'government' || userType === 'individual'" [formGroup]="packageForm" nz-form nzLayout="horizontal">
+  <h2>Maklumat Pakej Iklan</h2>
+
+  <nz-descriptions nzBordered [nzColumn]="1" style="margin-top: 24px;">
+    <nz-descriptions-item nzTitle="Dokumen Pakej Iklan">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span>{{ packageForm.value.packageDocumentName ?? '-' }}</span>
+        <button *ngIf="packageForm.value.packageDocumentName && packageForm.value.packageDocumentName !== '-'" 
+          nz-button nzType="primary" (click)="viewDocument()"
+          style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+          Lihat
+        </button>
+      </div>
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <div *ngIf="packageStatus === 'rejecting'" nz-row nzGap="small" style="margin-bottom: 24px; margin-top: 24px;">
+    <div nz-form-item nz-col nzSpan="24">
+      <div nz-form-label>Ulasan</div>
+      <div nz-form-control>
+        <textarea nz-input formControlName="remark" placeholder="Sila Masukkan Ulasan Anda" style="width: 100%"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button *ngIf="packageStatus !== 'rejecting'" nz-button nzType="default" nzDanger (click)="packageStatus='rejecting'">Tidak Setuju</button>
+    <button *ngIf="packageStatus !== 'rejecting'" nz-button nzType="primary" (click)="onClientAcknowledge('approve')">Setuju</button>
+    <button *ngIf="packageStatus === 'rejecting'" nz-button nzType="primary" (click)="onClientAcknowledge('rejected')">Hantar</button>
+  </div>
+
+</form>
+
+<!-- Debug: Show if no view matches -->
+<div *ngIf="userType !== 'admin' && userType !== 'rtm' && userType !== 'approver' && userType !== 'company' && userType !== 'agency' && userType !== 'user' && userType !== 'government' && userType !== 'provider'" style="padding: 24px; background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;">
+  <h3 style="color: #856404;">⚠️ Debug: No matching view for userType</h3>
+  <p><strong>Current userType:</strong> "{{ userType }}"</p>
+  <p><strong>Expected values:</strong> admin, rtm, approver, company, agency, user, government, or provider</p>
+  <p style="margin-top: 12px; font-size: 12px; color: #666;">Check browser console for more details.</p>
+</div>
+

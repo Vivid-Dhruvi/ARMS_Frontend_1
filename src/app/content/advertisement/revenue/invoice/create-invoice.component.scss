@@ -1,0 +1,119 @@
+.create-invoice-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #326EB3;
+  }
+}
+
+.invoice-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .ant-card-head {
+    border-bottom: 2px solid #326EB3;
+    
+    .ant-card-head-title {
+      color: #326EB3;
+      font-weight: 600;
+    }
+  }
+}
+
+.proforma-details {
+  margin-top: 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+
+  .ant-card-head {
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #e8e8e8;
+    
+    .ant-card-head-title {
+      color: #666;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  .ant-descriptions {
+    .ant-descriptions-item-label {
+      background-color: #fafafa;
+      font-weight: 500;
+      color: #666;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e8e8e8;
+
+  button {
+    min-width: 120px;
+  }
+}
+
+// Form styling improvements
+nz-form-item {
+  margin-bottom: 16px;
+}
+
+nz-form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+nz-select,
+nz-date-picker {
+  width: 100%;
+}
+
+// Loading states
+.ant-select-loading,
+.ant-btn-loading {
+  pointer-events: none;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .create-invoice-container {
+    padding: 16px;
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+}

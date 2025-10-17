@@ -1,0 +1,211 @@
+.title-font {font-weight: 500;color: #285689;}
+.custom-table {width: 100%;border-collapse: collapse;}
+.custom-table th {background-color: #1890ff;color: white;font-weight: 600;padding: 16px;text-align: left;border-bottom: 2px solid #f0f0f0;}
+.custom-table td {padding: 10px;border-bottom: 1px solid #f0f0f0;}
+
+/* Alternating row colors */
+.custom-table tr:nth-child(even) {background-color: #f0f8ff;}
+.custom-table tr:nth-child(odd) {background-color: white;}
+.custom-table tr:hover {background-color: #e6f7ff;}
+:host{
+  width: 100%;
+  form{display: flex;flex-direction: column;gap: 20px;}
+  .form-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 38px 40px;}
+  h3{color: #285689;}
+  button[type='submit']{width: 400px;margin: 0 auto;}
+
+  @media (max-width: 900px) {
+    .form-grid{grid-template-columns: 1fr;}
+  }
+}
+
+
+.title-font {
+  font-weight: 500;
+  color: #285689;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th {
+  background-color: #1890ff;
+  color: white;
+  font-weight: 600;
+  padding: 16px;
+  text-align: left;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.custom-table td {
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Alternating row colors */
+.custom-table tr:nth-child(even) {
+  background-color: #f0f8ff;
+}
+
+.custom-table tr:nth-child(odd) {
+  background-color: white;
+}
+
+.custom-table tr:hover {
+  background-color: #e6f7ff;
+}
+
+$primary-color: #1890ff;
+$success-color: #52c41a;
+$error-color: #ff4d4f;
+$text-color: #262626;
+$text-secondary: #595959;
+$text-disabled: #8c8c8c;
+$border-color: #d9d9d9;
+$background-light: #fafafa;
+$background-hover: #f0f9ff;
+$background-success: #f6ffed;
+$background-error: #fff2f0;
+$heading-color: #285689;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin transition-all {
+  transition: all 0.3s ease;
+}
+
+:host{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  form{
+    width: 100%;
+  }
+
+  h2{
+    border-bottom: 1px solid #E5E7EB;
+    padding-bottom: 24px;
+  }
+
+  .button-wrapper{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .upload-container {
+    width: 100%;
+
+    .custom-upload {
+      width: 100%;
+      display: flex;
+
+      .ant-upload.ant-upload-select{width: 100%;display: block;}
+
+      .upload-area {
+        width: 100%;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        padding: 8px 12px;
+        background-color: #fff;
+        @include transition-all;
+        cursor: pointer;
+        min-height: auto;
+        position: relative;
+
+        &:hover {
+          border-color: $primary-color;
+        }
+
+        &.has-file {
+          border-color: $success-color;
+        }
+
+        .upload-content {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+
+          .upload-text {
+            flex: 1;
+            text-align: left;
+
+            .upload-hint {
+              color: $text-disabled;
+              font-size: 14px;
+              line-height: 1.4;
+              margin: 0;
+            }
+          }
+
+          .upload-button {
+            margin: 0;
+            height: 25px;
+            padding: 0 14px;
+            font-weight: 400;
+            border-radius: 4px;
+            font-size: 12px;
+            flex-shrink: 0;
+          }
+        }
+      }
+    }    
+  }
+  .arms-file-wrap{width: 100%; display: flex;flex-wrap: wrap;gap: 10px;background-color: #F9FAFB; border: 1px solid #E5E7EB;border-radius: 12px;padding: 10px 12px; align-items: center;
+    .upload-file-name{font-family: "Inter", sans-serif;font-weight: 400;font-size: 14px;line-height: 100%;letter-spacing: 0;vertical-align: middle;color: #111112;}
+  }
+
+}
+.error-message {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.ng-invalid.ng-touched {
+  border-color: #ff4d4f !important;
+}
+
+.upload-area.invalid {
+  border-color: #ff4d4f !important;
+}
+
+.upload-wrapper.error .upload-area {
+  border-color: $error-color !important; // Ensure red border
+}
+
+.upload-area.invalid {
+  border-color: $error-color !important;
+}
+
+// Target the Ant Design upload container
+.custom-upload.invalid-upload .upload-area {
+  border: 1px solid $error-color !important;
+}
+/* ✅ Success (file uploaded) state */
+.upload-container.has-file .upload-area {
+  border-color: $success-color !important;
+  background-color: $background-success;
+}
+
+/* ✅ Invalid (error) state */
+.upload-container.invalid-upload .upload-area,
+.custom-upload.invalid-upload .upload-area {
+  border-color: $error-color !important;
+  background-color: $background-error;
+}
+
+/* ✅ Smooth transition for both */
+.upload-area {
+  @include transition-all;
+}

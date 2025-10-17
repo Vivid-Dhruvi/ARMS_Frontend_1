@@ -1,0 +1,86 @@
+
+<h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Jana Proforma Invois</h4>
+
+<!-- Proforma Information -->
+<nz-card nzTitle="Maklumat Proforma" style="margin-bottom: 16px;">
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="2">
+    <nz-descriptions-item nzTitle="Kod Agensi">
+      {{ formData?.agencycode || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData?.agencyName || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData?.mediatype || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Rangkalan">
+      {{ formData?.channel || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="No. Invois">
+      {{ formData?.invoiceNo || '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh Resit">
+      {{ formData?.receiptDate || '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+</nz-card>
+
+<!-- Calculation Section -->
+<nz-card nzTitle="Pengiraan Proforma Invois" style="margin-bottom: 16px;">
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="Jumlah Asas">
+      RM {{ baseAmount | number:'1.2-2' }}
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="Komisen (-)">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label nz-checkbox [(ngModel)]="commissionEnabled" (ngModelChange)="onCommissionChange()">
+          15%
+        </label>
+        <span *ngIf="commissionEnabled">RM {{ commissionAmount | number:'1.2-2' }}</span>
+      </div>
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="SST (+)">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label nz-checkbox [(ngModel)]="sstRate6" (ngModelChange)="onSSTChange()">6%</label>
+        <label nz-checkbox [(ngModel)]="sstRate8" (ngModelChange)="onSSTChange()">8%</label>
+        <span *ngIf="sstAmount > 0">RM {{ sstAmount | number:'1.2-2' }}</span>
+      </div>
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="Pelarasan">
+      <nz-input-group nzPrefix="RM">
+        <input nz-input type="number" [(ngModel)]="adjustmentAmount" (ngModelChange)="onAdjustmentChange()" 
+               placeholder="0.00" step="0.01" />
+      </nz-input-group>
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="Jumlah Sebelum Pembundaran">
+      RM {{ amountBeforeRounding | number:'1.2-2' }}
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="Pembundaran">
+      RM {{ roundingAmount | number:'1.2-2' }}
+    </nz-descriptions-item>
+    
+    <nz-descriptions-item nzTitle="Jumlah Proforma Invois" nzSpan="1">
+      <strong style="font-size: 16px; color: #326EB3;">RM {{ finalAmount | number:'1.2-2' }}</strong>
+    </nz-descriptions-item>
+  </nz-descriptions>
+</nz-card>
+
+<div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+  <button nz-button nzType="default" (click)="goBack()" style="margin-right: 8px;">Kembali</button>
+  
+  <!-- Generate Button (show when not generated) -->
+  <button *ngIf="!isGenerated" nz-button nzType="primary" (click)="onSubmit(0)" [nzLoading]="loadingState">
+    Jana Proforma Invois
+  </button>
+  
+  <!-- Dashboard Button (show after generation) -->
+  <button *ngIf="isGenerated" nz-button nzType="primary" (click)="goToDashboard()" [nzLoading]="loadingState">
+    <span nz-icon nzType="home"></span>
+    Papan Pemuka
+  </button>
+</div>

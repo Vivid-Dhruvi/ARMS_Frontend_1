@@ -1,0 +1,581 @@
+/* Define local Inter variable font */
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  /* Supports weights 100–900 */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter/Inter-Italic-VariableFont_opsz\,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  /* Supports weights 100–900 */
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-ExtraBoldItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins/Poppins-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+}
+
+/* Define color variables */
+:root {
+  --main-color: #285689;
+  --secondary-color: #326EB3;
+  --tertiary-color: #29415C;
+  --white-color: #FFFFFF;
+  --body-bg: #F5F5F6;
+  --heading-color: #326EB3;
+  --alt-heading-color: #FFFFFF;
+  --text-color: #263238;
+  --alt-text-color: #FFFFFF;
+  --label-color: #33383F;
+  --input-bg: #F9FAFB;
+
+  --btn-bg-primary: #285689;
+  --btn-border-primary: #285689;
+  --btn-text-primary: #FFFFFF;
+  --btn-bg-secondary: #FCFCFC;
+  --btn-border-secondary: #285689;
+  --btn-text-secondary: #285689;
+  --btn-bg-danger: #FFFFFF;
+  --btn-border-danger: #DA322C;
+  --btn-text-danger: #DA322C;
+
+}
+
+/* Global styles */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--body-bg);
+}
+
+/* Reset typography margins and padding */
+h1,
+h2,
+h3,
+p,
+small {
+  margin: 0;
+  padding: 0;
+}
+
+
+h1 {
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 150%;
+  letter-spacing: -1%;
+}
+
+h2 {
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 150%;
+  letter-spacing: 0%;
+}
+
+h3 {
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -1%;
+}
+
+/* Paragraph and small text styles */
+p:not(.ant-scroll-number-only-unit) {
+  font-size: clamp(0.75rem, 2.5vw, 1rem); // 16px → 16px
+  font-weight: 400;
+  color: var(--text-color);
+}
+
+small {
+  font-size: clamp(0.875rem, 2vw, 1rem); // 14px → 16px
+  font-weight: 300;
+  color: var(--text-color);
+  line-height: 1;
+}
+
+
+/* Alternative heading styles (for use on contrasting backgrounds) */
+.alt-heading {
+  color: var(--alt-heading-color);
+}
+
+/* Alternative text styles (for use on contrasting backgrounds) */
+.alt-text {
+  color: var(--alt-text-color);
+}
+
+body {
+  max-height: 100vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 30px;
+  flex-grow: 1;
+  border-radius: 12px;
+}
+
+.btn {
+  min-height: 40px;
+  border-radius: 5px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 1px;
+  border-style: solid;
+  width: max-content;
+  min-width: 200px;
+  color: var(--alt-text-color);
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  font-weight: 600;
+
+
+  &.btn-primary {
+    background-color: var(--btn-bg-primary);
+    border-color: var(--btn-border-primary);
+    color: var(--btn-text-primary);
+
+    &:hover {
+      background-color: var(--btn-bg-primary);
+      border-color: var(--btn-border-primary);
+    }
+  }
+
+  &.btn-secondary {
+    background-color: var(--btn-bg-secondary);
+    border-color: var(--btn-border-secondary);
+    color: var(--btn-text-secondary);
+
+    &:hover {
+      background-color: var(--btn-bg-secondary);
+      border-color: var(--btn-border-secondary);
+    }
+  }
+
+  &.btn-danger {
+    background-color: var(--btn-bg-danger);
+    border-color: var(--btn-border-danger);
+    color: var(--btn-text-danger);
+
+    &:hover {
+      background-color: var(--btn-bg-danger);
+      border-color: var(--btn-border-danger);
+    }
+  }
+
+  &.btn-table-row {
+    background-color: #326EB333;
+    border-color: #326EB3;
+    color: #326EB3;
+    height: 32px;
+  }
+}
+
+.ant-input-group {
+  .ant-input {
+    // background-color: var(--input-bg);
+    border-radius: 5px !important;
+    // height: 44px
+  }
+}
+
+.ant-form-item-control-input {
+  .ant-form-item-control-input-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.ant-form-item-label {
+  label {
+    color: var(--label-color)
+  }
+}
+
+.ant-form-item {
+  margin: 0;
+}
+
+.ant-btn{
+  height: 40px;
+  border-radius: 8px;
+  padding: 0 30px;
+}
+
+.ant-btn-primary {
+  background-color: var(--btn-bg-primary);
+  border-color: var(--btn-border-primary);
+  color: var(--btn-text-primary);
+
+  &:hover {
+  background-color: var(--btn-bg-primary);
+  border-color: var(--btn-border-primary);
+  color: var(--btn-text-primary);
+  }
+}
+
+.ant-btn-default{
+  background-color: var(--btn-bg-secondary);
+  border-color: var(--btn-border-secondary);
+  color: var(--btn-text-secondary);
+
+  &:hover {
+    background-color: var(--btn-bg-secondary);
+    border-color: var(--btn-border-secondary);
+    color: var(--btn-text-secondary);
+  }
+}
+
+.ant-form legend {
+  font-size: 16px;
+  font-weight: 600;
+  color: #326EB3;
+  border-bottom: none;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .edit-icon{
+    cursor: pointer;
+  }
+}
+
+input.ant-input,
+.ant-picker {
+  padding: 0px 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  background-color: #f9FAFB;
+  border: 1px solid #E5E7EB
+}
+
+.ant-input-affix-wrapper,
+.ant-picker {
+  border-radius: 12px;
+  background-color: #f9FAFB;
+}
+
+div[nz-form-label] {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--label-color);
+  margin-bottom: 10px;
+}
+
+fieldset {
+  margin-bottom: 24px;
+}
+
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  min-height: 50px;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.ant-select-single .ant-select-selector .ant-select-selection-item,
+.ant-select-single .ant-select-selector .ant-select-selection-placeholder {
+  line-height: 50px;
+  height: 50px;
+}
+
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector .ant-select-selection-search-input {
+  height: 50px;
+  line-height: 50px;
+}
+
+.ant-dropdown {
+  margin: 0
+}
+
+.ant-steps-navigation .ant-steps-item {
+  cursor: pointer;
+}
+
+.ant-input-disabled,
+.ant-input[disabled] {
+  color: #000000
+}
+
+
+
+.dropdown-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.notification-dropdown-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+
+  span {
+    cursor: pointer;
+    padding: 8px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+
+    &:hover {
+      background: #00000014;
+      color: #FFFFFF;
+    }
+
+    &.unread {
+      background: #378fe933;
+    }
+
+    &+span {
+      border-top: 1px solid #000000
+    }
+  }
+
+
+
+}
+
+.ant-table-thead {
+  tr {
+    th {
+      background-color: #F9FAFB;
+    }
+  }
+}
+
+
+.ant-table {
+  overflow: auto;
+}
+
+
+  .ant-steps-item-title{
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 500;
+
+  }
+
+  .ant-descriptions{
+    margin-bottom: 30px;
+  }
+
+  .ant-descriptions-bordered .ant-descriptions-item-label{
+    background-color: #E9F1FA;
+  }
+
+
+
+.ant-radio-group-solid {
+  label {
+    margin-right: 5px;
+    border-radius: 5px;
+  }
+
+  .ant-radio-button-wrapper:first-child,
+  .ant-radio-button-wrapper:last-child {
+    border-radius: 5px;
+  }
+
+  .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+    background-color: #285689;
+  }
+
+  .ant-radio-button-wrapper {
+    border: none;
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    align-items: center;
+  }
+
+  .ant-radio-button-wrapper:not(:first-child)::before {
+    background: none;
+  }
+
+  .ant-radio-button-wrapper:hover {
+    color: #285689;
+    border: none;
+  }
+
+  .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled):hover {
+    background-color: #285689;
+    color: #FFFFFF;
+  }
+}
+
+.ant-menu-item .anticon{
+  margin-right: 6px;
+}
+
+.ant-input-number{
+    min-height: 44px;
+    border-radius: 12px;
+    background-color: #f9FAFB;
+    border: 1px solid #E5E7EB;
+    overflow: hidden;
+    width: 100%;
+
+    .ant-input-number-input{
+      height: 44px;
+      padding: 0 12px;
+    }
+}
+  .ant-descriptions-bordered .ant-descriptions-item-content, .ant-descriptions-bordered .ant-descriptions-item-label {
+    padding: 16px 24px;
+    border: 1px solid #d3cfe4c1;
+}
+
+.ant-descriptions-bordered .ant-descriptions-item-content:last-child, .ant-descriptions-bordered .ant-descriptions-item-label:last-child {
+    /* border-right: none; */
+    border: 1px solid #d3cfe4c1;
+}

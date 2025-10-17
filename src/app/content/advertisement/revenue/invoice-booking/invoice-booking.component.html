@@ -1,0 +1,153 @@
+<div class="invoice-booking-container">
+  <div class="header-section">
+    <div class="title-section">
+      <h2>Senarai Maklumat Tempahan</h2>
+      <p>Senarai maklumat tempahan iklan yang telah diluluskan</p>
+    </div>
+    <div class="action-section">
+      <button nz-button nzType="default" (click)="showFilter()" class="filter-btn">
+        <i nz-icon nzType="filter" nzTheme="outline"></i>
+        Tapis
+      </button>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <app-list-table
+      [tableHeaders]="tableHeaders"
+      [tableData]="listData"
+      [tableProperties]="tableProperties"
+      [rowActions]="rowActions"
+      (queryParamsChange)="onTableQueryParamsChange($event)"
+    ></app-list-table>
+  </div>
+
+  <!-- Filter Modal -->
+  <nz-modal
+    [(nzVisible)]="showFilterModal"
+    nzTitle="Tapis Maklumat Tempahan"
+    nzWidth="600px"
+    (nzOnCancel)="showFilterModal = false"
+    (nzOnOk)="applyFilters()"
+  >
+    <form nz-form [formGroup]="filterForm" nzLayout="vertical">
+      <div nz-row [nzGutter]="[16, 16]">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Jenis Media</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="media_type"
+                nzPlaceHolder="Pilih Jenis Media"
+                (ngModelChange)="filters.media_type = $event; onMediaTypeChange()"
+                [(ngModel)]="filters.media_type"
+              >
+                <nz-option
+                  *ngFor="let media of filterOptions.media_types"
+                  [nzValue]="media.name"
+                  [nzLabel]="media.name_malay"
+                ></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>No. Klien / Agensi</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="client_id"
+                nzPlaceHolder="Pilih No. Klien"
+                (ngModelChange)="filters.client_id = $event; onClientIdChange()"
+                [(ngModel)]="filters.client_id"
+              >
+                <nz-option
+                  *ngFor="let client of filterOptions.clients"
+                  [nzValue]="client.id"
+                  [nzLabel]="client.code + ' - ' + client.name"
+                ></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Nama Klien / Agensi</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="client_name"
+                nzPlaceHolder="Pilih Nama Klien"
+                (ngModelChange)="filters.client_name = $event; onClientNameChange()"
+                [(ngModel)]="filters.client_name"
+              >
+                <nz-option
+                  *ngFor="let client of filterOptions.clients"
+                  [nzValue]="client.name"
+                  [nzLabel]="client.name"
+                ></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Status</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="status"
+                nzPlaceHolder="Pilih Status"
+                [(ngModel)]="filters.status"
+              >
+                <nz-option
+                  *ngFor="let status of filterOptions.statuses"
+                  [nzValue]="status.value"
+                  [nzLabel]="status.label"
+                ></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Tarikh Dari</nz-form-label>
+            <nz-form-control>
+              <input
+                nz-input
+                type="date"
+                formControlName="date_from"
+                [(ngModel)]="filters.date_from"
+              />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Tarikh Hingga</nz-form-label>
+            <nz-form-control>
+              <input
+                nz-input
+                type="date"
+                formControlName="date_to"
+                [(ngModel)]="filters.date_to"
+              />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button nz-button nzType="default" (click)="resetFilters()">
+        Reset
+      </button>
+      <button nz-button nzType="primary" (click)="applyFilters()">
+        Guna Tapis
+      </button>
+    </div>
+  </nz-modal>
+</div>

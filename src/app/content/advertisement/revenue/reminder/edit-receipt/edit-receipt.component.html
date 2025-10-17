@@ -1,0 +1,109 @@
+<div class="edit-receipt-container">
+  <h2>{{ isEdit ? 'Edit' : 'View' }} Receipt</h2>
+  
+  <form nz-form [formGroup]="receiptForm" (ngSubmit)="onSubmit()">
+    <nz-form-item>
+      <nz-form-label>No. Invoice</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="invoice_no" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Tarikh Resit</nz-form-label>
+      <nz-form-control>
+        <nz-date-picker formControlName="receipt_date" [nzDisabled]="!isEdit" style="width: 100%"></nz-date-picker>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Jenis Dokumen</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="document_type" [nzDisabled]="!isEdit">
+          <nz-option nzValue="Advertising Payment" nzLabel="Advertising Payment"></nz-option>
+          <nz-option nzValue="Advance Payment" nzLabel="Advance Payment"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Saluran</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="channel" [nzDisabled]="!isEdit">
+          <nz-option nzValue="TV" nzLabel="TV"></nz-option>
+          <nz-option nzValue="Radio" nzLabel="Radio"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Bulan Siaran</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="broadcast_month" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Jumlah Invoice</nz-form-label>
+      <nz-form-control>
+        <input nz-input type="number" formControlName="invoice_total" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Tunggakan</nz-form-label>
+      <nz-form-control>
+        <input nz-input type="number" formControlName="arrears" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Kod Klien</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="client_code" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Nama Klien</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="client_name" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Jenis Bayaran</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="payment_type" [nzDisabled]="!isEdit">
+          <nz-option nzValue="Online Transfer" nzLabel="Online Transfer"></nz-option>
+          <nz-option nzValue="Cash" nzLabel="Cash"></nz-option>
+          <nz-option nzValue="Cheque" nzLabel="Cheque"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Jumlah Bayaran</nz-form-label>
+      <nz-form-control>
+        <input nz-input type="number" formControlName="payment_amount" [readonly]="!isEdit" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Status</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="status" [nzDisabled]="!isEdit">
+          <nz-option nzValue="issued" nzLabel="Issued"></nz-option>
+          <nz-option nzValue="paid" nzLabel="Paid"></nz-option>
+          <nz-option nzValue="cancelled" nzLabel="Cancelled"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="form-actions">
+      <button nz-button nzType="default" (click)="onCancel()">Kembali</button>
+      <button *ngIf="!isEdit" nz-button nzType="primary" (click)="enableEdit()">Edit</button>
+      <button *ngIf="isEdit" nz-button nzType="primary" [nzLoading]="loading" type="submit">Update</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,42 @@
+
+<form [formGroup]="packageForm" nz-form nzLayout="horizontal">
+  <h2>Maklumat Resit</h2>
+  <legend [ngStyle]="{ marginTop: '24px' }">Maklumat Pakej Iklan</legend>
+
+  <nz-descriptions nzBordered [nzColumn]="1">
+    <nz-descriptions-item nzTitle="No. Kontrak">
+      {{ packageData.contractNo ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Klien / Agensi">
+      {{ packageData.clientName ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Kod Klien / Agensi">
+      {{ packageData.clientCode ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ packageData.mediaType ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Dokumen Pakej Iklan">
+      {{ packageData.packageDocument.name ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Surat Tuntutan">
+      {{ packageData.claimLetter.name ?? '-' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bukti Bayaran">
+      {{ packageData.paymentProof.name ?? '-' }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <div *ngIf="receiptStatus === 'reject' || receiptStatus === 'submit_reject'" nz-form-item nz-col nzSpan="24" [ngStyle]="{ marginTop: '24px' }">
+    <div nz-form-label>Ulasan</div>
+    <div nz-form-control>
+      <textarea nz-input formControlName="remark" placeholder="Sila Masukkan Ulasan Anda" style="width: 100%"></textarea>
+    </div>
+  </div>
+
+  <div style=" margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+    <button *ngIf="receiptStatus !== 'reject' && receiptStatus !== 'submit_reject'" nz-button nzType="default" (click)="onSubmit('reject')">Tolak Resit</button>
+    <button *ngIf="receiptStatus === 'reject'" [disabled]="!packageForm.valid" nz-button nzType="primary" (click)="onSubmit('submit_reject')">Hantar</button>
+    <button *ngIf="receiptStatus !== 'reject' && receiptStatus !== 'submit_reject'" nz-button nzType="primary" (click)="onSubmit('approve')">Sahkan Resit</button>
+  </div>
+</form>

@@ -1,0 +1,79 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# ----------------------
+# 🛠️ Compiled Output
+# ----------------------
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+/.angular/cache/
+/.cache/
+/nx-cache/
+
+# ----------------------
+# 📦 Node Modules & Logs
+# ----------------------
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ----------------------
+# 🧠 Environment Files
+# ----------------------
+/src/environments/*.ts
+!/src/environments/environment*.ts
+
+# ----------------------
+# 🧪 Testing & Coverage
+# ----------------------
+/coverage/
+/test-results/
+/karma-*.log
+/jest-*.log
+/cypress/videos/
+/cypress/screenshots/
+/cypress/results/
+
+# ----------------------
+# 💻 IDE & Editor Configs
+# ----------------------
+.idea/
+/.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+.history/
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ----------------------
+# 📁 Miscellaneous
+# ----------------------
+.sass-cache/
+/connect.lock
+/libpeerconnection.log
+testem.log
+/typings
+*.tsbuildinfo
+*.map
+*.log
+*.tmp
+*.bak
+*~
+
+# ----------------------
+# 🖥️ OS-Specific
+# ----------------------
+.DS_Store
+Thumbs.db

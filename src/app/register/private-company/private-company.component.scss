@@ -1,0 +1,109 @@
+$primary-color: #1890ff;
+$success-color: #52c41a;
+$error-color: #ff4d4f;
+$text-color: #262626;
+$text-secondary: #595959;
+$text-disabled: #8c8c8c;
+$border-color: #d9d9d9;
+$background-light: #fafafa;
+$background-hover: #f0f9ff;
+$background-success: #f6ffed;
+$background-error: #fff2f0;
+$heading-color: #285689;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin transition-all {
+  transition: all 0.3s ease;
+}
+:host{
+  width: 100%;
+
+  form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 40px;
+  }
+
+  h3{
+    color: #285689
+  }
+
+  button[type='submit']{
+    width: 400px;
+    margin: 0 auto;
+  }
+
+   .upload-container {
+    width: 100%;
+
+    .custom-upload {
+      width: 100%;
+
+      .upload-area {
+        width: 100%;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        padding: 8px 12px;
+        background-color: #fff;
+        @include transition-all;
+        cursor: pointer;
+        min-height: auto;
+        position: relative;
+
+        &:hover {
+          border-color: $primary-color;
+        }
+
+        &.has-file {
+          border-color: $success-color;
+        }
+
+        .upload-content {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+
+          .upload-text {
+            flex: 1;
+            text-align: left;
+
+            .upload-hint {
+              color: $text-disabled;
+              font-size: 14px;
+              line-height: 1.4;
+              margin: 0;
+            }
+          }
+
+          .upload-button {
+            margin: 0;
+            height: 25px;
+            padding: 0 14px;
+            font-weight: 400;
+            border-radius: 4px;
+            font-size: 12px;
+            flex-shrink: 0;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

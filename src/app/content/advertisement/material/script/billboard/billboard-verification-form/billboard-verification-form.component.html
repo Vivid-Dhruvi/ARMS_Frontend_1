@@ -1,0 +1,543 @@
+<div class="form-container">
+
+<h2  *ngIf="roleId == 'agency'"style="margin-top: 24px; margin-bottom: 12px;">
+        Borang Permohonan Semakan Skrip Billboard
+    </h2>
+    <p *ngIf="roleId == 'agency'"
+        style="margin-top: -10px; margin-bottom: 20px; font-weight: 500; font-size: 16px; color: #333;">
+        Sila isi maklumat borang permohonan dibawah
+    </p>
+
+    <h2 *ngIf="roleId !== 'agency'" style="margin-top: 24px; margin-bottom: 24px;">
+        Semak Maklumat Permohonan
+    </h2>
+
+    <form *ngIf="roleId == 'agency'" [formGroup]="verificationForm" style="margin-top: 24px;">
+        <fieldset>
+            <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Pendaftar</h4>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nama Pendaftar</label>
+                    <input nz-input formControlName="applicantName" placeholder="Masukkan nama pendaftar" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nombor untuk Dihubungi</label>
+                    <input nz-input formControlName="applicantPhone" placeholder="Masukkan nombor untuk dihubungi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Emel</label>
+                    <input nz-input formControlName="applicantEmail" placeholder="Contoh : ahmad@emel.com" />
+                </div>
+            </div>
+
+            <nz-divider></nz-divider>
+
+            <h4 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Maklumat Permohonan Semakan</h4>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nama Klien</label>
+                    <input nz-input formControlName="clientName" placeholder="Contoh : Adabi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Tarikh Permohonan</label>
+                    <input nz-input formControlName="applicationDate" type="date"
+                        placeholder="Sila pilih tarikh permohonan" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Kategori Iklan</label>
+                    <br />
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-radio-group formControlName="adsCategoryDesc">
+                                <label *ngFor="let option of kategoriIklanOptions" nz-radio [nzValue]="option.value">
+                                    {{ option.label }}
+                                </label>
+                            </nz-radio-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Tajuk</label>
+                    <input nz-input formControlName="adsTitle" placeholder="Masukkan tajuk" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Sub-Tajuk</label>
+                    <input nz-input formControlName="adsSubTitle" placeholder="Masukkan sub-tajuk" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Jenis Iklan</label>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select formControlName="adsTypeDesc" nzPlaceHolder="Pilih jenis iklan">
+                                <nz-option *ngFor="let option of jenisIklanOptions" [nzValue]="option.value"
+                                    [nzLabel]="option.label"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Bahasa</label>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select formControlName="languageDesc" nzPlaceHolder="Pilih bahasa">
+                                <nz-option *ngFor="let option of jenisBahasaOptions" [nzValue]="option.value"
+                                    [nzLabel]="option.label"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Durasi</label>
+                    <input nz-input formControlName="duration" placeholder="Masukkan durasi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Tarikh Siaran</label>
+                    <input nz-input formControlName="broadcastDate" type="date"
+                        placeholder="Sila pilih tarikh siaran" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Stesen</label>
+                    <input nz-input formControlName="stationDesc" placeholder="Masukkan stesen" />
+                </div>
+            </div>
+
+            <nz-divider></nz-divider>
+
+            <h4 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Muat Naik Dokumen</h4>
+            <div nz-form-item nz-col nzSpan="24">
+                <div nz-form-label>Skrip / Rangka Cerita</div>
+                <div nz-form-control>
+                    <div style="position: relative; display: inline-block; width: 50%;">
+                        <input type="file" #fileInput (change)="onFileSelected($event, 'form1')" accept=".pdf,.doc,.docx"
+                            style="display: none;" />
+                        <input nz-input [value]="fileNames.form1" placeholder="Sila muat naik fail anda (pdf / doc)"
+                            readonly />
+                        <button nz-button nzType="primary" type="button" (click)="fileInput.click()"
+                            style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                            Pilih Fail
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 18px;">Muat Naik Dokumen Sokongan</h2>
+            <p style="margin-top: 0; margin-bottom: 24px; font-weight: 500; font-size: 16px; color: #333;">
+                Sila muat naik dokumen yang diperlukan dibawah
+            </p>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- FINAS -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>FINAS</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #finasFile (change)="onFileSelected($event, 'form2')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form2 || fileNames.form2"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="finasFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- LPF -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Lembaga Penapisan Filem (LPF)</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #lpfFile (change)="onFileSelected($event, 'form3')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form3 || fileNames.form3"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="lpfFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- KKLIU -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Kementerian Kesihatan Lembaga Ikan Ubat (KKLIU)</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #kkliuFile (change)="onFileSelected($event, 'form4')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form4 || fileNames.form4"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="kkliuFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- JAKIM -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Halal (JAKIM)</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #jakimFile (change)="onFileSelected($event, 'form5')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form5 || fileNames.form5"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="jakimFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- NOT / MAL -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Carian Produk Berdaftar (NOT / MAL)</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #notFile (change)="onFileSelected($event, 'form6')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form6 || fileNames.form6"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="notFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- MQA -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>MQA</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #mqaFile (change)="onFileSelected($event, 'form7')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form7 || fileNames.form7"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="mqaFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- KKMM -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Kawalan dan Kualiti Mutu Makanan</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #kkmmFile (change)="onFileSelected($event, 'form8')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form8 || fileNames.form8"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="kkmmFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- Akta Buruh -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Akta Buruh</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #aktaFile (change)="onFileSelected($event, 'form9')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form9 || fileNames.form9"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="aktaFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- Peraturan Perlindungan Pengguna -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Peraturan Perlindungan Pengguna</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #pppFile (change)="onFileSelected($event, 'form10')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form10 || fileNames.form10"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="pppFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- DBP -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>DBP</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #dbpFile (change)="onFileSelected($event, 'form11')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form11 || fileNames.form11"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="dbpFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <!-- Lembaga Iklan Racun Makhluk Perosak -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Lembaga Iklan Racun Makhluk Perosak</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #iklanFile (change)="onFileSelected($event, 'form12')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form12 || fileNames.form12"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="iklanFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div nz-col [nzSpan]="12">
+                    <!-- Akta-akta lain -->
+                    <div nz-form-item style="margin-bottom: 20px;">
+                        <div nz-form-label>Akta-akta lain yang berkaitan</div>
+                        <div nz-form-control>
+                            <div style="position: relative; display: inline-block; width: 100%;">
+                                <input type="file" #lainFile (change)="onFileSelected($event, 'form13')"
+                                    accept=".pdf,.doc,.docx" style="display: none;" />
+                                <input nz-input [value]="formData?.documents?.form13 || fileNames.form13"
+                                    placeholder="Sila muat naik fail anda (pdf / doc)" readonly />
+                                <button nz-button nzType="primary" type="button" (click)="lainFile.click()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); 
+                         height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                                    Pilih Fail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <!-- Action buttons for form -->
+        <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+            <button nz-button nzType="primary" (click)="onFormSubmit()">Hantar</button>
+        </div>
+    </form>
+
+    <!-- Description View for roleId = 1 or 3 -->
+    <div *ngIf="roleId !== 'agency'">
+        <!-- Section: Maklumat Pendaftar -->
+        <h3 class="section-title">Maklumat Pendaftar</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Nama Pendaftar">
+                {{ formData?.register_name  }}
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Nombor untuk Dihubungi">
+                {{ formData?.register_contact  }}
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Emel">
+                {{ formData?.register_email  }}
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Section: Maklumat Pemegang Syer -->
+        <h3 class="section-title">Maklumat Pemegang Syer</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Nama Klien">{{ formData?.client_name }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tarikh Permohonan">{{ formData?.application_date 
+                }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Kategori Iklan">{{ formData?.ad_category 
+                }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tajuk">{{ formData?.title  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Sub-Tajuk">{{ formData?.subtitle  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Jenis Iklan">{{ formData?.ad_type 
+                }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Bahasa">{{ formData?.language 
+                }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Durasi">{{ formData?.duration  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tarikh Siaran">{{ formData?.release_date 
+                }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Stesen">{{ formData?.station  }}</nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Section: Skrip / Rangka Cerita -->
+        <h3 class="section-title">Skrip / Rangka Cerita</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Skrip / Rangka Cerita">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form1  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form1')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Section: Dokumen Tambahan -->
+        <h3 class="section-title">Dokumen Tambahan</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="FINAS">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form2}}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form2')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Lembaga Penapisan Filem (LPF)">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form3  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form3')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Kementerian Kesihatan Lembaga Ikan Ubat (KKLIU)">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form4 
+                        }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form4')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Halal (JAKIM)">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form5  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form5')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Carian Produk Berdaftar (NOT / MAL)">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form6  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form6')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="MQA">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form7  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form7')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Kawalan dan Kualiti Mutu Makanan">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form8 }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form8')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Akta Buruh">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form9 }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form9')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Peraturan Perlindungan Pengguna">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form10  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form10')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="DBP">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form11  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form11')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Lembaga Iklan Racun Makhluk Perosak">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form12  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form12')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Akta-Akta lain yang berkaitan">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form13  }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form13')"
+                        style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Action buttons for description view -->
+        <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+            <button nz-button nzType="primary" nzDanger (click)="onSubmit(0)">Tidak Diluluskan</button>
+            <button nz-button nzType="primary" (click)="onSubmit(5)">Diluluskan</button>
+        </div>
+    </div>
+</div>

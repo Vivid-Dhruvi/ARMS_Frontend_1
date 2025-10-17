@@ -1,0 +1,20 @@
+<nz-tabset
+  (nzAdd)="addable"
+  (nzAdd)="onAddTab()"
+  (nzClose)="onCloseTab($event.index)"
+
+>
+  <nz-tab *ngFor="let tab of tabData; let i = index" [nzClosable]="tab.closable" [nzTitle]="tab.label">
+    <ng-template #titleTemplate>
+      {{ tab.label }}
+    </ng-template>
+
+    <ng-container *ngIf="getComponent(tab.body) as component; else textTpl">
+      <ng-container *ngComponentOutlet="component"></ng-container>
+    </ng-container>
+
+    <ng-template #textTpl>
+      {{ tab.body }}
+    </ng-template>
+  </nz-tab>
+</nz-tabset>

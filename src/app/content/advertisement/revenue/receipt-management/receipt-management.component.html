@@ -1,0 +1,127 @@
+<div class="receipt-management-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="breadcrumb">
+      <a routerLink="/dashboard" class="back-link">
+        <i nz-icon nzType="left"></i> Kembali
+      </a>
+      <span class="separator">/</span>
+      <span>Hasil Iklan</span>
+      <span class="separator">/</span>
+      <span class="current">Papan Pemuka / Resit & Pembayaran</span>
+    </div>
+    
+    <h1 class="page-title">Resit & Pembayaran</h1>
+  </div>
+
+  <!-- Search and Actions Bar -->
+  <div class="search-actions-bar">
+    <div class="search-section">
+      <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+        <input 
+          type="text" 
+          nz-input 
+          placeholder="Carian" 
+          [(ngModel)]="searchKeyword"
+          (keyup.enter)="onSearch()" />
+      </nz-input-group>
+      <ng-template #suffixIconSearch>
+        <i nz-icon nzType="search" (click)="onSearch()"></i>
+      </ng-template>
+      
+      <button nz-button nzType="default" class="filter-btn" (click)="onSearch()">
+        <i nz-icon nzType="filter"></i> Penapis
+      </button>
+    </div>
+    
+    <button nz-button nzType="primary" class="create-receipt-btn" (click)="onCreateManualReceipt()">
+      <i nz-icon nzType="plus"></i> Cipta Resit Manual
+    </button>
+  </div>
+
+  <!-- Payment Transactions Table -->
+  <nz-card class="transactions-table-card">
+    <nz-spin [nzSpinning]="loadingState">
+      <nz-table 
+        #transactionsTable
+        [nzData]="listData"
+        [nzTotal]="tableProperties.total"
+        [nzPageIndex]="tableProperties.pageIndex"
+        [nzPageSize]="tableProperties.pageSize"
+        [nzLoading]="tableProperties.loading"
+        [nzShowPagination]="true"
+        [nzShowSizeChanger]="true"
+        [nzPageSizeOptions]="[10, 20, 50]"
+        (nzQueryParams)="onTableQueryParamsChange($event)"
+        class="transactions-table">
+        
+        <thead>
+          <tr>
+            <th nzWidth="60px">No.</th>
+            <th nzWidth="120px">No. Resit</th>
+            <th nzWidth="120px">Tarikh Resit</th>
+            <th nzWidth="120px">Kod Klien / Agensi</th>
+            <th nzWidth="200px">Nama Klien / Agensi</th>
+            <th nzWidth="120px">Jumlah Dokumen</th>
+            <th nzWidth="120px">Jumlah Bayaran</th>
+            <th nzWidth="150px">No. Rujukan</th>
+            <th nzWidth="120px">Tarikh Rujukan</th>
+            <th nzWidth="120px">Status</th>
+            <th nzWidth="120px">Tindakan</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          <tr *ngFor="let item of listData; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <span *ngIf="item.receiptNumber !== '-'" class="receipt-number">
+                {{ item.receiptNumber }}
+              </span>
+              <span *ngIf="item.receiptNumber === '-'" class="no-receipt">-</span>
+            </td>
+            <td>
+              <span *ngIf="item.receiptDate !== '-'" class="receipt-date">
+                {{ item.receiptDate }}
+              </span>
+              <span *ngIf="item.receiptDate === '-'" class="no-date">-</span>
+            </td>
+            <td>{{ item.clientCode }}</td>
+            <td class="client-name">{{ item.clientName }}</td>
+            <td class="amount">{{ formatCurrency(item.documentAmount) }}</td>
+            <td class="amount">{{ formatCurrency(item.paymentAmount) }}</td>
+            <td class="reference-number">{{ item.referenceNumber }}</td>
+            <td>{{ item.referenceDate }}</td>
+            <td>
+              <nz-tag [nzColor]="getStatusColor(item.status)">
+                {{ item.status }}
+              </nz-tag>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button 
+                  *ngIf="canCreateReceipt(item)"
+                  nz-button 
+                  nzType="primary" 
+                  nzSize="small"
+                  (click)="onCreateReceipt(item)"
+                  class="create-receipt-btn">
+                  Cipta Resit
+                </button>
+                <button 
+                  *ngIf="!canCreateReceipt(item)"
+                  nz-button 
+                  nzType="default" 
+                  nzSize="small"
+                  (click)="onViewReceipt(item)"
+                  class="view-receipt-btn">
+                  Lihat Resit
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </nz-card>
+</div>

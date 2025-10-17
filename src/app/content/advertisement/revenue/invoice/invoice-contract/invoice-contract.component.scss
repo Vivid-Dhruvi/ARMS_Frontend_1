@@ -1,0 +1,55 @@
+.card-buttons {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.card-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ensure proper spacing and styling for descriptions */
+nz-descriptions {
+  margin-bottom: 24px;
+}
+
+/* Table styling */
+app-list-table {
+  margin-top: 16px;
+}
+
+/* Button styling */
+button[nz-button] {
+  min-width: 100px;
+}
+
+button[nz-button][nzType="primary"] {
+  background-color: #326EB3;
+  border-color: #326EB3;
+}
+
+button[nz-button][nzType="primary"]:hover {
+  background-color: #2c5aa0;
+  border-color: #2c5aa0;
+}
+
+/* Loading state */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .card-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .card-buttons button {
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,186 @@
+<div class="request-proforma-container">
+  <nz-card nzTitle="Mohon Proforma Invois" [nzBordered]="false">
+    
+    <!-- Package Selection Section -->
+    <div *ngIf="!selectedPackage" style="margin-bottom: 24px;">
+      <h4 style="margin-bottom: 16px; color: #326EB3;">Pilih Pakej untuk Proforma Invois</h4>
+      <p style="margin-bottom: 16px; color: #666;">Sila pilih pakej yang ingin anda mohon proforma invois:</p>
+      
+      <app-list-table 
+        [tableHeaders]="packageTableHeaders" 
+        [tableData]="packageListData" 
+        [tableProperties]="packageTableProperties" 
+        [loadingState]="loadingState"
+        [rowActions]="packageRowActions"
+        (queryParamsChange)="onTableQueryParamsChange($event)">
+      </app-list-table>
+    </div>
+
+    <!-- Request Form Section -->
+    <div *ngIf="selectedPackage">
+      <div style="margin-bottom: 16px;">
+        <button nz-button nzType="default" (click)="goBackToPackageSelection()" style="margin-bottom: 16px;">
+          <span nz-icon nzType="left"></span>
+          Kembali ke Senarai Pakej
+        </button>
+        <h4 style="color: #326EB3;">Mohon Proforma Invois untuk: {{ selectedPackage.packageName }}</h4>
+      </div>
+      
+      <form nz-form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+      <nz-row [nzGutter]="[16, 16]">
+        <!-- Media Type -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Jenis Media</nz-form-label>
+            <nz-form-control nzErrorTip="Please select media type">
+              <nz-select 
+                formControlName="mediaType" 
+                placeholder="Sila pilih jenis media"
+                (ngModelChange)="onMediaTypeChange($event)">
+                <nz-option 
+                  *ngFor="let option of mediaTypeOptions" 
+                  [nzValue]="option.value" 
+                  [nzLabel]="option.label">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Channel -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Saluran</nz-form-label>
+            <nz-form-control nzErrorTip="Please select channel">
+              <nz-select 
+                formControlName="channel" 
+                placeholder="Sila pilih saluran">
+                <nz-option 
+                  *ngFor="let option of channelOptions" 
+                  [nzValue]="option.value" 
+                  [nzLabel]="option.label">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Client -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Klien / Agensi</nz-form-label>
+            <nz-form-control nzErrorTip="Please select client">
+              <nz-select 
+                formControlName="clientId" 
+                placeholder="Sila pilih klien / agensi"
+                (ngModelChange)="onClientChange($event)">
+                <nz-option 
+                  *ngFor="let option of clientOptions" 
+                  [nzValue]="option.value" 
+                  [nzLabel]="option.label">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Client Name (Auto-filled) -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label>Nama Klien</nz-form-label>
+            <nz-form-control>
+              <input 
+                nz-input 
+                formControlName="clientName" 
+                placeholder="Nama klien akan diisi secara automatik"
+                readonly />
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Broadcast Month -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Bulan Siaran</nz-form-label>
+            <nz-form-control nzErrorTip="Please select broadcast month">
+              <nz-date-picker 
+                formControlName="broadcastMonth" 
+                nzFormat="MM/yyyy" 
+                nzMode="month"
+                placeholder="Sila pilih bulan siaran"
+                style="width: 100%">
+              </nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Estimated Amount -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Anggaran Jumlah (RM)</nz-form-label>
+            <nz-form-control nzErrorTip="Please enter estimated amount">
+              <input 
+                nz-input 
+                formControlName="estimatedAmount" 
+                type="number" 
+                placeholder="Masukkan anggaran jumlah"
+                min="0" />
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Request Date -->
+        <nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="true">Tarikh Permohonan</nz-form-label>
+            <nz-form-control nzErrorTip="Please select request date">
+              <nz-date-picker 
+                formControlName="requestDate" 
+                nzFormat="dd/MM/yyyy"
+                placeholder="Sila pilih tarikh permohonan"
+                style="width: 100%">
+              </nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+
+        <!-- Description -->
+        <nz-col nzSpan="24">
+          <nz-form-item>
+            <nz-form-label>Penerangan</nz-form-label>
+            <nz-form-control>
+              <textarea 
+                nz-input 
+                formControlName="description" 
+                placeholder="Masukkan penerangan tambahan (pilihan)"
+                [nzAutosize]="{ minRows: 3, maxRows: 6 }">
+              </textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-col>
+      </nz-row>
+
+      <!-- Action Buttons -->
+      <nz-row [nzGutter]="16" style="margin-top: 24px;">
+        <nz-col nzSpan="24" style="text-align: right;">
+          <button 
+            nz-button 
+            nzType="default" 
+            (click)="onCancel()"
+            style="margin-right: 8px;">
+            Batal
+          </button>
+          <button 
+            nz-button 
+            nzType="primary" 
+            [nzLoading]="loading"
+            [disabled]="requestForm.invalid"
+            type="submit">
+            Hantar Permohonan
+          </button>
+        </nz-col>
+      </nz-row>
+      </form>
+    </div>
+  </nz-card>
+</div>

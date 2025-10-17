@@ -1,0 +1,93 @@
+<ng-container *ngIf="!packageId">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h2>Senarai Pembayaran Balik </h2>
+  </div>
+
+  <nz-radio-group *ngIf="listGroup" [(ngModel)]="selectedGroup" (ngModelChange)="onGroupChange($event)" nzSize="large" nzButtonStyle="solid">
+    <label nz-radio-button *ngFor="let status of listGroup" [nzValue]="status.value">{{ status.label }}</label>
+  </nz-radio-group>
+  
+<!-- Trigger button with popover -->
+<button 
+  nz-button 
+  nz-popover 
+  [nzPopoverContent]="filterContent" 
+  nzPopoverPlacement="bottomLeft" 
+  nzPopoverTrigger="click"
+  [nzPopoverOverlayStyle]="{ 'padding': '0' }"
+   [(nzPopoverVisible)]="isFilterVisible" nzType="primary">
+  <span nz-icon nzType="filter"></span> Penapis
+</button>
+
+<!-- Popover content template -->
+<ng-template #filterContent>
+    <div style="padding: 16px; width: 440px;">
+      
+      <!-- Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-weight:600;">Penapis</span>
+        <span class="cursor-pointer" (click)="closeFilterDropdown()">
+          <i nz-icon nzType="close"></i>
+        </span>
+      </div>
+
+      <!-- Filter Form -->
+      <form [formGroup]="filterForm">
+        <div style="display:flex; gap:12px; margin-bottom:12px;">
+          <!-- Jenis Media -->
+          <div style="flex:1;">
+            <label>Jenis Media</label>
+            <nz-select formControlName="mediaType" nzPlaceHolder="Sila pilih jenis media" style="width: 100%;">
+              <nz-option nzValue="TV" nzLabel="TV"></nz-option>
+              <nz-option nzValue="Radio" nzLabel="Radio"></nz-option>
+              <nz-option nzValue="Billboard" nzLabel="Billboard"></nz-option>
+              <nz-option nzValue="Media Digital" nzLabel="Media Digital"></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- No. Klien -->
+          <div style="flex:1;">
+            <label>No. Klien / Agensi</label>
+            <nz-select formControlName="clientNo" nzPlaceHolder="Sila pilih no. klien / agensi" style="width: 100%;">
+              <nz-option *ngFor="let client of clientsList" [nzValue]="client.value" [nzLabel]="client.label"></nz-option>
+            </nz-select>
+          </div>
+        </div>
+
+        <!-- Nama Klien -->
+        <div style="margin-bottom: 12px;">
+          <label>Nama Klien / Agensi</label>
+          <nz-select formControlName="clientName" nzPlaceHolder="Sila pilih nama klien / agensi" style="width: 100%;">
+            <nz-option *ngFor="let client of clientsList" [nzValue]="client.value" [nzLabel]="client.label"></nz-option>
+          </nz-select>
+        </div>
+
+        <!-- Actions -->
+        <div style="text-align: right; margin-top: 16px;">
+          <button nz-button type="button" (click)="resetFilters()" style="margin-right: 8px;">Reset</button>
+          <button nz-button nzType="primary" type="button" (click)="applyFilters()">Terapkan</button>
+        </div>
+      </form>
+    </div>
+</ng-template>
+
+
+
+  <div [ngStyle]="{'margin-top': '-40px'}">
+    <app-list-table
+        [tableHeaders]="tableHeaders"
+        [tableData]="listData"
+        [filterData]="filterData"
+        [tableProperties]="tableProperties"
+        [loadingState]="loadingState"
+        [defaultSort]="defaultSort"
+        [rowActions]="rowActions"
+        (queryParamsChange)="onTableQueryParamsChange($event)"
+        (searchChange)="onTableSearchChange($event)"
+          [columnClickCallbacks]="{
+    statusDesc: onStatusClick.bind(this)
+  }">
+    </app-list-table>
+  </div>
+</ng-container>

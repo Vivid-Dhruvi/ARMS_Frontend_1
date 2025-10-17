@@ -1,0 +1,16 @@
+.success-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;   // takes almost full screen
+  background: #f6f8fa; // light grey like in your first screenshot
+}
+
+.success-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  max-width: 600px;
+  text-align: center;
+}

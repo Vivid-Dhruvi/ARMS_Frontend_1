@@ -1,0 +1,32 @@
+<div class="result-modal">
+  <div class="modal-content">
+    <div class="modal-body">
+      <div class="text-content">
+        <h2 class="modal-title">{{ resultData.mainMessage }}</h2>
+        <p class="modal-description">{{ resultData.subMessage }}</p>
+      </div>
+      <div class="modal-icon">
+        <div class="document-icon">
+          <div class="document-body">
+            <div class="document-lines">
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+            <div class="checkmark">
+              <span nz-icon nzType="check"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button nz-button nzType="primary" (click)="onPrimaryAction()" class="dashboard-btn">
+        {{ resultData.buttonText }}
+      </button>
+      <button *ngIf="resultData.secondaryButtonText" nz-button nzType="default" (click)="onSecondaryAction()" class="secondary-btn">
+        {{ resultData.secondaryButtonText }}
+      </button>
+    </div>
+  </div>
+</div>

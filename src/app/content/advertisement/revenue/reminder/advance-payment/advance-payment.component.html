@@ -1,0 +1,97 @@
+<div class="advance-payment-container">
+  <h2>Bayaran Pendiahuluan</h2>
+  
+  <form nz-form [formGroup]="advancePaymentForm" (ngSubmit)="onSubmit()">
+    <nz-form-item>
+      <nz-form-label nzRequired>No. Invoice</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan no. invoice">
+        <input nz-input formControlName="invoice_no" placeholder="Masukkan no. invoice" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Tarikh Resit</nz-form-label>
+      <nz-form-control nzErrorTip="Sila pilih tarikh">
+        <nz-date-picker formControlName="receipt_date" style="width: 100%"></nz-date-picker>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Jenis Dokumen</nz-form-label>
+      <nz-form-control nzErrorTip="Sila pilih jenis dokumen">
+        <nz-select formControlName="document_type" nzPlaceHolder="Pilih jenis dokumen">
+          <nz-option nzValue="Advertising Payment" nzLabel="Advertising Payment"></nz-option>
+          <nz-option nzValue="Advance Payment" nzLabel="Advance Payment"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Saluran</nz-form-label>
+      <nz-form-control nzErrorTip="Sila pilih saluran">
+        <nz-select formControlName="channel" nzPlaceHolder="Pilih saluran">
+          <nz-option nzValue="TV" nzLabel="TV"></nz-option>
+          <nz-option nzValue="Radio" nzLabel="Radio"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Bulan Siaran</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan bulan siaran">
+        <input nz-input formControlName="broadcast_month" placeholder="Contoh: October 2025" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Jumlah Invoice</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan jumlah">
+        <input nz-input type="number" formControlName="invoice_total" placeholder="0.00" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Tunggakan</nz-form-label>
+      <nz-form-control>
+        <input nz-input type="number" formControlName="arrears" placeholder="0.00" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Kod Klien</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan kod klien">
+        <input nz-input formControlName="client_code" placeholder="Masukkan kod klien" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Nama Klien</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan nama klien">
+        <input nz-input formControlName="client_name" placeholder="Masukkan nama klien" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Jenis Bayaran</nz-form-label>
+      <nz-form-control nzErrorTip="Sila pilih jenis bayaran">
+        <nz-select formControlName="payment_type" nzPlaceHolder="Pilih jenis bayaran">
+          <nz-option nzValue="Online Transfer" nzLabel="Online Transfer"></nz-option>
+          <nz-option nzValue="Cash" nzLabel="Cash"></nz-option>
+          <nz-option nzValue="Cheque" nzLabel="Cheque"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Jumlah Bayaran</nz-form-label>
+      <nz-form-control nzErrorTip="Sila masukkan jumlah bayaran">
+        <input nz-input type="number" formControlName="payment_amount" placeholder="0.00" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="form-actions">
+      <button nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button nz-button nzType="primary" [nzLoading]="loading" type="submit">Simpan</button>
+    </div>
+  </form>
+</div>

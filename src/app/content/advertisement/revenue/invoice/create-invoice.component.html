@@ -1,0 +1,131 @@
+<div class="create-invoice-container">
+  <div class="header-section">
+    <button nz-button nzType="default" (click)="onCancel()" class="back-button">
+      <span nz-icon nzType="arrow-left"></span>
+      Kembali
+    </button>
+    <h2 class="page-title">Jana Invois</h2>
+  </div>
+
+  <nz-card nzTitle="Maklumat Invois" class="invoice-card">
+    <form nz-form [formGroup]="invoiceForm" (ngSubmit)="onSubmit()">
+      <div nz-row [nzGutter]="[16, 16]">
+        <!-- Proforma Selection -->
+        <div nz-col nzSpan="24">
+          <nz-form-item>
+            <nz-form-label nzRequired>Proforma Invois</nz-form-label>
+            <nz-form-control nzErrorTip="Sila pilih proforma invoís">
+              <nz-select 
+                formControlName="proformaId" 
+                nzPlaceHolder="Sila pilih proforma invoís"
+                (ngModelChange)="onProformaSelect($event)"
+                [nzLoading]="loading"
+                nzShowSearch
+                nzAllowClear>
+                <nz-option 
+                  *ngFor="let proforma of approvedProformas" 
+                  [nzValue]="proforma.id" 
+                  [nzLabel]="proforma.proforma_no + ' - ' + proforma.client?.name">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <!-- Proforma Details Display -->
+        <div nz-col nzSpan="24" *ngIf="selectedProforma">
+          <nz-card nzTitle="Maklumat Proforma" nzSize="small" class="proforma-details">
+            <nz-descriptions nzBordered [nzColumn]="2">
+              <nz-descriptions-item nzTitle="No. Proforma">
+                {{ selectedProforma.proforma_no }}
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Klien">
+                {{ selectedProforma.client?.name }}
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Jumlah Asas">
+                {{ formatCurrency(selectedProforma.total_amount) }}
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Komisen">
+                {{ formatCurrency(selectedProforma.commission_amount || 0) }}
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="SST">
+                {{ formatCurrency(selectedProforma.sst_amount || 0) }}
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Jumlah Akhir">
+                {{ formatCurrency(selectedProforma.final_amount || selectedProforma.total_amount) }}
+              </nz-descriptions-item>
+            </nz-descriptions>
+          </nz-card>
+        </div>
+
+        <!-- Invoice Details -->
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>Bulan Siaran</nz-form-label>
+            <nz-form-control nzErrorTip="Sila pilih bulan siaran">
+              <nz-select 
+                formControlName="bulan_siaran" 
+                nzPlaceHolder="Sila pilih bulan siaran">
+                <nz-option value="Januari 2025">Januari 2025</nz-option>
+                <nz-option value="Februari 2025">Februari 2025</nz-option>
+                <nz-option value="Mac 2025">Mac 2025</nz-option>
+                <nz-option value="April 2025">April 2025</nz-option>
+                <nz-option value="Mei 2025">Mei 2025</nz-option>
+                <nz-option value="Jun 2025">Jun 2025</nz-option>
+                <nz-option value="Julai 2025">Julai 2025</nz-option>
+                <nz-option value="Ogos 2025">Ogos 2025</nz-option>
+                <nz-option value="September 2025">September 2025</nz-option>
+                <nz-option value="Oktober 2025">Oktober 2025</nz-option>
+                <nz-option value="November 2025">November 2025</nz-option>
+                <nz-option value="Disember 2025">Disember 2025</nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>Tarikh Invois</nz-form-label>
+            <nz-form-control nzErrorTip="Sila pilih tarikh invoís">
+              <nz-date-picker 
+                formControlName="invoice_date" 
+                nzPlaceHolder="Sila pilih tarikh invoís"
+                [nzFormat]="'DD/MM/YYYY'"
+                style="width: 100%">
+              </nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="24">
+          <nz-form-item>
+            <nz-form-label nzRequired>Tarikh Matang</nz-form-label>
+            <nz-form-control nzErrorTip="Sila pilih tarikh matang">
+              <nz-date-picker 
+                formControlName="due_date" 
+                nzPlaceHolder="Sila pilih tarikh matang"
+                [nzFormat]="'DD/MM/YYYY'"
+                style="width: 100%">
+              </nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button nz-button nzType="default" (click)="onCancel()" [disabled]="loading">
+          Batal
+        </button>
+        <button 
+          nz-button 
+          nzType="primary" 
+          type="submit" 
+          [nzLoading]="loading"
+          [disabled]="!invoiceForm.valid">
+          Jana Invois
+        </button>
+      </div>
+    </form>
+  </nz-card>
+</div>

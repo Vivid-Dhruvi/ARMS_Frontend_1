@@ -1,0 +1,182 @@
+<div class="form-container">
+    <!-- Dynamic Title based on roleId -->
+    <h2 *ngIf="roleId == 'agency'" style="margin-top: 24px; margin-bottom: 12px;">
+        Borang Permohonan Semakan Skrip TV
+    </h2>
+    <p *ngIf="roleId == 'agency'" style="margin-top: -10px; margin-bottom: 24px; font-weight: 500; font-size: 16px; color: #333;">
+        Sila isi maklumat borang permohonan dibawah
+    </p>
+
+    <h2 *ngIf="roleId !== 'agency'" style="margin-top: 24px; margin-bottom: 24px;">
+        Semak Maklumat Permohonan
+    </h2>
+
+    <!-- Form View for roleId = 2 -->
+    <form *ngIf="roleId == 'agency'" [formGroup]="verificationForm" style="margin-top: 24px;">
+        <fieldset>
+
+            <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Pendaftar</h4>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nama Pendaftar</label>
+                    <input nz-input formControlName="applicantName" placeholder="Masukkan nama pendaftar" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nombor untuk Dihubungi</label>
+                    <input nz-input formControlName="applicantPhone" placeholder="Masukkan nombor untuk dihubungi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Emel</label>
+                    <input nz-input formControlName="applicantEmail" placeholder="Contoh : ahmad@emel.com" />
+                </div>
+            </div>
+
+            <nz-divider></nz-divider>
+
+            <h4 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Maklumat Permohonan Semakan</h4>
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Nama Klien</label>
+                    <input nz-input formControlName="clientName" placeholder="Contoh : Adabi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 10px;">
+                    <label>Tarikh Permohonan</label>
+                    <input nz-input formControlName="applicationDate" type="date" placeholder="Sila pilih tarikh permohonan" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Kategori Iklan</label>
+                    <br />
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-radio-group formControlName="adsCategoryDesc">
+                                <label *ngFor="let option of kategoriIklanOptions" nz-radio [nzValue]="option.value">
+                                    {{ option.label }}
+                                </label>
+                            </nz-radio-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Tajuk</label>
+                    <input nz-input formControlName="adsTitle" placeholder="Masukkan tajuk" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Sub-Tajuk</label>
+                    <input nz-input formControlName="adsSubTitle" placeholder="Masukkan sub-tajuk" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Jenis Iklan</label>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select formControlName="adsTypeDesc" nzPlaceHolder="Pilih jenis iklan">
+                                <nz-option *ngFor="let option of jenisIklanOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Bahasa</label>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select formControlName="languageDesc" nzPlaceHolder="Pilih bahasa">
+                                <nz-option *ngFor="let option of jenisBahasaOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Durasi</label>
+                    <input nz-input formControlName="duration" placeholder="Masukkan durasi" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Tarikh Siaran</label>
+                    <input nz-input formControlName="broadcastDate" type="date" placeholder="Sila pilih tarikh siaran" />
+                </div>
+                <div nz-col [nzSpan]="12" style="margin-top: 34px;">
+                    <label>Stesen</label>
+                    <input nz-input formControlName="stationDesc" placeholder="Masukkan stesen" />
+                </div>
+            </div>
+
+            <nz-divider></nz-divider>
+
+            <h4 style="margin-top: 24px; font-size: 16px; color: #326EB3;">Muat Naik Dokumen</h4>
+            <div nz-form-item nz-col nzSpan="24">
+                <div nz-form-label>Skrip / Rangka Cerita</div>
+                <div nz-form-control>
+                    <div style="position: relative; display: inline-block; width: 50%;">
+
+                        <input type="file" #fileInput (change)="onFileSelected($event)" accept=".pdf,.doc,.docx"
+                            style="display: none;" />
+
+                        <input nz-input [value]="selectedFileName" placeholder="Sila muat naik fail anda (pdf / doc)"
+                            readonly />
+
+                        <button nz-button nzType="primary" type="button" (click)="fileInput.click()"
+                            style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); height: 30px; line-height: 16px; font-size: 12px; padding: 0 8px;">
+                            Pilih Fail
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Action buttons for form -->
+        <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+            <!-- <button nz-button nzType="primary" nzDanger (click)="showSebabModal = true">Tolak</button>
+            <button nz-button nzType="primary" (click)="onSubmit(5)">Lulus</button> -->
+            <button nz-button nzType="default" (click)="previous.emit()">Kembali</button>
+            <button nz-button nzType="primary" (click)="onNextClick()">Seterusnya</button>
+        </div>
+    </form>
+
+    <!-- Description View for roleId = 1 or 3 -->
+    <div *ngIf="roleId !== 'agency'">
+        <!-- Section: Maklumat Pendaftar -->
+        <h3 class="section-title">Maklumat Pendaftar</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Nama Pendaftar">
+                {{ formData?.register_name  }}
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Nombor untuk Dihubungi">
+                {{ formData?.register_contact  }}
+            </nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Emel">
+                {{ formData?.register_email }}
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Section: Maklumat Pemegang Syer -->
+        <h3 class="section-title">Maklumat Pemegang Syer</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Nama Klien">{{ formData?.client?.name  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tarikh Permohonan">{{ formData?.client?.application_date }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Kategori Iklan">{{ formData?.ad_category }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tajuk">{{ formData?.title }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Sub-Tajuk">{{ formData?.subtitle}}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Jenis Iklan">{{ formData?.ad_type  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Bahasa">{{ formData?.language  }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Durasi">{{ formData?.duration }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Tarikh Siaran">{{ formData?.release_date }}</nz-descriptions-item>
+            <nz-descriptions-item nzTitle="Stesen">{{ formData?.station }}</nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Section: Muat Naik Dokumen -->
+        <h3 class="section-title">Muat Naik Dokumen</h3>
+        <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+            <nz-descriptions-item nzTitle="Skrip / Rangka Cerita">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>{{ formData?.documents?.form6 || "skrip/rangkacerita.pdf" }}</span>
+                    <button nz-button nzType="primary" (click)="handleAttachment('preview', 'form6')" style="background-color: #326EB3; color: white; border: none; padding: 0 15px; height: 32px; border-radius: 4px;">
+                        Lihat
+                    </button>
+                </div>
+            </nz-descriptions-item>
+        </nz-descriptions>
+
+        <!-- Action buttons for description view -->
+        <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: flex-end;">
+            <button nz-button nzType="primary" (click)="next.emit()">Seterusnya</button>
+        </div>
+    </div>
+</div>

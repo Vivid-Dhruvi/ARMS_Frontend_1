@@ -1,0 +1,384 @@
+<ng-container *ngIf="!userId && !showForm && !showDetailView">
+  <h2>Maklumat Invois</h2>
+  <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)" showInvoiceDetails>
+  </app-list-table>
+</ng-container>
+
+<!-- Filter Modal -->
+<div class="filter-overlay" *ngIf="showFilterModal">
+  <div class="filter-card shadow rounded p-3">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">
+        <i class="bi bi-funnel"></i> Penapis
+        <button class="closebtn" (click)="showFilterModal = false">✕</button>
+      </h3>
+      <hr />
+      <div class="d-flex align-items-center">
+        <button class="resetbtn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+    <!-- Filter Options -->
+    <div class="fillter">
+      <!-- Bulan Siaran (Top Left) -->
+      <div class="col-md-6">
+        <label class="form-label">Bulan Siaran</label>
+        <select class="form-select" [(ngModel)]="filters.bulan">
+          <option value="">Sila pilih bulan siaran</option>
+          <option *ngFor="let bulan of bulanOptions" [value]="bulan">
+            {{ bulan }}
+          </option>
+        </select>
+      </div>
+      <!-- No. Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">No. Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.noKlien">
+          <option value="">Sila pilih no. klien / agensi</option>
+          <option *ngFor="let no of noKlienOptions" [value]="no">
+            {{ no }}
+          </option>
+        </select>
+      </div>
+      <!-- Nama Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">Nama Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.namaKlien">
+          <option value="">Sila pilih nama klien / agensi</option>
+          <option *ngFor="let nama of namaKlienOptions" [value]="nama">
+            {{ nama }}
+          </option>
+        </select>
+      </div>
+      <!-- Saluran -->
+      <div class="col-md-6">
+        <label class="form-label">Saluran</label>
+        <select class="form-select" [(ngModel)]="filters.saluran">
+          <option value="">Sila pilih saluran</option>
+          <option *ngFor="let s of saluranOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-container *ngIf="userId && !showDetailView">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetUserId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326eb3">
+    Maklumat Invois
+  </h4>
+  <!-- Show detailed section for approver -->
+  <nz-descriptions *ngIf="roleId === 'approver'" nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+   <nz-descriptions-item nzTitle="No. Nota Debit">
+      {{ formData.noNotaDebit || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Agensi">
+      {{ formData.noAgensi || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData.namaAgensi || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Nama Saluran">
+      {{ formData.namaSaluran || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Bulan Siaran">
+      {{ formData.bulanSiaran || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Klien">
+      {{ formData.noKlien || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Kontrak">
+      {{ formData.noKontrak || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Barangan">
+      {{ formData.barangan || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Jumlah">
+      {{ formData.jumlah || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Komisen (+) (15%)">
+      {{ formData.komisen || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="SST (+) (8%)">
+      {{ formData.sst || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Jumlah Keseluruhan">
+      {{ formData.jumlahKeseluruhan || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Catatan">
+      {{ formData.catatan || "-" }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <!-- Show basic section for other roles -->
+  <nz-descriptions *ngIf="roleId !== 'approver'" nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+    <nz-descriptions-item nzTitle="No.Klien/Agensi">
+      {{ formData.agencycode || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      {{ formData.agencyName || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="No.Invois">
+      {{ formData.noinvois || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tarikh Invois">
+      {{ formData.TarikhInvois || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Media">
+      {{ formData.jennismedia || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Saluran">
+      {{ formData.saluran || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bulan Siaran">
+      {{ formData.bulansiaran || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jumlah">
+      {{ formData.jumlah || "-" }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <app-list-table [tableHeaders]="tableHeaders1" [tableData]="listData1" [tableProperties]="tableProperties1"
+    [loadingState]="loadingState" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (linkRowClick)="onTableLinkRowClick($event)">
+    <!-- Custom Cell Template for Tempoh Proforma -->
+    <ng-template let-item tableCell="Tempohproforma">
+      <select class="form-control" [(ngModel)]="item.selectedTempoh">
+        <option value="" disabled selected>Sila pilih tempoh</option>
+        <option *ngFor="let bulan of item.Tempohproforma" [value]="bulan">
+          {{ bulan }}
+        </option>
+      </select>
+    </ng-template>
+  </app-list-table>
+  <div class="card-buttons" style="margin-left: 89%">
+    <button nz-button nzType="primary" (click)="goToBorangNotaKredit()">
+      Seterusnya
+    </button>
+  </div>
+</ng-container>
+
+<!-- Approver's Read-Only Detailed View -->
+<ng-container *ngIf="showDetailView && !successScreen">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="returnToTable()">
+      <span nz-icon nzType="left"></span> Kembali
+    </button>
+  </div>
+
+  <div class="card shadow rounded p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">{{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}</h3>
+    </div>
+
+    <h4 class="mb-3">Maklumat {{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}</h4>
+
+    <nz-descriptions nzBordered [nzColumn]="2">
+      <nz-descriptions-item nzTitle="No. {{ currentNoteType === 'debit' ? 'Nota Debit' : 'Nota Kredit' }}">
+        {{ formData.code }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Agensi">
+        {{ formData.agencycode }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Agensi">
+        {{ formData.agencyName }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Saluran">
+        {{ formData.saluran }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Bulan Siaran">
+        {{ formData.bulansiaran }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Klien">
+        {{ formData.noKlien }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Kontrak">
+        {{ formData.noKontrak }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Barangan">
+        {{ formData.barangan }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah">
+        RM {{ FormData.jumlah.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Komisen (-) (15%)">
+        RM {{ FormData.komisenAmount.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="SST (+) (8%)">
+        RM {{ FormData.sstAmount.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Keseluruhan">
+        RM {{ FormData.totalAmount.toLocaleString() || '0.00' }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+
+    <div class="mt-4">
+      <label class="form-label fw-bold">Catatan</label>
+      <div class="form-control-plaintext bg-light p-3 rounded">
+        {{ formData.catatan }}
+      </div>
+    </div>
+
+    <!-- Action Buttons for Approver -->
+    <div class="d-flex justify-content-end gap-3 mt-4">
+      <button nz-button nzType="default" (click)="queryNote()">
+        Kuiri
+      </button>
+      <button nz-button nzType="primary" (click)="approveNote()">
+        Lulus
+      </button>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="showForm && !successScreen">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="return()">
+      <span nz-icon nzType="left"></span> Kembali
+    </button>
+  </div>
+
+  <h4 class="section-title">Maklumat Invois</h4>
+
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1" class="nota-debit-descriptions">
+    <nz-descriptions-item nzTitle="No. Nota Debit">
+      {{ formData.code || "-" }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Agensi">
+      <input type="text" nz-input [(ngModel)]="formData.agencycode" placeholder="Masukkan no. agensi" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Nama Agensi">
+      <input type="text" nz-input [(ngModel)]="formData.agencyName" placeholder="Masukkan nama agensi" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Jenis Media">
+      <div class="checkbox-row">
+        <label><input type="checkbox" name="tv" [(ngModel)]="formData.mediaTv" (change)="updateMediaType()" /> TV</label>
+        <label><input type="checkbox" name="radio" [(ngModel)]="formData.mediaRadio" (change)="updateMediaType()" /> Radio</label>
+        <label><input type="checkbox" name="billboard" [(ngModel)]="formData.mediaBillboard" (change)="updateMediaType()" /> Billboard</label>
+        <label><input type="checkbox" name="digital" [(ngModel)]="formData.mediaDigital" (change)="updateMediaType()" /> Media Digital</label>
+      </div>
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Saluran">
+      <select name="salran" class="form-select" [(ngModel)]="formData.saluran">
+        <option value="">Sila pilih saluran</option>
+        <option *ngFor="let s of saluranOptions" [value]="s">{{ s }}</option>
+      </select>
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Bulan Siaran">
+      <input type="date" nz-input [(ngModel)]="formData.bulansiaran" placeholder="Sila pilih bulan siaran" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Klien">
+      <input type="text" nz-input [(ngModel)]="formData.noKlien" placeholder="Sila masukkan no. klien" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="No. Kontrak">
+      <input type="text" nz-input [(ngModel)]="formData.noKontrak" placeholder="Sila masukkan no. kontrak" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Barangan">
+      <input type="text" nz-input [(ngModel)]="formData.barangan" placeholder="Sila masukkan barangan" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Jumlah">
+      <input type="number" nz-input [(ngModel)]="FormData.jumlah" (ngModelChange)="onAmountChange()" placeholder="0.00" class="right-input" step="0.01" />
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Komisen (-)">
+      <label for="">
+        <input type="checkbox" name="komisen" [(ngModel)]="FormData.komisen15" (change)="onCommissionChange()" />15%
+      </label>
+      <input type="text" nz-input [ngModel]="FormData.komisenAmount" placeholder="RM 0.00" class="right-input"
+        disabled />
+    </nz-descriptions-item>
+
+    <!-- 🔹 SST (+) Row -->
+    <nz-descriptions-item nzTitle="SST (+)">
+      <div class="sst-row">
+        <div class="sst-options">
+          <label>
+            <input type="checkbox" [checked]="sstChoice === '6%'" (change)="onSstChange('6%')" />
+            6%
+          </label>
+
+          <label>
+            <input type="checkbox" [checked]="sstChoice === '8%'" (change)="onSstChange('8%')" />
+            8%
+          </label>
+
+        </div>
+        <input type="text" nz-input [ngModel]="FormData.sstAmount" placeholder="RM 0.00" class="right-input" disabled />
+      </div>
+    </nz-descriptions-item>
+
+    <!-- 🔹 Jumlah Keseluruhan -->
+    <nz-descriptions-item nzTitle="Jumlah Keseluruhan">
+      <input type="text" nz-input [ngModel]="FormData.totalAmount" placeholder="RM 0.00" class="right-input total-field"
+        disabled />
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <div class="nota-debit-footer">
+    <div class="catatan-box">
+      <label>Catatan</label>
+      <textarea [(ngModel)]="formData.catatan" placeholder="Catatan"></textarea>
+    </div>
+
+    <div class="button-row">
+      <button class="btn-outline" (click)="confirmDelete()">Hapus</button>
+      <div>
+        <button nz-button nzType="primary" (click)="confirmsave()">Simpan</button>
+        <button nz-button nzType="primary" (click)="confirmsend()">Hantar</button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<div *ngIf="successScreen" class="advertisement-material-result">
+  <div class="result-container">
+    <div class="result-text">
+      <h1>{{successData.heading}}</h1>
+      <p>{{successData.text}}</p>
+    </div>
+
+    <div class="result-image">
+      <svg width="210" height="210" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <rect width="210" height="210" fill="url(#pattern0_2372_256056)" />
+        <defs>
+          <pattern id="pattern0_2372_256056" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <use xlink:href="#image0_2372_256056" transform="scale(0.000976562)" />
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="result-buttons">
+      <button nz-button nzType="primary" (click)="goToDashboard()">
+        {{successData.buttonText}}
+      </button>
+    </div>
+  </div>
+</div>

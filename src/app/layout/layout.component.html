@@ -1,0 +1,53 @@
+<nz-layout>
+  <nz-header nz-flex nzJustify="center" nzAlign="center">
+    <app-header nz-flex nzJustify="space-between" nzAlign="center"></app-header>
+  </nz-header>
+
+  <nz-layout>
+    <nz-sider>
+      <app-nav></app-nav>
+    </nz-sider>
+
+    <nz-content style="justify-content: flex-start;">
+      <div *ngIf="currentPath === '/dashboard/home'; else contentCard" class="dashboard-card">
+        <h2 *ngIf="currentPath !== '/dashboard/home'">{{ parentModule }}</h2>
+
+        <nz-breadcrumb style="margin-bottom: 16px;" *ngIf="currentPath !== '/dashboard/home'">
+          <ng-container *ngFor="let breadcrumb of breadcrumbs; let last = last">
+            <nz-breadcrumb-item>
+              <ng-container *ngIf="!last; else lastBreadcrumb">
+                <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+              </ng-container>
+              <ng-template #lastBreadcrumb>
+                <span>{{ breadcrumb.label }}</span>
+              </ng-template>
+            </nz-breadcrumb-item>
+          </ng-container>
+        </nz-breadcrumb>
+        <router-outlet></router-outlet>
+      </div>
+
+      <ng-template #contentCard>
+        <div class="content-card">
+          <h2 *ngIf="currentPath !== '/dashboard/home'">{{ parentModule }}</h2>
+
+          <nz-breadcrumb style="margin-bottom: 16px;" *ngIf="currentPath !== '/dashboard/home'">
+            <ng-container *ngFor="let breadcrumb of breadcrumbs; let last = last">
+              <nz-breadcrumb-item>
+                <ng-container *ngIf="!last; else lastBreadcrumb">
+                  <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+                </ng-container>
+                <ng-template #lastBreadcrumb>
+                  <span>{{ breadcrumb.label }}</span>
+                </ng-template>
+              </nz-breadcrumb-item>
+            </ng-container>
+          </nz-breadcrumb>
+          <router-outlet></router-outlet>
+        </div>
+      </ng-template>
+    </nz-content>
+  </nz-layout>
+
+  <app-footer></app-footer>
+</nz-layout>

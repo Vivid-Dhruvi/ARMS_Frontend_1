@@ -1,0 +1,129 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h2>Senarai Penalti </h2>
+</div>
+<ng-container *ngIf="!performaInvoisId">
+    <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+        [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+        [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"></app-list-table>
+
+<!-- Filter Modal -->
+<div class="filter-overlay" *ngIf="showFilterModal && roleId == 'approver'">
+  <div class="filter-card shadow rounded p-3">
+    <!-- Header -->
+  <div  class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">
+        <i class="bi bi-funnel"></i> Penapis
+        <button class="closebtn" (click)="showFilterModal = false">✕</button>
+      </h3>
+      <hr />
+      <div class="d-flex align-items-center">
+        <button class="resetbtn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+    <!-- Filter Options -->
+    <div class="fillter">
+      <!-- Bulan Siaran (Top Left) -->
+      <div class="col-md-6">
+        <label class="form-label">Bulan Siaran</label>
+        <select class="form-select" [(ngModel)]="filters.bulan">
+          <option value="">Sila pilih bulan siaran</option>
+          <option *ngFor="let bulan of bulanOptions" [value]="bulan">
+            {{ bulan }}
+          </option>
+        </select>
+      </div>
+      <!-- No. Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">No. Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.noKlien">
+          <option value="">Sila pilih no. klien / agensi</option>
+          <option *ngFor="let no of noKlienOptions" [value]="no">
+            {{ no }}
+          </option>
+        </select>
+      </div>
+      <!-- Nama Klien / Agensi -->
+      <div class="col-md-6">
+        <label class="form-label">Nama Klien / Agensi</label>
+        <select class="form-select" [(ngModel)]="filters.namaKlien">
+          <option value="">Sila pilih nama klien / agensi</option>
+          <option *ngFor="let nama of namaKlienOptions" [value]="nama">
+            {{ nama }}
+          </option>
+        </select>
+      </div>
+      <!-- Saluran -->
+      <div class="col-md-6">
+        <label class="form-label">Saluran</label>
+        <select class="form-select" [(ngModel)]="filters.saluran">
+          <option value="">Sila pilih saluran</option>
+          <option *ngFor="let s of saluranOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    </ng-container>
+
+<ng-container *ngIf="performaInvoisId">
+    <div class="card-buttons">
+        <button nz-button nzType="primary" (click)="resetperformainvoiceId()">
+            <span nz-icon nzType="left"></span>
+            Kembali
+        </button>
+    </div>
+    <h4 style="margin-top: 14px; font-size: 16px; color: hsl(212, 56%, 45%);">Maklumat Penalti</h4>
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+        <nz-descriptions-item nzTitle="No. Penalti">
+            {{ formData.penalty_no || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Penalti">
+            {{ formatDate(formData.penalty_date) || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="No. Surat Rujukan">
+            {{ formData.reference_letter_no || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="No. Klien / Agensi">
+            {{ formData.agency?.id || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Nama Klien / Agensi">
+            {{ formData.agency?.name || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Jenis Penalti">
+            {{ formData.type_of_penalty || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Status Surat Peringatan">
+            <a href="javascript:void(0)" (click)="showReminderLetter(formData.surat_peringatan || 'SP1')"
+               style="color: #1890ff; text-decoration: underline; cursor: pointer;">
+                {{ formData.surat_peringatan || 'SP1' }}
+            </a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Hantar SP1" *ngIf="formData.sp1_date">
+            {{ formatDate(formData.sp1_date) }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Hantar SP2" *ngIf="formData.sp2_date">
+            {{ formatDate(formData.sp2_date) }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tarikh Hantar SP3" *ngIf="formData.sp3_date">
+            {{ formatDate(formData.sp3_date) }}
+        </nz-descriptions-item>
+    </nz-descriptions>
+    <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Invois</h4>
+    <app-list-table [tableHeaders]="proformatableHeaders" [tableData]="proformaListData"
+        [tableProperties]="proformatabelProperties" [loadingState]="loadingState"
+        (queryParamsChange)="onTableQueryParamsChange($event)">
+    </app-list-table>
+    <div style="text-align: center; font-weight: bold; margin-top: -30px;">
+        Jumlah Tunggakan: RM {{ ' ' + (totalOutstanding | number:'1.2-2') }}
+    </div>
+
+    <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+        <button *ngIf="roleId == 'approver'" nz-button nzType="default" (click)="onSubmit(0)">Simpan</button>
+        <button *ngIf="roleId == 'approver'" nz-button nzType="primary" (click)="onSubmit(5)">Hantar</button>
+        <button *ngIf="roleId == 'provider'" nz-button nzType="default" (click)="onSubmit(0)">Simpan</button>
+        <button *ngIf="roleId == 'provider'" nz-button nzType="primary" (click)="onSubmit(5)">Hantar</button>
+        <button *ngIf="roleId !== 'approver' && roleId !== 'provider'" nz-button nzType="primary" (click)="onSubmit(5)">Bayar</button>
+    </div>
+</ng-container>

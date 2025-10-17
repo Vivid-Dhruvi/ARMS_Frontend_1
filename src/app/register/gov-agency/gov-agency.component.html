@@ -1,0 +1,96 @@
+<form nz-form nzLayout="vertical" [formGroup]="agencyForm" (ngSubmit)="onSubmit()" style="width: 100%;">
+  <p>Sila lengkapkan borang pendaftaran dibawah</p>
+  <h3>Maklumat Pendaftaran</h3>
+  <div class="form-grid">
+    <nz-form-item>
+    <nz-form-control
+  nzErrorTip="Sila pilih Kementerian / Jabatan!"
+  [nzErrorTip]="getFieldError('department')"
+  [nzValidateStatus]="isFieldInvalid('department') ? 'error' : ''"
+>
+  <nz-form-label nzRequired nzLabelAlign="left" nzFor="department">
+    Kementerian / Jabatan
+  </nz-form-label>
+
+  <nz-select
+    nzShowSearch
+    nzAllowClear
+    formControlName="department"
+    nzPlaceHolder="Pilih Kementerian / Jabatan"
+  >
+    <nz-option
+      *ngFor="let dept of departmentList"
+      [nzValue]="dept.id"
+      [nzLabel]="dept.name"
+    ></nz-option>
+  </nz-select>
+</nz-form-control>
+
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control nzErrorTip="Sila isi Kod PTJ!" [nzErrorTip]="getFieldError('ptj_no')"[nzValidateStatus]="isFieldInvalid('') ? 'error' : ''" >
+        <nz-form-label nzRequired nzLabelAlign="left" nzFor="ptj_no">No. Kod PTJ</nz-form-label>
+        <input nz-input placeholder="Contoh : PTJ01234" formControlName="ptj_no"/>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control nzErrorTip="Sila isi Nama Penuh Pegawai (PIC)!" [nzErrorTip]="getFieldError('pic_name')"[nzValidateStatus]="isFieldInvalid('') ? 'error' : ''" >
+        <nz-form-label nzRequired nzLabelAlign="left" nzFor="pic_name">Nama Penuh Pegawai (PIC)</nz-form-label>
+        <input nz-input placeholder="Contoh : Mohammad Amir Bin Mail" formControlName="pic_name"/>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control nzErrorTip="Sila isi Emel Rasmi!" [nzErrorTip]="getFieldError('email')"[nzValidateStatus]="isFieldInvalid('') ? 'error' : ''" >
+        <nz-form-label nzRequired nzLabelAlign="left" nzFor="email">Emel Rasmi</nz-form-label>
+        <input nz-input placeholder="Contoh : amir@mail.com" formControlName="email"/>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control nzErrorTip="Sila isi Nombor Telefon!" [nzErrorTip]="getFieldError('phone_no')"[nzValidateStatus]="isFieldInvalid('') ? 'error' : ''" >
+        <nz-form-label nzRequired nzLabelAlign="left" nzFor="phone_no">Nombor Telefon</nz-form-label>
+        <input nz-input placeholder="Contoh : 0123456789" formControlName="phone_no"/>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+  <h3>Dokumen Sokongan</h3> 
+   <div class="form-grid">
+     <nz-form-item  class="upload-form-item">
+      <nz-form-control nzErrorTip="Sila muat naik Sijil Pendaftaran SSM!">
+        <nz-form-label nzRequired nzLabelAlign="left" nzFor="ptj_document" class="upload-label">
+          Sijil Pendaftaran PTJ
+          <span class="required-asterisk">*</span>
+        </nz-form-label>
+
+        <div class="upload-container">
+          <nz-upload [nzCustomRequest]="dummyRequest" [nzFileList]="agencyForm.get('ptj_document')?.value"
+            (nzChange)="handleChange($event, 'ptj_document')"  [nzShowUploadList]="false"
+            [nzAccept]="['.pdf', '.jpg', '.jpeg']" class="custom-upload" >
+
+            <div class="upload-area" [class.has-file]="agencyForm.get('ptj_document')?.value?.length > 0">
+              <div class="upload-content">
+                <div class="upload-text">
+                   <span class="upload-hint">
+                    <ng-container *ngIf="agencyForm.get('ptj_document')?.value?.length > 0; else hint">
+                      {{ agencyForm.get('ptj_document')?.value[0]?.name }}
+                    </ng-container>
+                    <ng-template #hint>
+                      Sila muat naik fail pdf/jpg (max 2 mb)
+                    </ng-template>
+                  </span>
+                </div>
+                <button nz-button type="button" nzType="primary" class="upload-button">Pilih Fail</button>
+              </div>
+            </div>
+          </nz-upload>
+        </div>
+      </nz-form-control>
+    </nz-form-item>   
+  </div>
+  <div style="margin: 24px 0 0; display: flex; align-items: center; gap: 2px; justify-content:center;">
+    <label nz-checkbox formControlName="terms_and_conditions" style="margin-bottom: 0;">
+      Saya telah membaca dan bersetuju dengan
+    </label>
+    <a href="#" (click)="showTerms(); $event.preventDefault()">Terma dan Syarat</a>
+  </div>
+  <button nz-button nzType="primary" type="submit" [disabled]="agencyForm.invalid" >Daftar</button>
+</form>

@@ -1,0 +1,230 @@
+<ng-container>
+
+  <h2 class="arms-user-title">Hasil Iklan</h2>
+
+  <nz-radio-group *ngIf="listGroup" [(ngModel)]="selectedGroup" nzSize="large" nzButtonStyle="solid">
+    <label nz-radio-button *ngFor="let group of listGroup" [nzValue]="group">{{ group }}</label>
+  </nz-radio-group>
+</ng-container>
+
+<ng-container *ngIf="selectedGroup === 'Maklumat Resit'">
+  <h4 class="arms-table-title">Maklumat Resit</h4>
+
+  <nz-table [nzShowPagination]="false" [nzData]="resitHeaderData" class="arms-custom-form-table">
+    <tbody>
+      <tr *ngFor="let item of resitHeaderData">
+        <td style="width: 25%; font-weight: 500; color: rgba(0, 0, 0, 0.85); background-color: #fafafa; padding-left: 24px;">{{ item.label }}</td>
+        <td style="width: 75%; padding-left: 24px;">
+          <ng-container *ngIf="item.key !== 'buktiBayaran'">
+            {{ item.value }}
+          </ng-container>
+          <ng-container *ngIf="item.key === 'buktiBayaran'">
+            {{ item.value }}
+            <button nz-button nzType="primary" style="float: right;" (click)="viewPaymentProof()">Muat Turun Bukti</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <h4 class="arms-table-title" style="margin-top: 24px;">Maklumat Dokumen</h4>
+  <nz-table #documentResitTable [nzData]="resitDocumentData" [nzShowPagination]="false" class="arms-custom-table">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>No. Dokumen</th>
+        <th>Tarikh</th>
+        <th>Bulan Siaran</th>
+        <th>Saluran</th>
+        <th>Tunggakan</th>
+        <th>Komisen (15 %)</th>
+        <th>SST</th>
+        <th>Jumlah Bersih</th>
+        <th>Bayaran</th>
+        <th>Sebenar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of documentResitTable.data">
+        <td>{{ data.no }}</td>
+        <td>{{ data.noDokumen }}</td>
+        <td>{{ data.tarikh }}</td>
+        <td>{{ data.bulanSiaran }}</td>
+        <td>{{ data.saluran }}</td>
+        <td>{{ data.tunggakan }}</td>
+        <td>{{ data.komisen }}</td>
+        <td>{{ data.sst }}</td>
+        <td>{{ data.jumlahBersih }}</td>
+        <td><input type="checkbox" [checked]="data.bayaranChecked" nz-checkbox /></td>
+        <td>{{ data.bayaranSebenar }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <div class="arms-total-info-row">
+    <nz-row>
+      <nz-col nzSpan="24" style="text-align: right;">
+        <p><strong>Baki Resit:</strong> <span class="arms-total-amount">RM 205.00</span></p>
+      </nz-col>
+    </nz-row>
+  </div>
+
+  <div class="arms-btn-wrap" style="margin-top: 30px;">
+    <button nz-button nzType="primary" (click)="saveResitInfo()">Simpan</button>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="selectedGroup === 'Maklumat Dokumen'">
+  <h4 class="arms-table-title">Maklumat Dokumen</h4>
+  <nz-table #documentInfoTable [nzData]="documentData" [nzShowPagination]="true" [nzPageSize]="10" class="arms-custom-table">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>No. Dokumen</th>
+        <th>Tarikh</th>
+        <th>Bulan Siaran</th>
+        <th>Saluran</th>
+        <th>Tunggakan</th>
+        <th>Komisen (15 %)</th>
+        <th>SST</th>
+        <th>Jumlah Bersih</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of documentInfoTable.data">
+        <td>{{ data.no }}</td>
+        <td>{{ data.noDokumen }}</td>
+        <td>{{ data.tarikh }}</td>
+        <td>{{ data.bulanSiaran }}</td>
+        <td>{{ data.saluran }}</td>
+        <td>{{ data.tunggakan }}</td>
+        <td>{{ data.komisen }}</td>
+        <td>{{ data.sst }}</td>
+        <td>{{ data.jumlahBersih }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <div class="arms-total-invoice-row">
+    <nz-row>
+      <nz-col nzSpan="24" style="text-align: right; background-color: #f0f2f5; padding: 10px; border-radius: 4px;">
+        <p style="margin: 0; font-weight: bold;">Jumlah Invois: <span class="arms-total-amount-invoice">RM 5,000.00</span></p>
+      </nz-col>
+    </nz-row>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="selectedGroup === 'Pelarasan Kredit'">
+  <h4 class="arms-table-title">Maklumat Dokumen</h4>
+
+  <form [formGroup]="refundForm" (ngSubmit)="onSubmit()">
+    <nz-table class="arms-custom-table">
+      <tbody>
+        <tr>
+          <td>No. Pelarasan Kredit</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Tarikh Pelarasan</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>No. Klien / Agensi</td>
+          <td>A2345</td>
+        </tr>
+        <tr>
+          <td>Nama Klien / Agensi</td>
+          <td>Media Kreatif Sdn.Bhd</td>
+        </tr>
+        <tr>
+          <td>Jenis Resit</td>
+          <td>EFT / LO</td>
+        </tr>
+        <tr>
+          <td>Jumlah Resit</td>
+          <td>RM 5,000.00</td>
+        </tr>
+        <tr>
+          <td>Jumlah Telah Guna</td>
+          <td>RM 4,795.00</td>
+        </tr>
+        <tr>
+          <td>Baki Resit</td>
+          <td>RM 205.00</td>
+        </tr>
+
+        <!-- Radio toggle -->
+        <tr>
+          <td>Jenis Pelarasan</td>
+          <td>
+            <nz-radio-group formControlName="jenisPelarasan">
+              <label nz-radio nzValue="Pulangan Balik">Pulangan Balik</label>
+              <label nz-radio nzValue="Kredit ke Hasil">Kredit ke Hasil</label>
+            </nz-radio-group>
+          </td>
+        </tr>
+
+        <!-- Pulangan Balik Fields -->
+        <ng-container *ngIf="refundForm.get('jenisPelarasan')?.value === 'Pulangan Balik'">
+          <tr>
+            <td>Jumlah Pembayaran Balik Pulangan Balik</td>
+            <td>
+              <input
+                nz-input
+                placeholder="Masukkan jumlah pembayaran balik"
+                class="ant-input"
+                formControlName="jumlahPulangan"
+                nzSize="default"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Catatan Pulangan Balik</td>
+            <td>
+              <textarea
+                nz-input
+                placeholder="Catatan"
+                formControlName="catatanPulangan"
+                class="arms-custom-textarea"
+              ></textarea>
+            </td>
+          </tr>
+        </ng-container>
+
+        <!-- Kredit ke Hasil Fields -->
+        <ng-container *ngIf="refundForm.get('jenisPelarasan')?.value === 'Kredit ke Hasil'">
+          <tr>
+            <td>Jumlah Pembayaran Balik Kredit ke Hasil</td>
+            <td>
+              <input
+                nz-input
+                placeholder="Masukkan jumlah kredit ke hasil"
+                formControlName="jumlahKredit"
+                class="ant-input"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Catatan Kredit ke Hasil</td>
+            <td>
+              <textarea
+                nz-input
+                placeholder="Catatan"
+                formControlName="catatanKredit"
+                class="arms-custom-textarea"
+              ></textarea>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr>
+          <td>Baki Terkini</td>
+          <td>RM 0.00</td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <div class="arms-btn-wrap">
+      <button nz-button nzType="primary" [disabled]="refundForm.invalid">Simpan</button>
+    </div>
+  </form>
+</ng-container>

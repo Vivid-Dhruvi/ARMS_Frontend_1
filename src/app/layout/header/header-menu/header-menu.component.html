@@ -1,0 +1,44 @@
+<!-- header-menu.component.html -->
+
+<div nz-dropdown nzTrigger="click" [nzDropdownMenu]="notificationMenu"
+     style="display: flex; align-items: center; height: 100%;">
+  <nz-badge class="notification-badge" [nzCount]="count" [nzOverflowCount]="10" (click)="onNotificationClick()">
+    <span nz-icon nzType="custom:bellIcon" style="font-size: 32px;"></span>
+  </nz-badge>
+</div>
+
+
+<nz-dropdown-menu #notificationMenu="nzDropdownMenu" nzPlacement="bottomLeft">
+  <div class="notification-dropdown-card" style="background: #fff;">
+    <ng-container *ngFor="let data of notificationList; let i = index; let last = last">
+      <span
+        [ngClass]="{ 'unread': data.status === 'unread' }"
+        (click)="activateNotification(data.id, data.url)"
+      >
+        {{ data.message }}
+      </span>
+    </ng-container>
+  </div>
+</nz-dropdown-menu>
+
+<!-- header-menu.component.html -->
+<div nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" (nzVisibleChange)="onDropdownOpenChange($event)"
+     style="display: flex; height: 100%;">
+  <div class="account-menu" nz-tooltip nzTooltipTitle="Account">
+    <nz-avatar [nzSrc]="'assets/images/user.png'" nzSize="large"></nz-avatar>
+    <span class="user-info">
+      <p><b>{{ userName }}</b></p>
+      <small>{{ companyName || userEmail }}</small>
+    </span>
+    <span nz-icon [nzType]="isDropdownOpen ? 'up' : 'down'" class="dropdown-icon" style="color: #000000"></span>
+  </div>
+</div>
+
+<nz-dropdown-menu #menu="nzDropdownMenu" nzPlacement="bottomRight">
+  <div class="dropdown-card" style="background: #fff; padding: 10px; width: 150px;">
+    <a href="" nz-menu-item>Profile</a>
+    <a href="" nz-menu-item>Settings</a>
+    <a href="" nz-menu-item>Help</a>
+    <a href="" nz-menu-item (click)="logout($event)">Logout</a>
+  </div>
+</nz-dropdown-menu>

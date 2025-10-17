@@ -1,0 +1,33 @@
+
+
+<!-- <ng-container *ngIf="!userId && !termsOpen" >
+  <app-list-table [tableHeaders]="tableHeaders" [tableData]="listData" [filterData]="filterData"
+    [tableProperties]="tableProperties" [loadingState]="loadingState" [defaultSort]="defaultSort"
+    [rowActions]="rowActions" (queryParamsChange)="onTableQueryParamsChange($event)"
+    (searchChange)="onTableSearchChange($event)"></app-list-table>
+</ng-container> -->
+
+<ng-container *ngIf="userId && !termsOpen">
+  
+  <!-- Certificate takes highest priority -->
+  <app-certificates
+  *ngIf="commissioningData?.status === 'approver_pass' 
+        && (commissioningData?.application_type === 'new' || commissioningData?.application_type === 'renew'); else otherForms"
+  [pdfData]="[
+    { application_id: commissioningData?.id, key: 'agency_letter_location', value: commissioningData?.bank_guarantees?.agency_letter_location },
+    { application_id: commissioningData?.id, key: 'certificate_location', value: commissioningData?.bank_guarantees?.certificate_location }
+  ]">
+</app-certificates>
+
+  <!-- Other cases -->
+  <ng-template #otherForms>
+    <commissioning-verification-form 
+      *ngIf="!commissioningData || commissioningData?.process === 'commissioning_form'">
+    </commissioning-verification-form>
+
+    <commissioning-bank-guarantee 
+      *ngIf="commissioningData?.process === 'bank_guarantee'">
+    </commissioning-bank-guarantee>
+  </ng-template>
+
+</ng-container>

@@ -1,0 +1,53 @@
+<div class="landing-header">
+  <div class="logo" [routerLink]="['/']">
+    <img src="assets/images/logo_bm.png" height="90" alt="" class="logo">
+    <p>Kementerian Komunikasi</p>
+  </div>
+  <h1 style="color: -var(--secondary-color)">SISTEM ARMS</h1>
+</div>
+
+<div class="registration-content">
+  <div class="registration-form">
+    <ng-container *ngIf="!submitted">
+
+      <div class="form-title">
+        <h2>Pendaftaran Pengguna</h2>
+        <nz-breadcrumb>
+          <nz-breadcrumb-item>
+            <a [routerLink]="['/']">Laman Utama</a>
+          </nz-breadcrumb-item>
+          <nz-breadcrumb-item>Borang Pendaftaran Pengguna</nz-breadcrumb-item>
+        </nz-breadcrumb>
+      </div>
+
+      <p>Sila pilih kategori pengguna untuk meneruskan pendaftaran </p>
+      <nz-radio-group [(ngModel)]="radioValue">
+        <label nz-radio nzValue="commissioning">Agensi Bertauliah</label>
+        <label nz-radio nzValue="government">Agensi Kerajaan</label>
+        <label nz-radio nzValue="private">Syarikat Swasta</label>
+        <label nz-radio nzValue="individual">Individu</label>
+      </nz-radio-group>
+
+      <app-commissioning-agency *ngIf="radioValue === 'commissioning' && !submitted" (submitted)="handleSubmitted($event)"></app-commissioning-agency>
+      <app-gov-agency *ngIf="radioValue === 'government' && !submitted" (submitted)="handleSubmitted($event)"></app-gov-agency>
+      <app-private-company *ngIf="radioValue === 'private' && !submitted" (submitted)="handleSubmitted($event)"></app-private-company>
+      <app-individual *ngIf="radioValue === 'individual' && !submitted" (submitted)="handleSubmitted($event)"></app-individual>
+    </ng-container>
+
+    <ng-container *ngIf="submitted">
+      <div class="registration-success">
+        <div class="success-text">
+          <span>Permohonan pembatalan pakej iklan anda berjaya dihantar !</span>
+          <p>Sila semak emel anda untuk maklumat lanjut</p>
+        </div>
+        <!-- <svg width="101" height="77" viewBox="0 0 101 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58.5488 53.7058C63.3762 49.9106 66.9004 44.7048 68.6311 38.813C70.3617 32.9213 70.2126 26.6365 68.2045 20.8334C66.1965 15.0303 62.4294 9.99756 57.4274 6.43544C52.4255 2.87333 46.4375 0.959076 40.2968 0.959076C34.1562 0.959076 28.1682 2.87333 23.1662 6.43544C18.1643 9.99756 14.3972 15.0303 12.3892 20.8334C10.3811 26.6365 10.232 32.9213 11.9626 38.813C13.6933 44.7048 17.2175 49.9106 22.0449 53.7058C14.2816 56.8715 7.42123 61.9072 2.07438 68.3648C1.2346 69.3645 0.826336 70.6569 0.939407 71.9576C1.05248 73.2583 1.67762 74.4608 2.67731 75.3006C3.677 76.1404 4.96935 76.5486 6.27005 76.4355C7.57076 76.3225 8.77327 75.6973 9.61305 74.6976C15.2281 68.0121 25.1211 60.0469 40.2968 60.0469C55.4726 60.0469 65.3656 68.0121 70.9806 74.6976C71.8204 75.6973 73.0229 76.3225 74.3236 76.4355C75.6243 76.5486 76.9167 76.1404 77.9164 75.3006C78.9161 74.4608 79.5412 73.2583 79.6543 71.9576C79.7673 70.6569 79.3591 69.3645 78.5193 68.3648C73.1736 61.9059 66.313 56.87 58.5488 53.7058ZM20.6093 30.5156C20.6093 26.6218 21.764 22.8154 23.9273 19.5778C26.0906 16.3402 29.1653 13.8168 32.7628 12.3267C36.3602 10.8366 40.3187 10.4468 44.1377 11.2064C47.9567 11.9661 51.4647 13.8411 54.218 16.5945C56.9714 19.3478 58.8464 22.8558 59.6061 26.6748C60.3657 30.4938 59.9758 34.4523 58.4857 38.0497C56.9956 41.6471 54.4722 44.7219 51.2346 46.8852C47.997 49.0485 44.1907 50.2031 40.2968 50.2031C35.0771 50.1977 30.0726 48.1217 26.3817 44.4308C22.6907 40.7398 20.6148 35.7354 20.6093 30.5156ZM99.5603 45.4822L86.4353 58.6072C85.9781 59.0661 85.4347 59.4301 84.8365 59.6786C84.2382 59.927 83.5968 60.0549 82.949 60.0549C82.3012 60.0549 81.6598 59.927 81.0615 59.6786C80.4633 59.4301 79.9199 59.0661 79.4627 58.6072L72.9002 52.0447C71.9755 51.1201 71.4561 49.866 71.4561 48.5584C71.4561 47.2508 71.9755 45.9967 72.9002 45.0721C73.8248 44.1474 75.0789 43.628 76.3865 43.628C77.6941 43.628 78.9482 44.1474 79.8728 45.0721L82.9531 48.1523L92.5959 38.5055C93.0537 38.0476 93.5972 37.6845 94.1954 37.4367C94.7936 37.1889 95.4347 37.0614 96.0822 37.0614C96.7297 37.0614 97.3708 37.1889 97.969 37.4367C98.5672 37.6845 99.1107 38.0476 99.5685 38.5055C100.026 38.9633 100.39 39.5068 100.637 40.105C100.885 40.7032 101.013 41.3443 101.013 41.9918C101.013 42.6393 100.885 43.2804 100.637 43.8786C100.39 44.4768 100.026 45.0203 99.5685 45.4781L99.5603 45.4822Z" fill="#285689"/>
+        </svg> -->
+        <img [src]="registerImage" class="register-img" alt="Pendaftaran akaun" />
+      </div>
+      <button nz-button nzType="primary" type="button" (click)="handleLoginpageRedirect()">Papan Pemuka</button>
+    </ng-container>
+  </div>
+</div>
+<app-register-footer></app-register-footer>
+

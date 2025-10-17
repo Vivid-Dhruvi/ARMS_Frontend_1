@@ -1,0 +1,46 @@
+<ng-container *ngIf="!userId">
+
+  <h2 [ngStyle]="{'margin-bottom': '16px'}">Senarai Permohonan</h2>
+
+  <nz-radio-group *ngIf="listGroup" [(ngModel)]="selectedGroup" nzSize="large" nzButtonStyle="solid">
+    <label nz-radio-button *ngFor="let group of listGroup" [nzValue]="group">{{ group }}</label>
+  </nz-radio-group>
+
+  <div [ngStyle]="{'margin-top': '-40px'}">
+    <app-list-table
+      *ngIf="selectedGroup === 'Status Permohonan'"
+      [tableHeaders]="statusHeaders"
+      [tableData]="statusList"
+      [filterData]="filterData"
+      [tableProperties]="statusTableProperties"
+      [loadingState]="loadingState"
+      [defaultSort]="defaultSort"
+      [rowActions]="rowActions"
+      (queryParamsChange)="onStatusQueryParamsChange($event)"
+      (searchChange)="onStatusSearchChange($event)"
+    ></app-list-table>
+
+    <app-list-table
+      *ngIf="selectedGroup === 'Status Dokumen Pentauliahan'"
+      [tableHeaders]="documentHeaders"
+      [tableData]="documentList"
+      [filterData]="filterData"
+      [tableProperties]="documentTableProperties"
+      [loadingState]="loadingState"
+      [defaultSort]="defaultSort"
+      [rowActions]="rowActions"
+      (queryParamsChange)="onDocumentQueryParamsChange($event)"
+      (searchChange)="onDocumentSearchChange($event)"
+    ></app-list-table>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="userId">
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetUserId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <commissioning-verification-form></commissioning-verification-form>
+</ng-container>

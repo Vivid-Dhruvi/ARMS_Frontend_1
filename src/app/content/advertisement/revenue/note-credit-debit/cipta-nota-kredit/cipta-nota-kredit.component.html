@@ -1,0 +1,57 @@
+
+<ng-container>
+  <div class="card-buttons">
+    <button nz-button nzType="primary" (click)="resetUserId()">
+      <span nz-icon nzType="left"></span>
+      Kembali
+    </button>
+  </div>
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Maklumat Kontrak <i style="color: gray;">(Paparan Sahaja)</i></h4>
+  <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+      <nz-descriptions-item nzTitle="Kod Agensi">
+        {{ formData.agencycode || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Agensi">
+        {{ formData.agencyName || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jenis Media">
+        {{ formData.jennismedia || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Saluran">
+        {{ formData.saluran || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Klien">
+        {{ formdata.clientName || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tarikh Kontrak">
+        {{ formData.tarikhKontrak || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tempoh Kontrak">
+        {{ formdata.tarikhKontrak || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Kontrak">
+        {{ formdata.jumlahKontrak || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Telah Bil">
+        {{ formdata.jumlahTelahBil || '-' }}
+        <button nz-button nzType="primary" style="margin-left: 75%;">Lihat Invois</button>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Belum Bil">
+        {{ formdata.jumlahBelumBil || '-' }}
+      </nz-descriptions-item>
+  </nz-descriptions>
+
+
+<app-list-table
+  [tableHeaders]="tableHeaders"
+  [tableData]="listData2"
+  [tableProperties]="tableProperties1"
+  [loadingState]="loadingState"
+  (queryParamsChange)="onTableQueryParamsChange($event)"
+>
+</app-list-table>
+   <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+      
+        <button nz-button nzType="primary" (click)="onSubmit(5)">Tutup</button>
+    </div>
+</ng-container>

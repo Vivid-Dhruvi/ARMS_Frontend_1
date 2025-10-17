@@ -1,0 +1,99 @@
+<div class="invoice-generation-container">
+  <!-- Header -->
+  <div class="header-section">
+    <a (click)="goBack()" class="back-link">
+      <i nz-icon nzType="left"></i> Kembali
+    </a>
+
+    <div class="breadcrumb">
+      <span>Papan Pemuka</span> /
+      <span>Invois</span> /
+      <span>Senarai Maklumat Tempahan</span> /
+      <span>Maklumat Pakej</span> /
+      <span>Jana Invois</span>
+    </div>
+
+    <h1 class="page-title">Invois</h1>
+  </div>
+
+  <h4 style="margin-top: 14px; font-size: 16px; color: #326EB3;">Jana Invoice</h4>
+
+  <!-- Invoice Information -->
+  <nz-card nzTitle="Maklumat Invoice" style="margin-bottom: 16px;">
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="2">
+      <nz-descriptions-item nzTitle="Kod Agensi">
+        {{ invoiceData.kodAgensi || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Agensi">
+        {{ invoiceData.namaAgensi || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jenis Media">
+        {{ invoiceData.jenisMedia || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Rangkalan">
+        {{ invoiceData.rangkalan || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Invoice">
+        {{ invoiceData.noInvoice || '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tarikh Resit">
+        {{ invoiceData.tarikhResit || '-' }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <!-- Calculation Section -->
+  <nz-card nzTitle="Pengiraan Invoice" style="margin-bottom: 16px;">
+    <nz-descriptions nzBordered [nzLayout]="'horizontal'" [nzColumn]="1">
+      <nz-descriptions-item nzTitle="Jumlah Asas">
+        RM {{ baseAmount | number:'1.2-2' }}
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="Komisen (-)">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label nz-checkbox [(ngModel)]="commissionEnabled" (ngModelChange)="onCommissionChange()">
+            15%
+          </label>
+          <span *ngIf="commissionEnabled">RM {{ commissionAmount | number:'1.2-2' }}</span>
+        </div>
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="SST (+)">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label nz-checkbox [(ngModel)]="sstRate6" (ngModelChange)="onSST6Change()">6%</label>
+          <label nz-checkbox [(ngModel)]="sstRate8" (ngModelChange)="onSST8Change()">8%</label>
+          <span *ngIf="(sst6Amount + sst8Amount) > 0">RM {{ (sst6Amount + sst8Amount) | number:'1.2-2' }}</span>
+        </div>
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="Pelarasan">
+        <nz-input-group nzPrefix="RM">
+          <input nz-input type="number" [(ngModel)]="adjustmentAmount" (ngModelChange)="calculateFinalAmount()"
+                 placeholder="0.00" step="0.01" />
+        </nz-input-group>
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="Jumlah Sebelum Pembundaran">
+        RM {{ amountBeforeRounding | number:'1.2-2' }}
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="Pembundaran">
+        RM {{ roundingAmount | number:'1.2-2' }}
+      </nz-descriptions-item>
+
+      <nz-descriptions-item nzTitle="JUMLAH PATUT DIBAYAR" nzSpan="1">
+        <strong style="font-size: 16px; color: #326EB3;">RM {{ finalAmount | number:'1.2-2' }}</strong>
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+
+  <div style="margin-top: 24px; gap: 12px; display: flex; justify-content: center;">
+    <button nz-button nzType="default" (click)="goBack()" style="margin-right: 8px;">Kembali</button>
+
+    <!-- Generate Button -->
+    <button nz-button nzType="primary" (click)="generateInvoice()" [nzLoading]="loading">
+      Jana Invoice
+    </button>
+  </div>
+</div>
